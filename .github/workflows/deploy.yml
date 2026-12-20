@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
           
-      - run: npm install
+      - run: npm install --legacy-peer-deps      
       - run: npm run build -- --base=/Laporan_Jejaring_UPT_Puskesmas_Sananwetan-/
       - uses: actions/upload-pages-artifact@v3
         with:
