@@ -1,0 +1,3589 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</title>
+  <meta name="description" content="Aplikasi pelaporan mingguan SKDR jejaring UPT Puskesmas Sananwetan." />
+  <meta property="og:title" content="WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN" />
+  <meta property="og:description" content="Aplikasi pelaporan mingguan SKDR jejaring UPT Puskesmas Sananwetan." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0F766E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --teal-darker: #134E4A;
+      --teal-soft: #F0FDFA;
+      --teal-border: #99F6E4;
+      --canvas: #F3F6F6;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border: #DCE3E6;
+      --border-strong: #CBD5E1;
+      --green-bg: #DCFCE7;
+      --green-text: #166534;
+      --green-border: #BBF7D0;
+      --green-bar: #16A34A;
+      --red-bg: #FEE2E2;
+      --red-text: #991B1B;
+      --red-border: #FECACA;
+      --red-bar: #DC2626;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --amber-border: #FDE68A;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --header-h: 64px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #14B8A6;
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(15, 118, 110, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(15, 118, 110, 0.07), transparent 40%),
+        var(--canvas);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+    }
+
+    @media (min-width: 480px) {
+      .login-card {
+        padding: 40px 36px;
+      }
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand-emblem {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-emblem-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .login-kicker {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin: 0 0 2px;
+    }
+
+    .login-title {
+      font-size: 1.35rem;
+      line-height: 1.28;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .login-desc {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin: 0 0 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .input:hover:not(:disabled),
+    .select:hover:not(:disabled),
+    .textarea:hover:not(:disabled) {
+      border-color: var(--teal);
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+
+    .input:disabled,
+    .select:disabled,
+    .textarea:disabled {
+      background: #F1F5F9;
+      color: #475569;
+      cursor: not-allowed;
+      border-color: var(--border);
+    }
+
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input {
+      padding-right: 52px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .password-toggle:hover {
+      background: var(--surface-muted);
+      color: var(--teal);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .btn-soft {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border-color: var(--teal-border);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #CCFBF1;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.92rem;
+    }
+
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-full {
+      width: 100%;
+      min-height: 50px;
+      font-size: 1.03rem;
+    }
+
+    /* ================= ALERTS ================= */
+    .alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .alert svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .alert-error {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .alert-success {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .alert-warning {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .alert-info {
+      background: var(--teal-soft);
+      color: var(--teal-darker);
+      border-color: var(--teal-border);
+    }
+
+    .login-footer-note {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ================= SPINNER ================= */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 700ms linear infinite;
+      flex-shrink: 0;
+    }
+
+    .spinner-lg {
+      width: 34px;
+      height: 34px;
+      border-width: 3.5px;
+      color: var(--teal);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ================= APP HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--teal);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--teal-dark);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .topbar-inner {
+        padding: 0 24px;
+      }
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .topbar-title {
+        font-size: 1.08rem;
+      }
+    }
+
+    .topbar-account {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .account-name {
+      display: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .account-name {
+        display: inline-block;
+      }
+    }
+
+    /* ================= NAVIGATION TABS ================= */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-inner {
+        padding: 0 24px;
+        gap: 8px;
+      }
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .nav-tab[aria-selected="true"] {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Mobile account strip inside nav container? Shown below nav bar on very small screens */
+    .mobile-account-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .mobile-account-strip {
+        display: none;
+      }
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    @media (min-width: 768px) {
+      .main {
+        padding: 28px 24px 64px;
+      }
+    }
+
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .page-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    @media (min-width: 768px) {
+      .page-title {
+        font-size: 1.75rem;
+      }
+    }
+
+    .page-subtitle {
+      margin: 6px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+
+    @media (min-width: 768px) {
+      .toolbar-group {
+        flex: 0 0 auto;
+      }
+    }
+
+    .toolbar-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .toolbar .select,
+    .toolbar .input {
+      min-height: 46px;
+    }
+
+    .week-select {
+      min-width: 240px;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .week-select {
+        min-width: 310px;
+      }
+    }
+
+    .week-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .week-meta strong {
+      color: var(--text);
+    }
+
+    .sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    /* ================= PANELS & CARDS ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .panel + .panel,
+    .panel-gap {
+      margin-top: 22px;
+    }
+
+    .panel-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .panel-desc {
+      margin: 3px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-body {
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .panel-header {
+        padding: 20px 24px;
+      }
+      .panel-body {
+        padding: 24px;
+      }
+    }
+
+    /* ================= KPI GRID ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid-7 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card-wide {
+      grid-column: span 2;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-card-wide {
+        grid-column: span 1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-card-feature {
+        grid-column: span 2;
+      }
+    }
+
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-value {
+        font-size: 2.25rem;
+      }
+    }
+
+    .kpi-value-teal { color: var(--teal); }
+    .kpi-value-green { color: var(--green-text); }
+    .kpi-value-red { color: var(--red-text); }
+
+    .kpi-sub {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 250ms ease;
+    }
+
+    .progress-fill-green {
+      background: var(--green-bar);
+    }
+
+    .progress-fill-red {
+      background: var(--red-bar);
+    }
+
+    /* ================= TABLES ================= */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+      min-width: 680px;
+    }
+
+    table.data-table-rekap {
+      min-width: 760px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.data-table thead th {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border-bottom: 2px solid var(--border);
+    }
+
+    table.data-table tbody tr:hover {
+      background: #F4FBFB;
+    }
+
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tfoot td {
+      background: var(--teal-soft);
+      color: var(--teal-darker);
+      font-weight: 700;
+      border-top: 2px solid var(--teal-border);
+      border-bottom: none;
+    }
+
+    th.num, td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    th.center, td.center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .zero-val {
+      color: #94A3B8;
+    }
+
+    .strong-val {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .code-cell {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--teal-dark);
+      white-space: nowrap;
+    }
+
+    .faskes-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ================= STATUS BADGES (Requested explicitly) ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .badge-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .badge-neutral {
+      background: #F1F5F9;
+      color: #475569;
+      border-color: #E2E8F0;
+    }
+
+    /* ================= FILTER CONTROLS ================= */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (min-width: 900px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+      }
+    }
+
+    .filter-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1 1 auto;
+    }
+
+    .filter-inputs .input {
+      min-height: 44px;
+      flex: 1 1 200px;
+      max-width: 340px;
+    }
+
+    .filter-inputs .select {
+      min-height: 44px;
+      flex: 1 1 180px;
+      max-width: 240px;
+    }
+
+    .segmented {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* ================= FORM SKDR ================= */
+    .form-grid-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid-top {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .form-grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .disease-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .total-counter {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .total-counter strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.5rem;
+      color: var(--teal);
+    }
+
+    .disease-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .disease-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .disease-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .disease-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .disease-item:focus-within {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .disease-item.has-value {
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+    }
+
+    .disease-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+      flex: 1 1 auto;
+    }
+
+    .disease-code {
+      flex-shrink: 0;
+      min-width: 34px;
+      padding: 3px 6px;
+      text-align: center;
+      border-radius: 6px;
+      background: #E6F4F2;
+      color: var(--teal-dark);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .disease-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .disease-input {
+      flex-shrink: 0;
+      width: 82px;
+      min-height: 46px;
+      padding: 8px 10px;
+      text-align: right;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .disease-input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+    }
+
+    .disease-input:disabled {
+      background: #F1F5F9;
+      color: #64748B;
+      border-color: var(--border);
+      cursor: not-allowed;
+    }
+
+    .disease-item.is-disabled {
+      background: var(--surface-muted);
+      opacity: 0.78;
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .submit-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .result-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .result-item {
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .result-item-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-item-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ================= STATES ================= */
+    .state-box {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .state-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .state-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      max-width: 480px;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rules-list strong {
+      color: var(--text);
+    }
+
+    .footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .footer {
+        padding: 20px 24px 36px;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+    }
+
+    .table-caption-bar {
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+    }
+
+    .wa-link {
+      color: var(--teal-dark);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .wa-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOGIN VIEW ================= -->
+  <section id="loginScreen" class="login-shell" aria-label="Halaman Login">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </div>
+        <div>
+          <p class="login-kicker">Sistem Laporan Mingguan SKDR</p>
+          <h1 class="login-title">WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</h1>
+        </div>
+      </div>
+
+      <p class="login-desc">Silakan masuk menggunakan akun yang telah diberikan oleh UPT Puskesmas Sananwetan.</p>
+
+      <div id="loginAlert" class="alert alert-error" role="alert" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="loginAlertText"></span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" class="input" autocomplete="username" placeholder="Masukkan username" required />
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" name="password" type="password" class="input" autocomplete="current-password" placeholder="Masukkan password" required />
+            <button type="button" id="togglePasswordBtn" class="password-toggle" aria-label="Lihat password" aria-pressed="false" title="Lihat password">
+              <svg id="eyeIconShow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eyeIconHide" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+          <span id="loginSubmitSpinner" class="spinner" hidden aria-hidden="true"></span>
+          <span id="loginSubmitText">Masuk</span>
+        </button>
+      </form>
+
+      <div class="login-footer-note">
+        Autentikasi diverifikasi langsung oleh server UPT Puskesmas Sananwetan.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN APP (Hidden until logged in) ================= -->
+  <div id="appShell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#dashboard" id="brandHomeLink" class="topbar-brand">
+          <div class="brand-emblem brand-emblem-sm" style="background:rgba(255,255,255,0.18)" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
+          <span class="topbar-title">WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
+        </a>
+
+        <div class="topbar-account">
+          <span id="headerAccountName" class="account-name"></span>
+          <button type="button" id="logoutBtn" class="btn btn-ghost-light">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-account-strip">
+      <span>Akun: <strong id="mobileAccountName" style="color:var(--text)"></strong></span>
+      <span id="mobileAccountRole"></span>
+    </div>
+
+    <nav class="nav-bar" aria-label="Menu Utama">
+      <div class="nav-inner" role="tablist">
+        <button type="button" class="nav-tab" role="tab" data-tab="dashboard" aria-selected="true" aria-controls="tab-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard
+        </button>
+        <button type="button" class="nav-tab" role="tab" data-tab="form" aria-selected="false" aria-controls="tab-form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/>
+          </svg>
+          Form SKDR
+        </button>
+        <button type="button" class="nav-tab" role="tab" data-tab="monitoring" aria-selected="false" aria-controls="tab-monitoring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Monitoring
+        </button>
+        <button type="button" class="nav-tab" role="tab" data-tab="rekap" aria-selected="false" aria-controls="tab-rekap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+          </svg>
+          Rekap Mingguan
+        </button>
+        <button type="button" class="nav-tab" role="tab" data-tab="master" aria-selected="false" aria-controls="tab-master">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Master Pelapor
+        </button>
+      </div>
+    </nav>
+
+    <main class="main">
+      <!-- Global Initial Loading Banner -->
+      <div id="globalLoading" class="panel" hidden>
+        <div class="state-box">
+          <div class="spinner spinner-lg" aria-hidden="true"></div>
+          <p class="state-title">Memuat data pelaporan...</p>
+          <p class="state-desc">Mengambil daftar fasilitas kesehatan dan minggu epidemiologi dari server.</p>
+        </div>
+      </div>
+
+      <!-- Global Error Banner -->
+      <div id="globalError" class="alert alert-error" role="alert" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div style="flex:1">
+          <div id="globalErrorText"></div>
+          <button type="button" id="globalRetryBtn" class="btn btn-secondary" style="margin-top:10px;min-height:40px;padding:6px 14px;font-size:0.9rem;">Coba Lagi</button>
+        </div>
+      </div>
+
+      <!-- ============ TAB 1: DASHBOARD ============ -->
+      <section id="tab-dashboard" role="tabpanel" aria-label="Dashboard">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Dashboard Kelengkapan &amp; Ketepatan Waktu</h1>
+            <p class="page-subtitle">Ringkasan pelaporan mingguan SKDR seluruh jejaring UPT Puskesmas Sananwetan.</p>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="toolbar-label" for="dashWeekSelect">Minggu Epidemiologi</label>
+              <select id="dashWeekSelect" class="select week-select js-week-select"></select>
+            </div>
+            <button type="button" class="btn btn-secondary js-refresh-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+              Muat Ulang
+            </button>
+          </div>
+        </div>
+
+        <div id="dashWeekMeta" class="week-meta" hidden></div>
+
+        <div id="dashContent"></div>
+
+        <div class="panel panel-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Ketentuan Pelaporan SKDR</h2>
+              <p class="panel-desc">Aturan periode dan batas waktu pengiriman laporan mingguan.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <ul class="rules-list">
+              <li>Minggu epidemiologi dihitung dari hari <strong>Minggu sampai Sabtu</strong>.</li>
+              <li>Batas <strong>TEPAT WAKTU</strong> laporan minggu ke-N adalah hari <strong>Minggu &amp; Senin minggu ke-(N+1)</strong>.</li>
+              <li>Laporan yang dikirim setelah hari Senin minggu ke-(N+1) berstatus <strong>LENGKAP + TIDAK TEPAT WAKTU</strong>.</li>
+              <li>Fasilitas yang belum melapor berstatus <strong>TIDAK LENGKAP + TIDAK TEPAT WAKTU</strong>.</li>
+              <li>Status dihitung otomatis oleh server backend berdasarkan tanggal pengiriman laporan.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: FORM SKDR ============ -->
+      <section id="tab-form" role="tabpanel" aria-label="Form Laporan SKDR" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Form Laporan SKDR Mingguan</h1>
+            <p class="page-subtitle">Isi jumlah kasus 25 penyakit SKDR untuk minggu epidemiologi yang dipilih. Nilai default adalah 0.</p>
+          </div>
+        </div>
+
+        <div id="formResultBanner" hidden></div>
+
+        <form id="skdrForm" class="panel" novalidate>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Identitas Pelaporan</h2>
+              <p class="panel-desc">Pilih minggu epidemiologi, kategori fasilitas kesehatan, dan nama fasilitas kesehatan.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="formLockNotice" class="alert alert-info" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span id="formLockNoticeText"></span>
+            </div>
+
+            <div class="form-grid-top">
+              <div class="field" style="margin-bottom:0">
+                <label for="formWeekSelect">Minggu Epidemiologi <span style="color:var(--red-bar)">*</span></label>
+                <select id="formWeekSelect" class="select js-week-select" required></select>
+                <span id="formWeekHint" class="field-hint"></span>
+              </div>
+
+              <div class="field" style="margin-bottom:0">
+                <label for="formKategoriSelect">Kategori Faskes <span style="color:var(--red-bar)">*</span></label>
+                <select id="formKategoriSelect" class="select" required>
+                  <option value="">-- Pilih Kategori --</option>
+                </select>
+              </div>
+
+              <div class="field" style="margin-bottom:0">
+                <label for="formFaskesSelect">Nama Faskes <span style="color:var(--red-bar)">*</span></label>
+                <select id="formFaskesSelect" class="select" required>
+                  <option value="">-- Pilih Nama Faskes --</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="formFutureWeekNotice" class="alert alert-error" role="alert" style="margin-top:16px;margin-bottom:0" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="formFutureWeekNoticeText"></span>
+            </div>
+
+            <div id="formExistingNotice" class="alert alert-warning" style="margin-top:16px;margin-bottom:0" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="formExistingNoticeText"></span>
+            </div>
+          </div>
+
+          <div class="panel-header" style="border-top:1px solid var(--border)">
+            <div>
+              <h2 class="panel-title">Jumlah Kasus 25 Penyakit SKDR</h2>
+              <p class="panel-desc">Masukkan angka bulat 0 atau lebih. Gunakan tombol Nihil Semua bila tidak ada kasus.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+              <div class="total-counter">
+                <span>Total Kasus:</span>
+                <strong id="formTotalCases">0</strong>
+              </div>
+              <button type="button" id="nihilAllBtn" class="btn btn-soft">Nihil Semua (0)</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div id="diseaseInputsGrid" class="disease-grid"></div>
+          </div>
+
+          <div class="panel-header" style="border-top:1px solid var(--border)">
+            <div>
+              <h2 class="panel-title">Informasi Tambahan (Opsional)</h2>
+              <p class="panel-desc">Boleh dikosongkan bila tidak diperlukan.</p>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="form-grid-bottom">
+              <div class="field" style="margin-bottom:0">
+                <label for="formNamaPelapor">Nama Pelapor</label>
+                <input id="formNamaPelapor" type="text" class="input" placeholder="Nama petugas pelapor (opsional)" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="formNoWa">No. WhatsApp</label>
+                <input id="formNoWa" type="tel" class="input" placeholder="Contoh: 081234567890 (opsional)" />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:16px;margin-bottom:0">
+              <label for="formKeterangan">Keterangan</label>
+              <textarea id="formKeterangan" class="textarea" placeholder="Catatan tambahan bila ada (opsional)"></textarea>
+            </div>
+
+            <div id="formErrorBanner" class="alert alert-error" role="alert" style="margin-top:18px;margin-bottom:0" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="formErrorText"></span>
+            </div>
+
+            <div class="submit-bar">
+              <div class="total-counter">
+                <span>Total dikirim:</span>
+                <strong id="formTotalCasesBottom">0</strong>
+                <span>kasus</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px">
+                <button type="button" id="resetFormBtn" class="btn btn-secondary">Reset Form Baru</button>
+                <button type="submit" id="formSubmitBtn" class="btn btn-primary" style="min-width:180px">
+                  <span id="formSubmitSpinner" class="spinner" hidden aria-hidden="true"></span>
+                  <span id="formSubmitText">Kirim Laporan</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ TAB 3: MONITORING ============ -->
+      <section id="tab-monitoring" role="tabpanel" aria-label="Monitoring Kelengkapan" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Monitoring Kelengkapan</h1>
+            <p class="page-subtitle">Status kelengkapan dan ketepatan waktu pelaporan setiap fasilitas kesehatan jejaring.</p>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="toolbar-label" for="monWeekSelect">Minggu Epidemiologi</label>
+              <select id="monWeekSelect" class="select week-select js-week-select"></select>
+            </div>
+            <button type="button" class="btn btn-secondary js-refresh-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+              Muat Ulang
+            </button>
+          </div>
+        </div>
+
+        <div id="monWeekMeta" class="week-meta" hidden></div>
+
+        <div id="monSummaryContent"></div>
+
+        <div class="panel panel-gap">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Daftar Status Pelaporan per Faskes</h2>
+              <p class="panel-desc">Saring berdasarkan nama fasilitas kesehatan, kategori, atau status pelaporan.</p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-inputs">
+              <input id="monSearchInput" type="search" class="input" placeholder="Cari nama faskes..." aria-label="Cari nama faskes" />
+              <select id="monKategoriFilter" class="select" aria-label="Filter kategori">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="segmented" role="group" aria-label="Filter status pelaporan">
+              <button type="button" class="seg-btn" data-status-filter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="seg-btn" data-status-filter="lengkap" aria-pressed="false">Lengkap</button>
+              <button type="button" class="seg-btn" data-status-filter="belum" aria-pressed="false">Tidak Lengkap</button>
+              <button type="button" class="seg-btn" data-status-filter="tepat" aria-pressed="false">Tepat Waktu</button>
+              <button type="button" class="seg-btn" data-status-filter="telat" aria-pressed="false">Tidak Tepat Waktu</button>
+            </div>
+          </div>
+
+          <div id="monTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: REKAP MINGGUAN ============ -->
+      <section id="tab-rekap" role="tabpanel" aria-label="Rekap Laporan Mingguan" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Rekap Laporan Mingguan</h1>
+            <p class="page-subtitle">Agregat jumlah kasus 25 penyakit SKDR berdasarkan kategori fasilitas kesehatan.</p>
+          </div>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label class="toolbar-label" for="rekapWeekSelect">Minggu Epidemiologi</label>
+              <select id="rekapWeekSelect" class="select week-select js-week-select"></select>
+            </div>
+            <button type="button" class="btn btn-secondary js-refresh-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+              Muat Ulang
+            </button>
+            <button type="button" id="downloadCsvBtn" class="btn btn-primary" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Unduh CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="rekapWeekMeta" class="week-meta" hidden></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Tabel Rekap Kasus Penyakit SKDR</h2>
+              <p class="panel-desc">25 penyakit SKDR (A s.d. AC, tanpa I, O, X, AB) beserta total akumulasi kasus.</p>
+            </div>
+          </div>
+          <div id="rekapTableContainer"></div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: MASTER PELAPOR ============ -->
+      <section id="tab-master" role="tabpanel" aria-label="Master Pelapor" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Master Pelapor</h1>
+            <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar di UPT Puskesmas Sananwetan.</p>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="refreshPelaporBtn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+              Muat Ulang Daftar
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="filter-bar">
+            <div class="filter-inputs">
+              <input id="masterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, PJ, atau kelurahan..." aria-label="Cari pelapor" />
+              <select id="masterKategoriFilter" class="select" aria-label="Filter kategori master pelapor">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div id="masterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
+          </div>
+          <div id="masterTableContainer"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
+      <span>Surveilans Berbasis Kejadian &amp; SKDR Mingguan</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ================= KONFIGURASI BACKEND ================= */
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnVHQHSiu8Df9NytyUjFUqA_YNvSxxMHgYvGTwFAefghkua2ZTV_OT3HEh6YfTsh_/exec";
+      const SESSION_KEY = "skdr_sananwetan_session_v1";
+      const DEFAULT_CATEGORIES = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
+
+      /* ================= 25 PENYAKIT SKDR (PERSIS, TANPA I, O, X, AB) ================= */
+      const PENYAKIT_SKDR = [
+        { kode: "A", nama: "DIARE AKUT" },
+        { kode: "B", nama: "MALARIA KONFIRMASI" },
+        { kode: "C", nama: "TERSANGKA DENGUE" },
+        { kode: "D", nama: "PNEUMONIA" },
+        { kode: "E", nama: "DIARE BERDARAH / DISENTRI" },
+        { kode: "F", nama: "TERSANGKA DEMAM TIFOID" },
+        { kode: "G", nama: "SINDROM JAUNDICE AKUT" },
+        { kode: "H", nama: "TERSANGKA CHIKUNGUNYA" },
+        { kode: "J", nama: "TERSANGKA FLU BURUNG" },
+        { kode: "K", nama: "TERSANGKA CAMPAK" },
+        { kode: "L", nama: "TERSANGKA DIFTERI" },
+        { kode: "M", nama: "TERSANGKA PERTUSIS" },
+        { kode: "N", nama: "AFP (LUMPUH LAYU MENDADAK)" },
+        { kode: "P", nama: "KASUS GIGITAN HEWAN PENULAR RABIES (GHPR)" },
+        { kode: "Q", nama: "TERSANGKA ANTRAKS" },
+        { kode: "R", nama: "TERSANGKA LEPTOSPIROSIS" },
+        { kode: "S", nama: "TERSANGKA KOLERA" },
+        { kode: "T", nama: "KLASTER PENYAKIT TIDAK LAZIM" },
+        { kode: "U", nama: "TERSANGKA MENINGITIS" },
+        { kode: "V", nama: "TERSANGKA TETANUS NEONATORUM" },
+        { kode: "W", nama: "TERSANGKA TETANUS" },
+        { kode: "Y", nama: "ILI (INFLUENZA LIKE ILLNESS)" },
+        { kode: "Z", nama: "TERSANGKA HFMD (HAND, FOOT, MOUTH DISEASE)" },
+        { kode: "AA", nama: "ISPA" },
+        { kode: "AC", nama: "SUSPEK COVID-19" }
+      ];
+
+      /* ================= STATE ================= */
+      const state = {
+        session: null,
+        activeTab: "dashboard",
+        pelapor: [],
+        minggu: [],
+        selectedWeekKey: "",
+        kelengkapan: null,
+        rekap: null,
+        loadingWeek: false,
+        weekError: "",
+        monStatusFilter: "all",
+        monSearch: "",
+        monKategori: "",
+        masterSearch: "",
+        masterKategori: "",
+        toastTimer: null
+      };
+
+      /* ================= DOM HELPERS ================= */
+      const $ = (id) => document.getElementById(id);
+
+      function esc(value) {
+        if (value === null || value === undefined) return "";
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message) {
+        const el = $("toast");
+        el.textContent = message;
+        el.hidden = false;
+        if (state.toastTimer) clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          el.hidden = true;
+        }, 3200);
+      }
+
+      /* ================= FORMAT & NORMALISASI ================= */
+      function normalizeDate(value) {
+        if (value === null || value === undefined) return "";
+        const raw = String(value).trim();
+        if (!raw) return "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+        const parsed = new Date(raw);
+        if (!Number.isNaN(parsed.getTime())) {
+          try {
+            return new Intl.DateTimeFormat("en-CA", {
+              timeZone: "Asia/Jakarta",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }).format(parsed);
+          } catch (_err) {
+            const y = parsed.getFullYear();
+            const m = String(parsed.getMonth() + 1).padStart(2, "0");
+            const d = String(parsed.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+          }
+        }
+        const match = raw.match(/(\d{4}-\d{2}-\d{2})/);
+        return match ? match[1] : raw;
+      }
+
+      function getTodayJakarta() {
+        try {
+          return new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Jakarta",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+        } catch (_err) {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+      }
+
+      function dateStrToMs(ymd) {
+        const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return NaN;
+        return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      function weekKeyOf(w) {
+        return `${w.tahun}-${w.minggu_ke}`;
+      }
+
+      function getSelectedWeek() {
+        return state.minggu.find((w) => weekKeyOf(w) === state.selectedWeekKey) || null;
+      }
+
+      function findDefaultWeek(mingguList) {
+        if (!mingguList.length) return null;
+        const todayMs = dateStrToMs(getTodayJakarta());
+        let best = mingguList[0];
+        let bestDiff = Infinity;
+        for (const w of mingguList) {
+          const deadlineMs = dateStrToMs(w.batas_tepat_waktu || w.tgl_selesai || w.tgl_mulai);
+          if (!Number.isNaN(deadlineMs)) {
+            const diff = Math.abs(deadlineMs - todayMs);
+            if (diff < bestDiff) {
+              bestDiff = diff;
+              best = w;
+            }
+          }
+        }
+        return best;
+      }
+
+      function toNum(v) {
+        if (v === null || v === undefined || v === "") return 0;
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function formatInt(v) {
+        return toNum(v).toLocaleString("id-ID");
+      }
+
+      function formatPercent(raw, numerator, denominator) {
+        if (typeof raw === "string" && raw.trim().endsWith("%")) {
+          return raw.trim();
+        }
+        let num = Number(raw);
+        if (!Number.isFinite(num)) {
+          num = denominator > 0 ? (numerator / denominator) * 100 : 0;
+        } else if (denominator > 0 && num > 0 && num <= 1) {
+          // Deteksi bila backend mengirim rasio desimal 0..1 (misal 0.75 vs 75%)
+          const expectedPct = (numerator / denominator) * 100;
+          if (Math.abs(num * 100 - expectedPct) < Math.abs(num - expectedPct)) {
+            num = num * 100;
+          }
+        }
+        const rounded = Math.round(num * 10) / 10;
+        return rounded.toLocaleString("id-ID", {
+          minimumFractionDigits: Number.isInteger(rounded) ? 0 : 1,
+          maximumFractionDigits: 1
+        }) + "%";
+      }
+
+      function percentNumber(raw, numerator, denominator) {
+        if (typeof raw === "string" && raw.trim().endsWith("%")) {
+          const p = parseFloat(raw.replace(",", ".").replace("%", ""));
+          return Number.isFinite(p) ? Math.max(0, Math.min(100, p)) : 0;
+        }
+        let num = Number(raw);
+        if (!Number.isFinite(num)) {
+          num = denominator > 0 ? (numerator / denominator) * 100 : 0;
+        } else if (denominator > 0 && num > 0 && num <= 1) {
+          const expectedPct = (numerator / denominator) * 100;
+          if (Math.abs(num * 100 - expectedPct) < Math.abs(num - expectedPct)) {
+            num = num * 100;
+          }
+        }
+        return Math.max(0, Math.min(100, num));
+      }
+
+      function isPelaporActive(item) {
+        if (item.aktif === undefined || item.aktif === null || item.aktif === "") return true;
+        if (typeof item.aktif === "boolean") return item.aktif;
+        const s = String(item.aktif).trim().toUpperCase();
+        return !(s === "FALSE" || s === "TIDAK" || s === "NONAKTIF" || s === "NO" || s === "0");
+      }
+
+      function getCategoriesList() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        for (const p of state.pelapor) {
+          if (p.kategori && String(p.kategori).trim()) {
+            set.add(String(p.kategori).trim());
+          }
+        }
+        return Array.from(set);
+      }
+
+      /* ================= SESSION STORAGE ================= */
+      function loadSession() {
+        try {
+          const raw = sessionStorage.getItem(SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.token) return null;
+          return parsed;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function saveSession(data) {
+        const sessionObj = {
+          token: String(data.token || ""),
+          username: String(data.username || ""),
+          role: String(data.role || "pelapor"),
+          nama: String(data.nama || data.username || ""),
+          kategori: String(data.kategori || ""),
+          id_pelapor: data.id_pelapor !== null && data.id_pelapor !== undefined ? String(data.id_pelapor).trim() : ""
+        };
+        state.session = sessionObj;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+      }
+
+      function clearSession() {
+        state.session = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        state.pelapor = [];
+        state.minggu = [];
+        state.selectedWeekKey = "";
+        state.kelengkapan = null;
+        state.rekap = null;
+        state.weekError = "";
+        state.monStatusFilter = "all";
+        state.monSearch = "";
+        state.monKategori = "";
+        state.masterSearch = "";
+        state.masterKategori = "";
+        if ($("monSearchInput")) $("monSearchInput").value = "";
+        if ($("monKategoriFilter")) $("monKategoriFilter").value = "";
+        if ($("masterSearchInput")) $("masterSearchInput").value = "";
+        if ($("masterKategoriFilter")) $("masterKategoriFilter").value = "";
+        for (const b of document.querySelectorAll("[data-status-filter]")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-status-filter") === "all" ? "true" : "false");
+        }
+        resetSkdrForm({ resetFaskes: true, hideResult: true });
+      }
+
+      function showLoginError(message) {
+        const box = $("loginAlert");
+        $("loginAlertText").textContent = message;
+        box.hidden = false;
+      }
+
+      function hideLoginError() {
+        $("loginAlert").hidden = true;
+        $("loginAlertText").textContent = "";
+      }
+
+      function showLoginView(message) {
+        $("appShell").hidden = true;
+        $("loginScreen").hidden = false;
+        $("loginPassword").value = "";
+        resetPasswordVisibility();
+        if (message) {
+          showLoginError(message);
+        } else {
+          hideLoginError();
+        }
+      }
+
+      function forceLogout(reasonMessage) {
+        clearSession();
+        showLoginView(reasonMessage || "");
+      }
+
+      function isLoginErrorPayload(payload) {
+        if (!payload || typeof payload !== "object") return false;
+        return (
+          payload.status === "error" &&
+          typeof payload.pesan === "string" &&
+          payload.pesan.toLowerCase().includes("login")
+        );
+      }
+
+      /* ================= API CLIENT ================= */
+      async function parseJsonSafe(response) {
+        const text = await response.text();
+        try {
+          return JSON.parse(text);
+        } catch (_err) {
+          throw new Error("Respons server tidak valid. Pastikan koneksi internet stabil dan coba lagi.");
+        }
+      }
+
+      async function apiGet(params) {
+        if (!state.session || !state.session.token) {
+          forceLogout("Sesi login tidak ditemukan. Silakan masuk kembali.");
+          throw new Error("Sesi login berakhir.");
+        }
+        const search = new URLSearchParams();
+        for (const [k, v] of Object.entries(params)) {
+          search.set(k, String(v));
+        }
+        search.set("token", state.session.token);
+
+        let res;
+        try {
+          res = await fetch(`${SCRIPT_URL}?${search.toString()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+
+        if (!res.ok) {
+          throw new Error(`Server mengembalikan galat (HTTP ${res.status}).`);
+        }
+
+        const data = await parseJsonSafe(res);
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          throw new Error(data.pesan);
+        }
+        if (!data || data.status !== "ok") {
+          throw new Error((data && data.pesan) ? data.pesan : "Gagal memuat data dari server.");
+        }
+        return data.hasil;
+      }
+
+      async function apiPost(bodyObj) {
+        let res;
+        try {
+          res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(bodyObj),
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+
+        if (!res.ok) {
+          throw new Error(`Server mengembalikan galat (HTTP ${res.status}).`);
+        }
+
+        return await parseJsonSafe(res);
+      }
+
+      /* ================= LOGIN & LOGOUT ================= */
+      function resetPasswordVisibility() {
+        const input = $("loginPassword");
+        const btn = $("togglePasswordBtn");
+        input.type = "password";
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", "Lihat password");
+        btn.setAttribute("title", "Lihat password");
+        $("eyeIconShow").hidden = false;
+        $("eyeIconHide").hidden = true;
+      }
+
+      function togglePasswordVisibility() {
+        const input = $("loginPassword");
+        const btn = $("togglePasswordBtn");
+        const showing = input.type === "text";
+        if (showing) {
+          resetPasswordVisibility();
+        } else {
+          input.type = "text";
+          btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label", "Sembunyikan password");
+          btn.setAttribute("title", "Sembunyikan password");
+          $("eyeIconShow").hidden = true;
+          $("eyeIconHide").hidden = false;
+        }
+        input.focus();
+      }
+
+      async function handleLoginSubmit(event) {
+        event.preventDefault();
+        hideLoginError();
+
+        const username = $("loginUsername").value.trim();
+        const password = $("loginPassword").value;
+
+        if (!username || !password) {
+          showLoginError("Username dan password wajib diisi.");
+          return;
+        }
+
+        const btn = $("loginSubmitBtn");
+        btn.disabled = true;
+        $("loginSubmitSpinner").hidden = false;
+        $("loginSubmitText").textContent = "Memeriksa...";
+
+        try {
+          const data = await apiPost({
+            action: "login",
+            username: username,
+            password: password
+          });
+
+          if (!data || data.status !== "ok" || !data.token) {
+            showLoginError((data && data.pesan) ? data.pesan : "Username atau password salah");
+            return;
+          }
+
+          saveSession(data);
+          $("loginPassword").value = "";
+          resetPasswordVisibility();
+          await enterApp();
+        } catch (err) {
+          showLoginError(err.message || "Gagal melakukan login.");
+        } finally {
+          btn.disabled = false;
+          $("loginSubmitSpinner").hidden = true;
+          $("loginSubmitText").textContent = "Masuk";
+        }
+      }
+
+      async function enterApp() {
+        if (!state.session || !state.session.token) {
+          showLoginView();
+          return;
+        }
+
+        $("loginScreen").hidden = true;
+        $("appShell").hidden = false;
+
+        const displayName = state.session.nama || state.session.username || "Pengguna";
+        $("headerAccountName").textContent = displayName;
+        $("mobileAccountName").textContent = displayName;
+        $("mobileAccountRole").textContent = state.session.role ? String(state.session.role).toUpperCase() : "";
+
+        $("formResultBanner").hidden = true;
+        $("formErrorBanner").hidden = true;
+
+        switchTab("dashboard");
+        await loadBootstrapData();
+      }
+
+      async function loadBootstrapData() {
+        $("globalLoading").hidden = false;
+        $("globalError").hidden = true;
+
+        try {
+          const [pelaporRes, mingguRes] = await Promise.all([
+            apiGet({ action: "pelapor" }),
+            apiGet({ action: "minggu" })
+          ]);
+
+          state.pelapor = Array.isArray(pelaporRes) ? pelaporRes : [];
+          state.minggu = Array.isArray(mingguRes)
+            ? mingguRes.map((w) => ({
+                tahun: w.tahun,
+                minggu_ke: w.minggu_ke,
+                tgl_mulai: normalizeDate(w.tgl_mulai),
+                tgl_selesai: normalizeDate(w.tgl_selesai),
+                batas_tepat_waktu: normalizeDate(w.batas_tepat_waktu),
+                label: w.label || `Minggu ${w.minggu_ke} (${w.tahun})`
+              }))
+            : [];
+
+          const defWeek = findDefaultWeek(state.minggu);
+          state.selectedWeekKey = defWeek ? weekKeyOf(defWeek) : "";
+
+          populateCategoryDropdowns();
+          populateWeekDropdowns();
+          syncFormFaskesState();
+          renderMasterPelapor();
+
+          $("globalLoading").hidden = true;
+
+          if (state.selectedWeekKey) {
+            await loadWeekData();
+          } else {
+            renderDashboard();
+            renderMonitoring();
+            renderRekap();
+          }
+        } catch (err) {
+          $("globalLoading").hidden = true;
+          if (!state.session) return; // Sudah logout otomatis karena error login
+          $("globalErrorText").textContent = err.message || "Gagal memuat data awal dari server.";
+          $("globalError").hidden = false;
+          renderDashboard();
+          renderMonitoring();
+          renderRekap();
+          renderMasterPelapor();
+        }
+      }
+
+      async function loadWeekData() {
+        const week = getSelectedWeek();
+        if (!week || !state.session) return;
+
+        state.loadingWeek = true;
+        state.weekError = "";
+        updateWeekMetaBanners();
+        renderDashboard();
+        renderMonitoring();
+        renderRekap();
+
+        try {
+          const [kelengkapanRes, rekapRes] = await Promise.all([
+            apiGet({ action: "kelengkapan", tahun: week.tahun, minggu: week.minggu_ke }),
+            apiGet({ action: "rekap", tahun: week.tahun, minggu: week.minggu_ke })
+          ]);
+
+          state.kelengkapan = kelengkapanRes || null;
+          state.rekap = rekapRes || null;
+        } catch (err) {
+          if (!state.session) return;
+          state.weekError = err.message || "Gagal memuat data minggu terpilih.";
+          state.kelengkapan = null;
+          state.rekap = null;
+        } finally {
+          state.loadingWeek = false;
+          updateWeekMetaBanners();
+          renderDashboard();
+          renderMonitoring();
+          renderRekap();
+          updateFormExistingNotice();
+        }
+      }
+
+      async function refreshPelaporOnly() {
+        if (!state.session) return;
+        const btn = $("refreshPelaporBtn");
+        btn.disabled = true;
+        try {
+          const res = await apiGet({ action: "pelapor" });
+          state.pelapor = Array.isArray(res) ? res : [];
+          populateCategoryDropdowns();
+          syncFormFaskesState();
+          renderMasterPelapor();
+          showToast("Daftar master pelapor diperbarui.");
+        } catch (err) {
+          if (!state.session) return;
+          showToast(err.message || "Gagal memperbarui master pelapor.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* ================= POPULATE DROPDOWNS ================= */
+      function populateWeekDropdowns() {
+        const selects = document.querySelectorAll(".js-week-select");
+        const optionsHtml = state.minggu.length
+          ? state.minggu
+              .map((w) => {
+                const key = weekKeyOf(w);
+                const text = w.label || `Minggu ${w.minggu_ke} - ${w.tahun}`;
+                return `<option value="${esc(key)}">${esc(text)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data minggu --</option>`;
+
+        for (const sel of selects) {
+          sel.innerHTML = optionsHtml;
+          if (state.selectedWeekKey) {
+            sel.value = state.selectedWeekKey;
+          }
+        }
+        updateWeekMetaBanners();
+      }
+
+      function populateCategoryDropdowns() {
+        const categories = getCategoriesList();
+
+        // Filter monitoring & master
+        const filterOpts =
+          `<option value="">Semua Kategori</option>` +
+          categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        const monKat = $("monKategoriFilter");
+        const prevMon = monKat.value;
+        monKat.innerHTML = filterOpts;
+        monKat.value = categories.includes(prevMon) ? prevMon : "";
+
+        const masterKat = $("masterKategoriFilter");
+        const prevMaster = masterKat.value;
+        masterKat.innerHTML = filterOpts;
+        masterKat.value = categories.includes(prevMaster) ? prevMaster : "";
+
+        // Form kategori
+        const formKat = $("formKategoriSelect");
+        const prevFormKat = formKat.value;
+        formKat.innerHTML =
+          `<option value="">-- Pilih Kategori --</option>` +
+          categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        if (categories.includes(prevFormKat)) {
+          formKat.value = prevFormKat;
+        }
+      }
+
+      function updateWeekMetaBanners() {
+        const week = getSelectedWeek();
+        const bannerIds = ["dashWeekMeta", "monWeekMeta", "rekapWeekMeta"];
+        if (!week) {
+          for (const id of bannerIds) $(id).hidden = true;
+          $("formWeekHint").textContent = "";
+          return;
+        }
+        const html = `
+          <span><strong>${esc(week.label)}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Periode: <strong class="tabular">${esc(week.tgl_mulai || "-")}</strong> s.d. <strong class="tabular">${esc(week.tgl_selesai || "-")}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Batas Tepat Waktu: <strong class="tabular">${esc(week.batas_tepat_waktu || "-")}</strong></span>
+        `;
+        for (const id of bannerIds) {
+          const el = $(id);
+          el.innerHTML = html;
+          el.hidden = false;
+        }
+        $("formWeekHint").textContent = `Periode ${week.tgl_mulai || "-"} s.d. ${week.tgl_selesai || "-"} · Batas tepat waktu ${week.batas_tepat_waktu || "-"}`;
+        updateFormWeekGuard();
+      }
+
+      function isWeekBeyondCurrent(week) {
+        if (!week) return false;
+        const todayMs = dateStrToMs(getTodayJakarta());
+        if (Number.isNaN(todayMs)) return false;
+        let startMs = dateStrToMs(week.tgl_mulai);
+        if (Number.isNaN(startMs) && week.tgl_selesai) {
+          const endMs = dateStrToMs(week.tgl_selesai);
+          if (!Number.isNaN(endMs)) {
+            startMs = endMs - 6 * 86400000;
+          }
+        }
+        return !Number.isNaN(startMs) && startMs > todayMs;
+      }
+
+      function findCurrentRunningWeek() {
+        const todayMs = dateStrToMs(getTodayJakarta());
+        if (Number.isNaN(todayMs)) return null;
+        return state.minggu.find((w) => {
+          const startMs = dateStrToMs(w.tgl_mulai);
+          const endMs = dateStrToMs(w.tgl_selesai);
+          return !Number.isNaN(startMs) && !Number.isNaN(endMs) && startMs <= todayMs && todayMs <= endMs;
+        }) || null;
+      }
+
+      function updateFormWeekGuard() {
+        const week = getSelectedWeek();
+        const isFuture = isWeekBeyondCurrent(week);
+        const notice = $("formFutureWeekNotice");
+        const noticeText = $("formFutureWeekNoticeText");
+
+        if (notice && noticeText) {
+          if (isFuture && week) {
+            const running = findCurrentRunningWeek();
+            const todayStr = getTodayJakarta();
+            const suggestion = running
+              ? `Silakan betulkan pilihan minggu epidemiologi ke ${running.label} atau minggu sebelumnya.`
+              : `Silakan betulkan pilihan minggu epidemiologi ke minggu berjalan atau minggu sebelumnya (tanggal hari ini: ${todayStr}).`;
+            noticeText.textContent =
+              `Minggu epidemiologi yang dipilih (${week.label}, mulai ${week.tgl_mulai || "-"}) melebihi minggu berjalan sehingga laporan tidak dapat diinputkan. ${suggestion}`;
+            notice.hidden = false;
+          } else {
+            notice.hidden = true;
+            noticeText.textContent = "";
+          }
+        }
+
+        for (const inp of document.querySelectorAll(".js-kasus-input")) {
+          inp.disabled = isFuture;
+          const wrap = $(`item_${inp.getAttribute("data-kode")}`);
+          if (wrap) wrap.classList.toggle("is-disabled", isFuture);
+        }
+
+        const nihilBtn = $("nihilAllBtn");
+        if (nihilBtn) nihilBtn.disabled = isFuture;
+        if ($("formNamaPelapor")) $("formNamaPelapor").disabled = isFuture;
+        if ($("formNoWa")) $("formNoWa").disabled = isFuture;
+        if ($("formKeterangan")) $("formKeterangan").disabled = isFuture;
+        if ($("formSubmitBtn")) $("formSubmitBtn").disabled = isFuture;
+
+        if (isFuture && $("formExistingNotice")) {
+          $("formExistingNotice").hidden = true;
+        }
+      }
+
+      /* ================= TAB NAVIGATION ================= */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        const tabs = document.querySelectorAll(".nav-tab");
+        for (const btn of tabs) {
+          const isCurrent = btn.getAttribute("data-tab") === tabName;
+          btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        }
+        const panelMap = {
+          dashboard: "tab-dashboard",
+          form: "tab-form",
+          monitoring: "tab-monitoring",
+          rekap: "tab-rekap",
+          master: "tab-master"
+        };
+        for (const [key, id] of Object.entries(panelMap)) {
+          $(id).hidden = key !== tabName;
+        }
+      }
+
+      /* ================= HELPERS FOR PER-KATEGORI ================= */
+      function normalizePerKategori(kel) {
+        if (!kel) return [];
+        const pk = kel.per_kategori;
+        const rows = Array.isArray(kel.hasil) ? kel.hasil : [];
+        const out = [];
+
+        if (Array.isArray(pk) && pk.length) {
+          for (const item of pk) {
+            const total = toNum(item.total_faskes ?? item.total ?? 0);
+            const lengkap = toNum(item.jumlah_lengkap ?? item.lengkap ?? 0);
+            const tidakLengkap = toNum(item.jumlah_tidak_lengkap ?? item.tidak_lengkap ?? Math.max(0, total - lengkap));
+            const tepat = toNum(item.jumlah_tepat_waktu ?? item.tepat_waktu ?? 0);
+            const tidakTepat = toNum(item.jumlah_tidak_tepat_waktu ?? item.tidak_tepat_waktu ?? Math.max(0, total - tepat));
+            out.push({
+              kategori: item.kategori || "-",
+              total,
+              lengkap,
+              tidakLengkap,
+              persenLengkap: formatPercent(item.persen_kelengkapan, lengkap, total),
+              tepat,
+              tidakTepat,
+              persenTepat: formatPercent(item.persen_tepat_waktu, tepat, total)
+            });
+          }
+          return out;
+        }
+
+        if (pk && typeof pk === "object" && Object.keys(pk).length) {
+          for (const [katName, val] of Object.entries(pk)) {
+            if (!val || typeof val !== "object") continue;
+            const total = toNum(val.total_faskes ?? val.total ?? 0);
+            const lengkap = toNum(val.jumlah_lengkap ?? val.lengkap ?? 0);
+            const tidakLengkap = toNum(val.jumlah_tidak_lengkap ?? val.tidak_lengkap ?? Math.max(0, total - lengkap));
+            const tepat = toNum(val.jumlah_tepat_waktu ?? val.tepat_waktu ?? 0);
+            const tidakTepat = toNum(val.jumlah_tidak_tepat_waktu ?? val.tidak_tepat_waktu ?? Math.max(0, total - tepat));
+            out.push({
+              kategori: katName,
+              total,
+              lengkap,
+              tidakLengkap,
+              persenLengkap: formatPercent(val.persen_kelengkapan, lengkap, total),
+              tepat,
+              tidakTepat,
+              persenTepat: formatPercent(val.persen_tepat_waktu, tepat, total)
+            });
+          }
+          return out;
+        }
+
+        // Fallback kalkulasi dari baris hasil bila per_kategori belum dikirim backend
+        if (rows.length) {
+          const map = new Map();
+          for (const r of rows) {
+            const kat = r.kategori || "Lainnya";
+            if (!map.has(kat)) {
+              map.set(kat, { kategori: kat, total: 0, lengkap: 0, tidakLengkap: 0, tepat: 0, tidakTepat: 0 });
+            }
+            const g = map.get(kat);
+            g.total += 1;
+            const isLengkap = String(r.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP";
+            const isTepat = String(r.status_tepat_waktu || "").trim().toUpperCase() === "TEPAT WAKTU";
+            if (isLengkap) g.lengkap += 1; else g.tidakLengkap += 1;
+            if (isTepat) g.tepat += 1; else g.tidakTepat += 1;
+          }
+          for (const g of map.values()) {
+            out.push({
+              ...g,
+              persenLengkap: formatPercent(undefined, g.lengkap, g.total),
+              persenTepat: formatPercent(undefined, g.tepat, g.total)
+            });
+          }
+        }
+        return out;
+      }
+
+      function renderPerKategoriPanel(title, kel) {
+        const list = normalizePerKategori(kel);
+        if (!list.length) return "";
+        const rowsHtml = list
+          .map(
+            (k) => `
+            <tr>
+              <td class="faskes-name">${esc(k.kategori)}</td>
+              <td class="num">${formatInt(k.total)}</td>
+              <td class="num" style="color:var(--green-text);font-weight:600">${formatInt(k.lengkap)}</td>
+              <td class="num" style="color:${k.tidakLengkap > 0 ? "var(--red-text)" : "var(--text-muted)"};font-weight:${k.tidakLengkap > 0 ? 600 : 400}">${formatInt(k.tidakLengkap)}</td>
+              <td class="num strong-val">${esc(k.persenLengkap)}</td>
+              <td class="num" style="color:var(--green-text);font-weight:600">${formatInt(k.tepat)}</td>
+              <td class="num" style="color:${k.tidakTepat > 0 ? "var(--red-text)" : "var(--text-muted)"};font-weight:${k.tidakTepat > 0 ? 600 : 400}">${formatInt(k.tidakTepat)}</td>
+              <td class="num strong-val">${esc(k.persenTepat)}</td>
+            </tr>`
+          )
+          .join("");
+
+        return `
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">${esc(title)}</h2>
+                <p class="panel-desc">Distribusi kelengkapan dan ketepatan waktu berdasarkan kategori fasilitas kesehatan.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kategori</th>
+                    <th class="num">Total Faskes</th>
+                    <th class="num">Lengkap</th>
+                    <th class="num">Tidak Lengkap</th>
+                    <th class="num">% Kelengkapan</th>
+                    <th class="num">Tepat Waktu</th>
+                    <th class="num">Tidak Tepat Waktu</th>
+                    <th class="num">% Tepat Waktu</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      /* ================= RENDER: DASHBOARD ================= */
+      function renderDashboard() {
+        const container = $("dashContent");
+
+        if (state.loadingWeek) {
+          container.innerHTML = `
+            <div class="panel"><div class="state-box">
+              <div class="spinner spinner-lg" aria-hidden="true"></div>
+              <p class="state-title">Memuat ringkasan dashboard...</p>
+            </div></div>`;
+          return;
+        }
+
+        if (state.weekError) {
+          container.innerHTML = `
+            <div class="alert alert-error" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>${esc(state.weekError)}</span>
+            </div>`;
+          return;
+        }
+
+        const kel = state.kelengkapan;
+        if (!kel) {
+          container.innerHTML = `
+            <div class="panel"><div class="state-box">
+              <p class="state-title">Belum ada data untuk ditampilkan</p>
+              <p class="state-desc">Pilih minggu epidemiologi atau tekan Muat Ulang untuk mengambil data terbaru dari server.</p>
+            </div></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tidakLengkap = toNum(kel.jumlah_tidak_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const tidakTepat = toNum(kel.jumlah_tidak_tepat_waktu);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        container.innerHTML = `
+          <div class="kpi-grid kpi-grid-7">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Faskes</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(total)}</span>
+              <span class="kpi-sub">Faskes terdaftar</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label">Lengkap</span>
+              <span class="kpi-value kpi-value-green">${formatInt(lengkap)}</span>
+              <span class="kpi-sub">Sudah mengirim laporan</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label">Tidak Lengkap</span>
+              <span class="kpi-value kpi-value-red">${formatInt(tidakLengkap)}</span>
+              <span class="kpi-sub">Belum mengirim laporan</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div>
+              </div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} / ${formatInt(total)} faskes</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label">Tepat Waktu</span>
+              <span class="kpi-value kpi-value-green">${formatInt(tepat)}</span>
+              <span class="kpi-sub">Sesuai batas Minggu–Senin</span>
+            </div>
+
+            <div class="kpi-card">
+              <span class="kpi-label">Tidak Tepat Waktu</span>
+              <span class="kpi-value kpi-value-red">${formatInt(tidakTepat)}</span>
+              <span class="kpi-sub">Terlambat atau belum lapor</span>
+            </div>
+
+            <div class="kpi-card kpi-card-wide kpi-card-feature">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div>
+              </div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} / ${formatInt(total)} faskes</span>
+            </div>
+          </div>
+
+          ${renderPerKategoriPanel("Rincian per Kategori", kel)}
+        `;
+      }
+
+      /* ================= RENDER: MONITORING ================= */
+      function renderMonitoring() {
+        const sumEl = $("monSummaryContent");
+        const tblEl = $("monTableContainer");
+
+        if (state.loadingWeek) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `
+            <div class="state-box">
+              <div class="spinner spinner-lg" aria-hidden="true"></div>
+              <p class="state-title">Memuat data monitoring kelengkapan...</p>
+            </div>`;
+          return;
+        }
+
+        if (state.weekError) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Gagal memuat monitoring</p>
+              <p class="state-desc">${esc(state.weekError)}</p>
+            </div>`;
+          return;
+        }
+
+        const kel = state.kelengkapan;
+        if (!kel) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Belum ada data monitoring</p>
+              <p class="state-desc">Pilih minggu epidemiologi untuk menampilkan status pelaporan.</p>
+            </div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        sumEl.innerHTML = `
+          <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div>
+              </div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} dari ${formatInt(total)} faskes lengkap</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div>
+              </div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} dari ${formatInt(total)} faskes tepat waktu</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel("Ringkasan per Kategori", kel)}
+        `;
+
+        const allRows = Array.isArray(kel.hasil) ? kel.hasil : [];
+        const q = state.monSearch.trim().toLowerCase();
+        const kat = state.monKategori;
+        const sf = state.monStatusFilter;
+
+        const filtered = allRows.filter((row) => {
+          const isLengkap = String(row.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP";
+          const isTepat = String(row.status_tepat_waktu || "").trim().toUpperCase() === "TEPAT WAKTU";
+          if (sf === "lengkap" && !isLengkap) return false;
+          if (sf === "belum" && isLengkap) return false;
+          if (sf === "tepat" && !isTepat) return false;
+          if (sf === "telat" && isTepat) return false;
+          if (kat && String(row.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${row.nama_faskes || ""} ${row.kategori || ""} ${row.id_pelapor || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          tblEl.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Tidak ada faskes yang sesuai filter</p>
+              <p class="state-desc">Ubah kata kunci pencarian, kategori, atau filter status untuk melihat data lainnya.</p>
+            </div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((row, idx) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglLapor = normalizeDate(row.tgl_lapor) || "-";
+            const hariLapor = row.hari_lapor ? String(row.hari_lapor) : "-";
+            const totalKasus = row.total_kasus !== null && row.total_kasus !== undefined && row.total_kasus !== "" ? formatInt(row.total_kasus) : "-";
+
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="faskes-name">${esc(row.nama_faskes || "-")}</td>
+                <td>${esc(row.kategori || "-")}</td>
+                <td class="center"><span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span></td>
+                <td class="center"><span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span></td>
+                <td class="tabular" style="white-space:nowrap">${esc(tglLapor)}</td>
+                <td style="white-space:nowrap">${esc(hariLapor)}</td>
+                <td class="num ${toNum(row.total_kasus) === 0 ? "zero-val" : "strong-val"}">${esc(totalKasus)}</td>
+              </tr>`;
+          })
+          .join("");
+
+        tblEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Status Kelengkapan</th>
+                  <th class="center">Status Tepat Waktu</th>
+                  <th>Tgl Lapor</th>
+                  <th>Hari Lapor</th>
+                  <th class="num">Total Kasus</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
+      }
+
+      /* ================= RENDER: REKAP MINGGUAN ================= */
+      function computeRekapRows() {
+        const rekap = state.rekap || {};
+        const cols = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
+        const totals = {
+          "UPT Puskesmas": 0,
+          "TPMD": 0,
+          "Klinik Pratama": 0,
+          "BPM": 0,
+          "TOTAL": 0
+        };
+
+        const rows = PENYAKIT_SKDR.map((p) => {
+          const d = rekap[p.kode] || {};
+          const vPkm = toNum(d["UPT Puskesmas"]);
+          const vTpmd = toNum(d["TPMD"]);
+          const vKlinik = toNum(d["Klinik Pratama"]);
+          const vBpm = toNum(d["BPM"]);
+          const rowTotal = d["TOTAL"] !== undefined && d["TOTAL"] !== null && d["TOTAL"] !== ""
+            ? toNum(d["TOTAL"])
+            : vPkm + vTpmd + vKlinik + vBpm;
+
+          totals["UPT Puskesmas"] += vPkm;
+          totals["TPMD"] += vTpmd;
+          totals["Klinik Pratama"] += vKlinik;
+          totals["BPM"] += vBpm;
+          totals["TOTAL"] += rowTotal;
+
+          return {
+            kode: p.kode,
+            nama: p.nama,
+            pkm: vPkm,
+            tpmd: vTpmd,
+            klinik: vKlinik,
+            bpm: vBpm,
+            total: rowTotal
+          };
+        });
+
+        return { cols, rows, totals };
+      }
+
+      function renderRekap() {
+        const container = $("rekapTableContainer");
+        const csvBtn = $("downloadCsvBtn");
+
+        if (state.loadingWeek) {
+          csvBtn.disabled = true;
+          container.innerHTML = `
+            <div class="state-box">
+              <div class="spinner spinner-lg" aria-hidden="true"></div>
+              <p class="state-title">Memuat rekap laporan mingguan...</p>
+            </div>`;
+          return;
+        }
+
+        if (state.weekError) {
+          csvBtn.disabled = true;
+          container.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Gagal memuat rekap mingguan</p>
+              <p class="state-desc">${esc(state.weekError)}</p>
+            </div>`;
+          return;
+        }
+
+        if (!state.rekap) {
+          csvBtn.disabled = true;
+          container.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Belum ada data rekap</p>
+              <p class="state-desc">Pilih minggu epidemiologi untuk menampilkan tabel rekap mingguan.</p>
+            </div>`;
+          return;
+        }
+
+        csvBtn.disabled = false;
+        const { rows, totals } = computeRekapRows();
+        const cell = (v) => `<td class="num ${v === 0 ? "zero-val" : "strong-val"}">${formatInt(v)}</td>`;
+
+        const rowsHtml = rows
+          .map(
+            (r) => `
+            <tr>
+              <td class="code-cell">${esc(r.kode)}</td>
+              <td class="faskes-name">${esc(r.nama)}</td>
+              ${cell(r.pkm)}
+              ${cell(r.tpmd)}
+              ${cell(r.klinik)}
+              ${cell(r.bpm)}
+              <td class="num ${r.total === 0 ? "zero-val" : "strong-val"}" style="${r.total > 0 ? "color:var(--teal-dark)" : ""}">${formatInt(r.total)}</td>
+            </tr>`
+          )
+          .join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table data-table-rekap">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Nama Penyakit</th>
+                  <th class="num">UPT Puskesmas</th>
+                  <th class="num">TPMD</th>
+                  <th class="num">Klinik Pratama</th>
+                  <th class="num">BPM</th>
+                  <th class="num">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">TOTAL</td>
+                  <td class="num">${formatInt(totals["UPT Puskesmas"])}</td>
+                  <td class="num">${formatInt(totals["TPMD"])}</td>
+                  <td class="num">${formatInt(totals["Klinik Pratama"])}</td>
+                  <td class="num">${formatInt(totals["BPM"])}</td>
+                  <td class="num">${formatInt(totals["TOTAL"])}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>`;
+      }
+
+      function csvCell(val) {
+        const s = String(val === null || val === undefined ? "" : val);
+        if (/[",\r\n]/.test(s)) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      }
+
+      function downloadRekapCsv() {
+        const week = getSelectedWeek();
+        if (!state.rekap || !week) return;
+        const { rows, totals } = computeRekapRows();
+        const header = ["Kode", "Nama Penyakit", "UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM", "TOTAL"];
+        const lines = [header.map(csvCell).join(",")];
+        for (const r of rows) {
+          lines.push([r.kode, r.nama, r.pkm, r.tpmd, r.klinik, r.bpm, r.total].map(csvCell).join(","));
+        }
+        lines.push(["", "TOTAL", totals["UPT Puskesmas"], totals["TPMD"], totals["Klinik Pratama"], totals["BPM"], totals["TOTAL"]].map(csvCell).join(","));
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rekap-skdr-sananwetan-${week.tahun}-m${week.minggu_ke}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File CSV rekap mingguan diunduh.");
+      }
+
+      /* ================= RENDER: MASTER PELAPOR ================= */
+      function renderMasterPelapor() {
+        const container = $("masterTableContainer");
+        const countEl = $("masterCountInfo");
+        const all = state.pelapor;
+        const q = state.masterSearch.trim().toLowerCase();
+        const kat = state.masterKategori;
+
+        const filtered = all.filter((p) => {
+          if (kat && String(p.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""} ${p.penanggung_jawab || ""} ${p.kelurahan || ""} ${p.no_wa || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
+
+        if (!all.length) {
+          container.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Belum ada data pelapor</p>
+              <p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server.</p>
+            </div>`;
+          return;
+        }
+
+        if (!filtered.length) {
+          container.innerHTML = `
+            <div class="state-box">
+              <p class="state-title">Tidak ada hasil pencarian</p>
+              <p class="state-desc">Coba kata kunci atau kategori lain.</p>
+            </div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((p, idx) => {
+            const active = isPelaporActive(p);
+            const rawWa = String(p.no_wa || "").trim();
+            const waDisplay = rawWa ? `<span class="tabular">${esc(rawWa)}</span>` : "-";
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
+                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
+                <td>${esc(p.kategori || "-")}</td>
+                <td>${esc(p.penanggung_jawab || "-")}</td>
+                <td>${waDisplay}</td>
+                <td>${esc(p.kelurahan || "-")}</td>
+                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>ID Pelapor</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th>Penanggung Jawab</th>
+                  <th>No. WA</th>
+                  <th>Kelurahan</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }
+
+      /* ================= FORM SKDR ================= */
+      function buildDiseaseInputs() {
+        const grid = $("diseaseInputsGrid");
+        grid.innerHTML = PENYAKIT_SKDR.map((p) => {
+          const inputId = `kasus_${p.kode}`;
+          return `
+            <div class="disease-item" id="item_${esc(p.kode)}">
+              <label class="disease-label" for="${esc(inputId)}">
+                <span class="disease-code">${esc(p.kode)}</span>
+                <span class="disease-name">${esc(p.nama)}</span>
+              </label>
+              <input
+                id="${esc(inputId)}"
+                data-kode="${esc(p.kode)}"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                value="0"
+                class="disease-input js-kasus-input"
+                aria-label="${esc(p.kode + " " + p.nama)}"
+              />
+            </div>`;
+        }).join("");
+      }
+
+      function updateFormTotalCounter() {
+        let total = 0;
+        const inputs = document.querySelectorAll(".js-kasus-input");
+        for (const inp of inputs) {
+          const val = Math.max(0, Math.floor(Number(inp.value) || 0));
+          total += val;
+          const wrap = $(`item_${inp.getAttribute("data-kode")}`);
+          if (wrap) wrap.classList.toggle("has-value", val > 0);
+        }
+        $("formTotalCases").textContent = formatInt(total);
+        $("formTotalCasesBottom").textContent = formatInt(total);
+      }
+
+      function setAllDiseasesZero() {
+        const inputs = document.querySelectorAll(".js-kasus-input");
+        for (const inp of inputs) {
+          inp.value = "0";
+        }
+        updateFormTotalCounter();
+        showToast("Semua 25 penyakit direset ke 0 (Nihil).");
+      }
+
+      function populateFormFaskesByKategori(selectedKategori, preferredId) {
+        const faskesSel = $("formFaskesSelect");
+        const lockedId = state.session && state.session.id_pelapor ? state.session.id_pelapor : "";
+
+        if (!selectedKategori) {
+          faskesSel.innerHTML = `<option value="">-- Pilih Kategori Terlebih Dahulu --</option>`;
+          return;
+        }
+
+        const list = state.pelapor.filter((p) => {
+          const sameKat = String(p.kategori || "").trim() === selectedKategori;
+          if (!sameKat) return false;
+          if (lockedId && String(p.id_pelapor || "").trim() === lockedId) return true;
+          return isPelaporActive(p);
+        });
+
+        let html = `<option value="">-- Pilih Nama Faskes --</option>`;
+        for (const p of list) {
+          const id = String(p.id_pelapor || "").trim();
+          const label = isPelaporActive(p) ? p.nama_faskes : `${p.nama_faskes} (Nonaktif)`;
+          html += `<option value="${esc(id)}">${esc(label || id)}</option>`;
+        }
+
+        // Bila terkunci namun tidak ditemukan di daftar pelapor
+        if (lockedId && !list.some((p) => String(p.id_pelapor || "").trim() === lockedId)) {
+          const fallbackName = (state.session && state.session.nama) || lockedId;
+          html += `<option value="${esc(lockedId)}">${esc(fallbackName)}</option>`;
+        }
+
+        faskesSel.innerHTML = html;
+
+        if (preferredId) {
+          faskesSel.value = preferredId;
+        }
+      }
+
+      function syncFormFaskesState() {
+        const katSel = $("formKategoriSelect");
+        const faskesSel = $("formFaskesSelect");
+        const lockNotice = $("formLockNotice");
+        const lockedId = state.session && state.session.id_pelapor ? state.session.id_pelapor : "";
+
+        if (lockedId) {
+          const found = state.pelapor.find((p) => String(p.id_pelapor || "").trim() === lockedId);
+          const katValue = (found && found.kategori) || (state.session && state.session.kategori) || "";
+          const faskesLabel = (found && found.nama_faskes) || (state.session && state.session.nama) || lockedId;
+
+          if (katValue) {
+            const exists = Array.from(katSel.options).some((opt) => opt.value === katValue);
+            if (!exists) {
+              const opt = document.createElement("option");
+              opt.value = katValue;
+              opt.textContent = katValue;
+              katSel.appendChild(opt);
+            }
+            katSel.value = katValue;
+          }
+
+          populateFormFaskesByKategori(katSel.value, lockedId);
+          faskesSel.value = lockedId;
+          katSel.disabled = true;
+          faskesSel.disabled = true;
+
+          $("formLockNoticeText").textContent = `Akun ini terkunci pada fasilitas kesehatan: ${faskesLabel}${katValue ? " (" + katValue + ")" : ""}.`;
+          lockNotice.hidden = false;
+        } else {
+          katSel.disabled = false;
+          faskesSel.disabled = false;
+          lockNotice.hidden = true;
+          const prevFaskes = faskesSel.value;
+          populateFormFaskesByKategori(katSel.value, prevFaskes);
+        }
+
+        updateFormExistingNotice();
+      }
+
+      function updateFormExistingNotice() {
+        const notice = $("formExistingNotice");
+        const idPelapor = $("formFaskesSelect").value;
+        const rows = state.kelengkapan && Array.isArray(state.kelengkapan.hasil) ? state.kelengkapan.hasil : [];
+        if (!idPelapor || !rows.length) {
+          notice.hidden = true;
+          return;
+        }
+        const existing = rows.find((r) => String(r.id_pelapor || "").trim() === String(idPelapor).trim());
+        if (existing && String(existing.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP") {
+          const tgl = normalizeDate(existing.tgl_lapor) || "-";
+          const kasus = formatInt(existing.total_kasus);
+          $("formExistingNoticeText").textContent =
+            `Faskes ini sudah melapor pada minggu terpilih (${tgl}, total ${kasus} kasus). Mengirim ulang akan memperbarui laporan sebelumnya.`;
+          notice.hidden = false;
+        } else {
+          notice.hidden = true;
+        }
+      }
+
+      function showFormError(msg) {
+        $("formErrorText").textContent = msg;
+        $("formErrorBanner").hidden = false;
+        $("formErrorBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function hideFormError() {
+        $("formErrorBanner").hidden = true;
+        $("formErrorText").textContent = "";
+      }
+
+      function resetSkdrForm(options) {
+        const opts = options || {};
+        const resetFaskes = Boolean(opts.resetFaskes);
+        const hideResult = opts.hideResult !== false;
+        const lockedId = state.session && state.session.id_pelapor ? state.session.id_pelapor : "";
+
+        for (const inp of document.querySelectorAll(".js-kasus-input")) {
+          inp.value = "0";
+        }
+        updateFormTotalCounter();
+
+        if ($("formNamaPelapor")) $("formNamaPelapor").value = "";
+        if ($("formNoWa")) $("formNoWa").value = "";
+        if ($("formKeterangan")) $("formKeterangan").value = "";
+        if ($("formErrorBanner")) hideFormError();
+
+        if (hideResult && $("formResultBanner")) {
+          $("formResultBanner").hidden = true;
+          $("formResultBanner").innerHTML = "";
+        }
+
+        if (resetFaskes && !lockedId) {
+          const katSel = $("formKategoriSelect");
+          const faskesSel = $("formFaskesSelect");
+          if (katSel) {
+            katSel.disabled = false;
+            katSel.value = "";
+          }
+          if (faskesSel) {
+            faskesSel.disabled = false;
+            populateFormFaskesByKategori("", "");
+          }
+        }
+
+        updateFormExistingNotice();
+        updateFormWeekGuard();
+      }
+
+      function showFormResult(res, meta) {
+        const banner = $("formResultBanner");
+        const isUpdate = String(res.aksi || "").toLowerCase() === "update";
+        const stLengkap = String(res.status_kelengkapan || "LENGKAP").toUpperCase();
+        const stTepat = String(res.status_tepat_waktu || "-").toUpperCase();
+        const isTepat = stTepat === "TEPAT WAKTU";
+        const hariLapor = res.hari_lapor || "-";
+        const totalKasus = formatInt(res.total_kasus);
+
+        banner.className = "alert alert-success";
+        banner.style.marginBottom = "20px";
+        banner.setAttribute("role", "status");
+        banner.innerHTML = `
+          <div style="display:flex;align-items:flex-start;gap:10px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <div style="flex:1">
+              <div style="font-size:1.05rem;font-weight:700">
+                ${isUpdate ? "Laporan lama diperbarui." : "Laporan baru berhasil dikirim."}
+              </div>
+              <div style="margin-top:4px;font-size:0.94rem">
+                <strong>${esc(meta.nama_faskes)}</strong> (${esc(meta.kategori)}) — ${esc(meta.weekLabel)}
+              </div>
+              <div class="result-grid">
+                <div class="result-item">
+                  <div class="result-item-label">Status Kelengkapan</div>
+                  <div class="result-item-val"><span class="badge badge-green">${esc(stLengkap)}</span></div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Status Tepat Waktu</div>
+                  <div class="result-item-val"><span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span></div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Hari Lapor</div>
+                  <div class="result-item-val">${esc(hariLapor)}</div>
+                </div>
+                <div class="result-item">
+                  <div class="result-item-label">Total Kasus</div>
+                  <div class="result-item-val tabular">${esc(totalKasus)}</div>
+                </div>
+              </div>
+              <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text)">
+                Form di bawah telah direset ke laporan baru sehingga siap untuk input berikutnya.
+              </div>
+            </div>
+          </div>`;
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function handleSkdrSubmit(event) {
+        event.preventDefault();
+        hideFormError();
+        $("formResultBanner").hidden = true;
+
+        if (!state.session || !state.session.token) {
+          forceLogout("Sesi login telah berakhir. Silakan masuk kembali.");
+          return;
+        }
+
+        const week = getSelectedWeek();
+        if (!week) {
+          showFormError("Silakan pilih minggu epidemiologi terlebih dahulu.");
+          return;
+        }
+
+        if (isWeekBeyondCurrent(week)) {
+          updateFormWeekGuard();
+          showFormError("Minggu epidemiologi yang dipilih melebihi minggu berjalan. Silakan betulkan minggu epidemiologi terlebih dahulu.");
+          $("formWeekSelect").focus();
+          return;
+        }
+
+        const kategori = $("formKategoriSelect").value.trim();
+        const idPelapor = $("formFaskesSelect").value.trim();
+        if (!kategori) {
+          showFormError("Silakan pilih kategori fasilitas kesehatan.");
+          $("formKategoriSelect").focus();
+          return;
+        }
+        if (!idPelapor) {
+          showFormError("Silakan pilih nama fasilitas kesehatan.");
+          $("formFaskesSelect").focus();
+          return;
+        }
+
+        const matchedPelapor = state.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("formFaskesSelect").options[$("formFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+
+        const kasus = {};
+        for (const p of PENYAKIT_SKDR) {
+          const inp = $(`kasus_${p.kode}`);
+          const raw = inp ? inp.value.trim() : "0";
+          const num = raw === "" ? 0 : Number(raw);
+          if (!Number.isFinite(num) || num < 0 || !Number.isInteger(num)) {
+            showFormError(`Nilai kasus untuk ${p.kode} - ${p.nama} harus berupa bilangan bulat 0 atau lebih.`);
+            if (inp) inp.focus();
+            return;
+          }
+          kasus[p.kode] = num;
+        }
+
+        const payload = {
+          token: state.session.token,
+          tahun: Number(week.tahun),
+          minggu_ke: Number(week.minggu_ke),
+          tgl_mulai: week.tgl_mulai,
+          tgl_selesai: week.tgl_selesai,
+          id_pelapor: idPelapor,
+          nama_faskes: namaFaskes,
+          kategori: kategori,
+          kasus: kasus,
+          nama_pelapor: $("formNamaPelapor").value.trim(),
+          no_wa: $("formNoWa").value.trim(),
+          keterangan: $("formKeterangan").value.trim()
+        };
+
+        const btn = $("formSubmitBtn");
+        btn.disabled = true;
+        $("formSubmitSpinner").hidden = false;
+        $("formSubmitText").textContent = "Mengirim...";
+
+        try {
+          const res = await apiPost(payload);
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showFormError((res && res.pesan) ? res.pesan : "Gagal menyimpan laporan ke server.");
+            return;
+          }
+
+          showFormResult(res, {
+            nama_faskes: namaFaskes,
+            kategori: kategori,
+            weekLabel: week.label
+          });
+          resetSkdrForm({ resetFaskes: true, hideResult: false });
+          showToast(res.aksi === "update" ? "Laporan lama berhasil diperbarui. Form direset ke baru." : "Laporan baru berhasil disimpan. Form direset ke baru.");
+
+          // Perbarui data Dashboard, Monitoring, dan Rekap secara langsung
+          await loadWeekData();
+        } catch (err) {
+          showFormError(err.message || "Terjadi kesalahan saat mengirim laporan.");
+        } finally {
+          $("formSubmitSpinner").hidden = true;
+          $("formSubmitText").textContent = "Kirim Laporan";
+          updateFormWeekGuard();
+        }
+      }
+
+      /* ================= EVENT LISTENERS ================= */
+      function bindEvents() {
+        $("loginForm").addEventListener("submit", handleLoginSubmit);
+        $("togglePasswordBtn").addEventListener("click", togglePasswordVisibility);
+
+        $("logoutBtn").addEventListener("click", () => {
+          forceLogout("");
+        });
+
+        $("brandHomeLink").addEventListener("click", (e) => {
+          e.preventDefault();
+          switchTab("dashboard");
+        });
+
+        $("globalRetryBtn").addEventListener("click", () => {
+          loadBootstrapData();
+        });
+
+        // Tabs
+        for (const tabBtn of document.querySelectorAll(".nav-tab")) {
+          tabBtn.addEventListener("click", () => {
+            switchTab(tabBtn.getAttribute("data-tab"));
+          });
+        }
+
+        // Synced week selectors
+        for (const sel of document.querySelectorAll(".js-week-select")) {
+          sel.addEventListener("change", (e) => {
+            const val = e.target.value;
+            state.selectedWeekKey = val;
+            for (const other of document.querySelectorAll(".js-week-select")) {
+              if (other !== e.target) other.value = val;
+            }
+            resetSkdrForm({ resetFaskes: false, hideResult: true });
+            const chosenWeek = getSelectedWeek();
+            if (isWeekBeyondCurrent(chosenWeek) && state.activeTab === "form") {
+              showToast("Minggu epidemiologi melebihi minggu berjalan. Silakan betulkan minggu epidemiologi.");
+            }
+            loadWeekData();
+          });
+        }
+
+        // Refresh buttons
+        for (const btn of document.querySelectorAll(".js-refresh-btn")) {
+          btn.addEventListener("click", () => {
+            loadWeekData();
+          });
+        }
+
+        // Form events
+        $("formKategoriSelect").addEventListener("change", (e) => {
+          populateFormFaskesByKategori(e.target.value, "");
+          resetSkdrForm({ resetFaskes: false, hideResult: true });
+        });
+
+        $("formFaskesSelect").addEventListener("change", () => {
+          resetSkdrForm({ resetFaskes: false, hideResult: true });
+        });
+
+        $("resetFormBtn").addEventListener("click", () => {
+          resetSkdrForm({ resetFaskes: true, hideResult: true });
+          showToast("Form direset ke laporan baru.");
+        });
+
+        $("diseaseInputsGrid").addEventListener("input", (e) => {
+          if (e.target.classList.contains("js-kasus-input")) {
+            updateFormTotalCounter();
+          }
+        });
+
+        $("diseaseInputsGrid").addEventListener("focusin", (e) => {
+          if (e.target.classList.contains("js-kasus-input")) {
+            e.target.select();
+          }
+        });
+
+        $("diseaseInputsGrid").addEventListener("focusout", (e) => {
+          if (e.target.classList.contains("js-kasus-input")) {
+            const val = e.target.value.trim();
+            const n = val === "" ? 0 : Math.max(0, Math.floor(Number(val) || 0));
+            e.target.value = String(n);
+            updateFormTotalCounter();
+          }
+        });
+
+        $("nihilAllBtn").addEventListener("click", setAllDiseasesZero);
+        $("skdrForm").addEventListener("submit", handleSkdrSubmit);
+
+        // Monitoring filters
+        $("monSearchInput").addEventListener("input", (e) => {
+          state.monSearch = e.target.value;
+          renderMonitoring();
+        });
+
+        $("monKategoriFilter").addEventListener("change", (e) => {
+          state.monKategori = e.target.value;
+          renderMonitoring();
+        });
+
+        for (const btn of document.querySelectorAll("[data-status-filter]")) {
+          btn.addEventListener("click", () => {
+            state.monStatusFilter = btn.getAttribute("data-status-filter");
+            for (const b of document.querySelectorAll("[data-status-filter]")) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+            renderMonitoring();
+          });
+        }
+
+        // Rekap CSV
+        $("downloadCsvBtn").addEventListener("click", downloadRekapCsv);
+
+        // Master Pelapor
+        $("refreshPelaporBtn").addEventListener("click", refreshPelaporOnly);
+        $("masterSearchInput").addEventListener("input", (e) => {
+          state.masterSearch = e.target.value;
+          renderMasterPelapor();
+        });
+        $("masterKategoriFilter").addEventListener("change", (e) => {
+          state.masterKategori = e.target.value;
+          renderMasterPelapor();
+        });
+      }
+
+      /* ================= INIT ================= */
+      function init() {
+        buildDiseaseInputs();
+        bindEvents();
+
+        const existingSession = loadSession();
+        if (existingSession && existingSession.token) {
+          state.session = existingSession;
+          enterApp();
+        } else {
+          showLoginView("");
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

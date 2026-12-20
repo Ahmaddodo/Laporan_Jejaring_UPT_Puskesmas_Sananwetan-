@@ -1,0 +1,6 @@
+{
+  "name": "WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN",
+  "description": "Aplikasi pelaporan mingguan SKDR jejaring UPT Puskesmas Sananwetan berbasis HTML, CSS, dan JavaScript vanilla.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
