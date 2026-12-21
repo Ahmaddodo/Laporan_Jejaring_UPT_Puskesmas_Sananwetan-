@@ -2215,7 +2215,7 @@
               <p class="page-subtitle">Unggah file Excel (.xlsx) template 80 kolom (sheet data_ptm, data mulai baris 3).</p>
             </div>
             <div class="toolbar">
-              <a id="ptmTemplateLink" href="#" class="btn btn-soft" rel="noopener noreferrer">
+              <a id="ptmTemplateLink" href="%BASE_URL%Template_Laporan_PTM_Jejaring_Sananwetan.xlsx" download="Template_Laporan_PTM_Jejaring_Sananwetan.xlsx" class="btn btn-soft">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
@@ -2669,6 +2669,14 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <script type="module">
+    const tplLink = document.getElementById("ptmTemplateLink");
+    if (tplLink) {
+      tplLink.href = import.meta.env.BASE_URL + "Template_Laporan_PTM_Jejaring_Sananwetan.xlsx";
+      tplLink.setAttribute("download", "Template_Laporan_PTM_Jejaring_Sananwetan.xlsx");
+    }
+  </script>
+
   <script>
     (function () {
       "use strict";
@@ -2676,8 +2684,6 @@
       /* ================= KONFIGURASI BACKEND ================= */
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnVHQHSiu8Df9NytyUjFUqA_YNvSxxMHgYvGTwFAefghkua2ZTV_OT3HEh6YfTsh_/exec";
       const SCRIPT_URL_PTM = "https://script.google.com/macros/s/AKfycby_AIrQbSiVfIWHhXfWTbhbRYYUGSeQuzzvOfeYuIIuGyts6AyWPMMdZYt3OMoSwFcS/exec";
-      // Isi link file template Excel PTM yang disediakan admin (Google Drive / GitHub Pages / dll.)
-      const PTM_TEMPLATE_URL = "";
       const SESSION_KEY = "skdr_sananwetan_session_v1";
       const TOKEN_SKDR_KEY = "token_skdr";
       const TOKEN_PTM_KEY = "token_ptm";
@@ -4549,14 +4555,6 @@
           });
         }
 
-        // PTM template link
-        $("ptmTemplateLink").addEventListener("click", (e) => {
-          if (!PTM_TEMPLATE_URL) {
-            e.preventDefault();
-            showToast("Link file template Excel PTM belum diisi oleh admin.");
-          }
-        });
-
         // PTM Upload events
         $("ptmUploadKategoriSelect").addEventListener("change", (e) => {
           populatePtmFormFaskesByKategori(e.target.value, "");
@@ -5046,16 +5044,6 @@
           populatePtmMonthDropdowns();
           syncPtmFormFaskesState();
           renderPtmMasterPelapor();
-
-          // Set link template Excel PTM
-          const tplLink = $("ptmTemplateLink");
-          if (PTM_TEMPLATE_URL) {
-            tplLink.href = PTM_TEMPLATE_URL;
-            tplLink.target = "_blank";
-          } else {
-            tplLink.href = "#";
-            tplLink.removeAttribute("target");
-          }
 
           ptmState.initialized = true;
           $("ptmGlobalLoading").hidden = true;
