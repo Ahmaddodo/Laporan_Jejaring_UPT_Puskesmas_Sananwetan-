@@ -1689,6 +1689,216 @@
       justify-content: flex-end;
       gap: 10px;
     }
+
+    /* ================= MODUL KIA UI ================= */
+    .kia-jenis-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kia-jenis-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kia-jenis-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .kia-jenis-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 18px;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .kia-jenis-btn:hover:not([aria-pressed="true"]) {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .kia-jenis-btn[aria-pressed="true"] {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .kia-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px 16px;
+    }
+
+    @media (min-width: 720px) {
+      .kia-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .kia-span-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .kia-choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .kia-choice-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 12px 20px;
+      min-height: 48px;
+      min-width: 84px;
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .kia-choice-btn:hover:not([aria-pressed="true"]) {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+    }
+
+    .kia-choice-btn[aria-pressed="true"] {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .kia-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .kia-record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kia-record-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .kia-record-main {
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .kia-record-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .kia-record-meta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #DC2626;
+      background: #FFFFFF;
+      color: #B91C1C;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: #FEF2F2;
+    }
+
+    .btn-danger-outline:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: #DC2626;
+      border-color: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #B91C1C;
+      border-color: #B91C1C;
+    }
+
+    @media (max-width: 520px) {
+      .kia-jenis-group {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .kia-jenis-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 10px;
+        font-size: 0.9rem;
+      }
+      .kia-choice-btn {
+        flex: 1 1 calc(33.333% - 10px);
+        min-width: 72px;
+        padding: 11px 10px;
+      }
+      .module-btn {
+        padding: 5px 8px;
+        font-size: 0.78rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1766,6 +1976,7 @@
         <div class="module-switcher" role="group" aria-label="Pilih Modul Pelaporan">
           <button type="button" class="module-btn" data-module="skdr" aria-pressed="true">SKDR</button>
           <button type="button" class="module-btn" data-module="ptm" aria-pressed="false">PTM</button>
+          <button type="button" class="module-btn" data-module="kia" aria-pressed="false">KIA</button>
         </div>
 
         <div class="topbar-account">
@@ -1859,6 +2070,47 @@
           Master Pelapor
         </button>
         <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Panduan
+        </button>
+      </div>
+    </nav>
+
+    <nav id="navKia" class="nav-bar" aria-label="Menu Utama KIA" hidden>
+      <div class="nav-inner" role="tablist">
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="dashboard" aria-selected="true" aria-controls="kia-tab-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard
+        </button>
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="form" aria-selected="false" aria-controls="kia-tab-form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/>
+          </svg>
+          Form KIA
+        </button>
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="monitoring" aria-selected="false" aria-controls="kia-tab-monitoring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Monitoring
+        </button>
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="rekap" aria-selected="false" aria-controls="kia-tab-rekap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+          </svg>
+          Rekap
+        </button>
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="master" aria-selected="false" aria-controls="kia-tab-master">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Master Pelapor
+        </button>
+        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
           </svg>
@@ -2513,7 +2765,311 @@
         </section>
       </div> <!-- /#modulePtm -->
 
-      <!-- ================= PANDUAN (SHARED SKDR & PTM) ================= -->
+      <!-- ================= MODUL KIA ================= -->
+      <div id="moduleKia" hidden>
+        <div id="kiaGlobalLoading" class="panel" hidden>
+          <div class="state-box">
+            <div class="spinner spinner-lg" aria-hidden="true"></div>
+            <p class="state-title" id="kiaGlobalLoadingText">Memuat modul KIA...</p>
+            <p class="state-desc">Menghubungkan ke server KIA dan mengambil daftar faskes serta periode bulan.</p>
+          </div>
+        </div>
+
+        <div id="kiaGlobalError" class="alert alert-error" role="alert" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div style="flex:1">
+            <div id="kiaGlobalErrorText"></div>
+            <button type="button" id="kiaGlobalRetryBtn" class="btn btn-secondary" style="margin-top:10px;min-height:40px;padding:6px 14px;font-size:0.9rem;">Coba Lagi</button>
+          </div>
+        </div>
+
+        <!-- Pemilih Jenis Laporan KIA -->
+        <div id="kiaJenisBar" class="kia-jenis-bar" role="group" aria-label="Pilih Jenis Laporan KIA">
+          <span class="kia-jenis-label">Jenis Laporan KIA:</span>
+          <div class="kia-jenis-group">
+            <button type="button" class="kia-jenis-btn" data-kia-jenis="kb" aria-pressed="true">KB</button>
+            <button type="button" class="kia-jenis-btn" data-kia-jenis="ibu_hamil" aria-pressed="false">Ibu Hamil</button>
+            <button type="button" class="kia-jenis-btn" data-kia-jenis="persalinan_bayi" aria-pressed="false">Persalinan &amp; Bayi</button>
+          </div>
+        </div>
+
+        <!-- KIA TAB 1: DASHBOARD -->
+        <section id="kia-tab-dashboard" role="tabpanel" aria-label="Dashboard KIA">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="kiaDashTitle">Dashboard KIA — KB</h1>
+              <p class="page-subtitle">Ringkasan kelengkapan, ketepatan waktu, dan total laporan bulanan KIA.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="kiaDashMonthSelect">Bulan Pelaporan</label>
+                <select id="kiaDashMonthSelect" class="select week-select js-kia-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-kia-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="kiaDashMonthMeta" class="week-meta" hidden></div>
+          <div id="kiaDashContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Ketentuan Pelaporan KIA</h2>
+                <p class="panel-desc">Periode bulanan, jenis laporan, dan batas tepat waktu.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="rules-list">
+                <li>Pelaporan KIA dilakukan secara <strong>bulanan</strong> untuk tiga jenis laporan: <strong>KB</strong>, <strong>Ibu Hamil</strong>, dan <strong>Persalinan &amp; Bayi</strong>.</li>
+                <li>Batas <strong>TEPAT WAKTU</strong> adalah laporan pertama paling lambat <strong>tanggal 5 bulan berikutnya</strong>.</li>
+                <li>Laporan nihil dihitung <strong>per jenis laporan</strong>: nihil KB tidak membuat Ibu Hamil atau Persalinan &amp; Bayi ikut lengkap.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- KIA TAB 2: FORM KIA -->
+        <section id="kia-tab-form" role="tabpanel" aria-label="Form KIA" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="kiaFormTitle">Form Laporan KIA — KB</h1>
+              <p class="page-subtitle">Pilih bulan, kategori, dan nama faskes terlebih dahulu, lalu isi data satu per satu.</p>
+            </div>
+          </div>
+
+          <div id="kiaFormResultBanner" hidden></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Identitas Pelaporan</h2>
+                <p class="panel-desc">Tentukan bulan pelaporan, kategori, dan nama fasilitas kesehatan Anda.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="kiaFormLockNotice" class="alert alert-info" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span id="kiaFormLockNoticeText"></span>
+              </div>
+
+              <div class="form-grid-top">
+                <div class="field" style="margin-bottom:0">
+                  <label for="kiaFormMonthSelect">Bulan Pelaporan <span style="color:var(--red-bar)">*</span></label>
+                  <select id="kiaFormMonthSelect" class="select js-kia-month-select" required></select>
+                  <span id="kiaFormMonthHint" class="field-hint"></span>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="kiaFormKategoriSelect">Kategori Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="kiaFormKategoriSelect" class="select" required>
+                    <option value="">-- Pilih Kategori --</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="kiaFormFaskesSelect">Nama Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="kiaFormFaskesSelect" class="select" required>
+                    <option value="">-- Pilih Kategori Terlebih Dahulu --</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="kiaDynamicForm" class="panel panel-gap" novalidate>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="kiaDynamicFormTitle">Input Data KB</h2>
+                <p class="panel-desc" id="kiaDynamicFormDesc">Isi kolom bertanda bintang merah (*) lalu klik Simpan.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="kiaFormErrorAlert" class="alert alert-error" role="alert" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="kiaFormErrorAlertText"></span>
+              </div>
+
+              <div id="kiaFormFieldsContainer"></div>
+
+              <div class="kia-form-actions">
+                <button type="submit" id="kiaSaveBtn" class="btn btn-primary">
+                  <span id="kiaSaveSpinner" class="spinner" hidden aria-hidden="true"></span>
+                  <span id="kiaSaveText">Simpan</span>
+                </button>
+                <button type="button" id="kiaResetBtn" class="btn btn-secondary">Kosongkan Form</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Daftar Laporan Sudah Masuk Bulan Ini -->
+          <div id="kiaDaftarPanel" class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="kiaDaftarTitle">Data Masuk Bulan Ini</h2>
+                <p class="panel-desc">Daftar laporan faskes terpilih untuk bulan dan jenis laporan aktif.</p>
+              </div>
+              <button type="button" id="kiaRefreshDaftarBtn" class="btn btn-secondary" style="min-height:40px;padding:6px 14px;font-size:0.9rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+            <div class="panel-body" id="kiaDaftarContainer"></div>
+          </div>
+
+          <!-- Laporan Nihil KIA -->
+          <div id="kiaNihilPanel" class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Tidak Ada Kasus Bulan Ini?</h2>
+                <p class="panel-desc" id="kiaNihilDesc">Bila faskes Anda tidak ada kasus KB pada bulan yang dipilih, klik tombol di bawah. Laporan nihil dihitung per jenis laporan dan tetap dihitung LENGKAP.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="kiaNihilAlert" class="alert" role="status" hidden>
+                <span id="kiaNihilAlertText"></span>
+              </div>
+              <button type="button" id="kiaLaporNihilBtn" class="btn btn-secondary">
+                <span id="kiaNihilSpinner" class="spinner" hidden aria-hidden="true"></span>
+                <span id="kiaNihilText">Lapor Nihil Bulan Ini</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KIA TAB 3: MONITORING -->
+        <section id="kia-tab-monitoring" role="tabpanel" aria-label="Monitoring KIA" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="kiaMonTitle">Monitoring KIA — KB</h1>
+              <p class="page-subtitle">Status kelengkapan dan ketepatan waktu seluruh fasilitas kesehatan jejaring.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="kiaMonMonthSelect">Bulan Pelaporan</label>
+                <select id="kiaMonMonthSelect" class="select week-select js-kia-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-kia-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="kiaMonMonthMeta" class="week-meta" hidden></div>
+          <div id="kiaMonSummaryContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Daftar Status Laporan KIA per Faskes</h2>
+                <p class="panel-desc">Saring berdasarkan nama fasilitas kesehatan, kategori, atau status laporan.</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="kiaMonSearchInput" type="search" class="input" placeholder="Cari nama faskes..." aria-label="Cari nama faskes KIA" />
+                <select id="kiaMonKategoriFilter" class="select" aria-label="Filter kategori KIA">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter status KIA">
+                <button type="button" class="seg-btn" data-kia-status-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="seg-btn" data-kia-status-filter="lengkap" aria-pressed="false">Lengkap</button>
+                <button type="button" class="seg-btn" data-kia-status-filter="belum" aria-pressed="false">Tidak Lengkap</button>
+                <button type="button" class="seg-btn" data-kia-status-filter="tepat" aria-pressed="false">Tepat Waktu</button>
+                <button type="button" class="seg-btn" data-kia-status-filter="telat" aria-pressed="false">Tidak Tepat Waktu</button>
+              </div>
+            </div>
+            <div id="kiaMonTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- KIA TAB 4: REKAP -->
+        <section id="kia-tab-rekap" role="tabpanel" aria-label="Rekap KIA" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="kiaRekapTitle">Rekap Laporan KIA — KB</h1>
+              <p class="page-subtitle">Agregat bulanan berdasarkan kategori fasilitas kesehatan jejaring.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="kiaRekapMonthSelect">Bulan Pelaporan</label>
+                <select id="kiaRekapMonthSelect" class="select week-select js-kia-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-kia-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+              <button type="button" id="kiaDownloadCsvBtn" class="btn btn-primary" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Unduh CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="kiaRekapMonthMeta" class="week-meta" hidden></div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" id="kiaRekapTableTitle">Tabel Rekap KB</h2>
+                <p class="panel-desc">Jumlah kasus per kategori faskes beserta total keseluruhan.</p>
+              </div>
+            </div>
+            <div id="kiaRekapTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- KIA TAB 5: MASTER PELAPOR -->
+        <section id="kia-tab-master" role="tabpanel" aria-label="Master Pelapor KIA" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Master Pelapor KIA</h1>
+              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul KIA.</p>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="kiaRefreshPelaporBtn" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang Daftar
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="kiaMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor KIA" />
+                <select id="kiaMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor KIA">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div id="kiaMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
+            </div>
+            <div id="kiaMasterTableContainer"></div>
+          </div>
+        </section>
+      </div> <!-- /#moduleKia -->
+
+      <!-- ================= PANDUAN (SHARED SKDR, PTM & KIA) ================= -->
       <section id="modulePanduan" role="tabpanel" aria-label="Panduan Pelaporan Jejaring" hidden>
         <div class="page-header">
           <div>
@@ -2717,6 +3273,38 @@
               </ol>
             </div>
           </details>
+
+          <!-- 8. Laporan KIA (Bulanan) -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 8v8"/><path d="M8 12h8"/>
+                  </svg>
+                </span>
+                <span class="guide-title">8. Laporan KIA (Bulanan)</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Pilih modul KIA di bagian atas, lalu pilih jenis laporan yang akan dilaporkan: <strong>KB</strong>, <strong>Ibu Hamil</strong>, atau <strong>Persalinan &amp; Bayi</strong>.</span></li>
+                <li><span class="guide-num">2</span><span>Masuk ke menu <strong>Form KIA</strong>. Pilih Bulan Laporan, Kategori, dan Nama Faskes Anda terlebih dahulu.</span></li>
+                <li><span class="guide-num">3</span><span>Isi data satu per satu lalu klik <strong>Simpan</strong>. Setelah tersimpan, isian form otomatis dikosongkan kecuali Bulan, Kategori, dan Nama Faskes agar siap input data berikutnya.</span></li>
+                <li><span class="guide-num">4</span><span>Kolom <strong class="hl-wajib">WAJIB</strong> tiap jenis laporan:<br>
+                  &bull; <strong>KB:</strong> Nama Akseptor, Alamat, Umur, Jenis KB.<br>
+                  &bull; <strong>Ibu Hamil:</strong> Nama Ibu, Alamat, Kelurahan, Umur, Kunjungan.<br>
+                  &bull; <strong>Persalinan &amp; Bayi:</strong> Nama Ibu, Alamat, Kelurahan, Tanggal Persalinan, Jenis Persalinan.</span></li>
+                <li><span class="guide-num">5</span><span>Data yang sudah masuk bulan ini dari faskes Anda tampil di bawah form dan dapat dihapus bila ada kesalahan input dengan menekan tombol <strong>Hapus</strong>.</span></li>
+                <li><span class="guide-num">6</span><span>Tidak ada kasus bulan ini? Klik tombol <strong>Lapor <strong class="hl-batas">Nihil</strong> Bulan Ini</strong> pada kotak "Tidak Ada Kasus Bulan Ini?" lalu konfirmasi. Laporan <strong class="hl-batas">nihil</strong> tetap dihitung <strong class="hl-batas">LENGKAP</strong>.</span></li>
+                <li><span class="guide-num">7</span><span>Laporan <strong class="hl-batas">nihil</strong> dihitung <strong class="hl-wajib">per jenis laporan</strong>: melapor nihil KB tidak membuat Ibu Hamil atau Persalinan &amp; Bayi ikut lengkap.</span></li>
+                <li><span class="guide-num">8</span><span>Batas <strong class="hl-batas">TEPAT WAKTU</strong> laporan KIA paling lambat <strong class="hl-batas">tanggal 5 bulan berikutnya</strong>. Tidak lapor dan tidak klik <strong class="hl-batas">nihil</strong> = <strong class="hl-wajib">TIDAK LENGKAP</strong>.</span></li>
+              </ol>
+            </div>
+          </details>
         </div>
 
         <div class="guide-contact">
@@ -2750,6 +3338,28 @@
     </div>
   </div>
 
+  <div id="kiaNihilModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kiaNihilModalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="kiaNihilModalTitle" class="modal-title">Konfirmasi Laporan Nihil KIA</h2>
+      <p id="kiaNihilModalText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="kiaNihilCancelBtn" class="btn btn-secondary">Batal</button>
+        <button type="button" id="kiaNihilConfirmBtn" class="btn btn-primary">Ya, Lapor Nihil</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="kiaHapusModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="kiaHapusModalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="kiaHapusModalTitle" class="modal-title">Konfirmasi Hapus Laporan KIA</h2>
+      <p id="kiaHapusModalText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="kiaHapusCancelBtn" class="btn btn-secondary">Batal</button>
+        <button type="button" id="kiaHapusConfirmBtn" class="btn btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     const tplLink = document.getElementById("ptmTemplateLink");
     if (tplLink) {
@@ -2765,14 +3375,45 @@
       /* ================= KONFIGURASI BACKEND ================= */
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnVHQHSiu8Df9NytyUjFUqA_YNvSxxMHgYvGTwFAefghkua2ZTV_OT3HEh6YfTsh_/exec";
       const SCRIPT_URL_PTM = "https://script.google.com/macros/s/AKfycby_AIrQbSiVfIWHhXfWTbhbRYYUGSeQuzzvOfeYuIIuGyts6AyWPMMdZYt3OMoSwFcS/exec";
+      const SCRIPT_URL_KIA = "https://script.google.com/macros/s/AKfycbyhUUm_X_KKrd30jWa8pnncz020zCnW5HXNCx9WuuLy14SMzNQTph7bpp1naW0JoVBIug/exec";
       const SESSION_KEY = "skdr_sananwetan_session_v1";
       const TOKEN_SKDR_KEY = "token_skdr";
       const TOKEN_PTM_KEY = "token_ptm";
+      const TOKEN_KIA_KEY = "token_kia";
       const PTM_SESSION_KEY = "ptm_session_v1";
+      const KIA_SESSION_KEY = "kia_session_v1";
       const PTM_CRED_TEMP_KEY = "skdr_ptm_cred_temp";
+      const KIA_CRED_TEMP_KEY = "skdr_kia_cred_temp";
       const PTM_BATCH_SIZE = 100;
       const PTM_COL_COUNT = 80;
       const DEFAULT_CATEGORIES = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
+      const KIA_KELURAHAN_LIST = ["Plosokerep", "Rembang", "Klampok", "Karangtengah", "Sananwetan", "Gedog", "Bendogerit"];
+      const KIA_JENIS_META = {
+        kb: {
+          label: "KB",
+          totalLabel: "Total Akseptor",
+          totalSub: "Total akseptor KB bulan terpilih",
+          rekapFirstCol: "Jenis KB",
+          formTitle: "Input Data KB",
+          formDesc: "Kolom wajib: Nama Akseptor, Alamat, Umur, dan Jenis KB."
+        },
+        ibu_hamil: {
+          label: "Ibu Hamil",
+          totalLabel: "Total Ibu Hamil",
+          totalSub: "Total ibu hamil bulan terpilih",
+          rekapFirstCol: "Kunjungan",
+          formTitle: "Input Data Ibu Hamil",
+          formDesc: "Kolom wajib: Nama Ibu, Alamat, Kelurahan, Umur, dan Kunjungan."
+        },
+        persalinan_bayi: {
+          label: "Persalinan & Bayi",
+          totalLabel: "Total Persalinan / Bayi",
+          totalSub: "Total persalinan & bayi bulan terpilih",
+          rekapFirstCol: "Jenis Persalinan",
+          formTitle: "Input Data Persalinan & Bayi",
+          formDesc: "Kolom wajib: Nama Ibu, Alamat, Kelurahan, Tgl Persalinan, dan Jenis Persalinan."
+        }
+      };
 
       /* ================= 25 PENYAKIT SKDR (PERSIS, TANPA I, O, X, AB) ================= */
       const PENYAKIT_SKDR = [
@@ -3060,7 +3701,11 @@
         sessionStorage.removeItem(TOKEN_PTM_KEY);
         sessionStorage.removeItem(PTM_SESSION_KEY);
         sessionStorage.removeItem(PTM_CRED_TEMP_KEY);
+        sessionStorage.removeItem(TOKEN_KIA_KEY);
+        sessionStorage.removeItem(KIA_SESSION_KEY);
+        sessionStorage.removeItem(KIA_CRED_TEMP_KEY);
         resetPtmState();
+        resetKiaState();
       }
 
       function showLoginError(message) {
@@ -3226,6 +3871,7 @@
 
           saveSession(data);
           sessionStorage.setItem(PTM_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
+          sessionStorage.setItem(KIA_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
           $("loginPassword").value = "";
           resetPasswordVisibility();
           await enterApp();
@@ -3516,6 +4162,7 @@
         $("modulePanduan").hidden = !isPanduan;
         $("moduleSkdr").hidden = isPanduan;
         $("modulePtm").hidden = true;
+        if ($("moduleKia")) $("moduleKia").hidden = true;
         if (!isPanduan) {
           const panelMap = {
             dashboard: "tab-dashboard",
@@ -4734,6 +5381,126 @@
           ptmState.masterKategori = e.target.value;
           renderPtmMasterPelapor();
         });
+
+        // KIA tabs
+        for (const btn of document.querySelectorAll(".kia-nav-tab")) {
+          btn.addEventListener("click", () => {
+            switchKiaTab(btn.getAttribute("data-kia-tab"));
+          });
+        }
+
+        // KIA jenis laporan selector
+        for (const btn of document.querySelectorAll(".kia-jenis-btn")) {
+          btn.addEventListener("click", () => {
+            const jenis = btn.getAttribute("data-kia-jenis");
+            switchKiaJenis(jenis);
+          });
+        }
+
+        // KIA retry
+        $("kiaGlobalRetryBtn").addEventListener("click", () => {
+          initKiaModule(true);
+        });
+
+        // KIA synced month selectors
+        for (const sel of document.querySelectorAll(".js-kia-month-select")) {
+          sel.addEventListener("change", (e) => {
+            const val = e.target.value;
+            kiaState.selectedMonthKey = val;
+            for (const other of document.querySelectorAll(".js-kia-month-select")) {
+              if (other !== e.target) other.value = val;
+            }
+            hideKiaNihilAlert();
+            updateKiaMonthMetaBanners();
+            loadKiaMonthData();
+            loadKiaDaftar();
+          });
+        }
+
+        // KIA refresh buttons
+        for (const btn of document.querySelectorAll(".js-kia-refresh-btn")) {
+          btn.addEventListener("click", () => {
+            loadKiaMonthData();
+            loadKiaDaftar();
+          });
+        }
+
+        // KIA Form identitas events
+        $("kiaFormKategoriSelect").addEventListener("change", (e) => {
+          populateKiaFormFaskesByKategori(e.target.value, "");
+          hideKiaNihilAlert();
+          loadKiaDaftar();
+        });
+        $("kiaFormFaskesSelect").addEventListener("change", () => {
+          hideKiaNihilAlert();
+          loadKiaDaftar();
+        });
+
+        // KIA Form submit / reset
+        $("kiaDynamicForm").addEventListener("submit", handleKiaSaveSubmit);
+        $("kiaResetBtn").addEventListener("click", () => {
+          clearKiaFormInputs();
+          hideKiaFormError();
+          showToast("Form KIA dikosongkan.");
+        });
+        $("kiaRefreshDaftarBtn").addEventListener("click", () => {
+          loadKiaDaftar();
+        });
+
+        // KIA Nihil events
+        $("kiaLaporNihilBtn").addEventListener("click", handleKiaNihilClick);
+        $("kiaNihilCancelBtn").addEventListener("click", closeKiaNihilModal);
+        $("kiaNihilConfirmBtn").addEventListener("click", handleKiaNihilConfirm);
+        $("kiaNihilModal").addEventListener("click", (e) => {
+          if (e.target === $("kiaNihilModal")) closeKiaNihilModal();
+        });
+
+        // KIA Hapus events
+        $("kiaHapusCancelBtn").addEventListener("click", closeKiaHapusModal);
+        $("kiaHapusConfirmBtn").addEventListener("click", handleKiaHapusConfirm);
+        $("kiaHapusModal").addEventListener("click", (e) => {
+          if (e.target === $("kiaHapusModal")) closeKiaHapusModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if ($("kiaNihilModal") && !$("kiaNihilModal").hidden) closeKiaNihilModal();
+            if ($("kiaHapusModal") && !$("kiaHapusModal").hidden) closeKiaHapusModal();
+          }
+        });
+
+        // KIA Monitoring filters
+        $("kiaMonSearchInput").addEventListener("input", (e) => {
+          kiaState.monSearch = e.target.value;
+          renderKiaMonitoring();
+        });
+        $("kiaMonKategoriFilter").addEventListener("change", (e) => {
+          kiaState.monKategori = e.target.value;
+          renderKiaMonitoring();
+        });
+        for (const btn of document.querySelectorAll("[data-kia-status-filter]")) {
+          btn.addEventListener("click", () => {
+            kiaState.monStatusFilter = btn.getAttribute("data-kia-status-filter");
+            for (const b of document.querySelectorAll("[data-kia-status-filter]")) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+            renderKiaMonitoring();
+          });
+        }
+
+        // KIA Rekap CSV
+        $("kiaDownloadCsvBtn").addEventListener("click", downloadKiaRekapCsv);
+
+        // KIA Master Pelapor
+        $("kiaRefreshPelaporBtn").addEventListener("click", refreshKiaPelaporOnly);
+        $("kiaMasterSearchInput").addEventListener("input", (e) => {
+          kiaState.masterSearch = e.target.value;
+          renderKiaMasterPelapor();
+        });
+        $("kiaMasterKategoriFilter").addEventListener("change", (e) => {
+          kiaState.masterKategori = e.target.value;
+          renderKiaMasterPelapor();
+        });
       }
 
       /* ================= MODUL PTM LOGIC ================= */
@@ -4887,7 +5654,7 @@
       }
 
       function switchModule(mod) {
-        const target = mod === "ptm" ? "ptm" : "skdr";
+        const target = mod === "ptm" ? "ptm" : (mod === "kia" ? "kia" : "skdr");
         state.activeModule = target;
 
         for (const btn of document.querySelectorAll(".module-btn")) {
@@ -4895,13 +5662,20 @@
         }
 
         const isPtm = target === "ptm";
-        $("navSkdr").hidden = isPtm;
+        const isKia = target === "kia";
+        $("navSkdr").hidden = isPtm || isKia;
         $("navPtm").hidden = !isPtm;
+        if ($("navKia")) $("navKia").hidden = !isKia;
 
         if (isPtm) {
           switchPtmTab(ptmState.activeTab || "dashboard");
           if (!ptmState.initialized) {
             initPtmModule(false);
+          }
+        } else if (isKia) {
+          switchKiaTab(kiaState.activeTab || "dashboard");
+          if (!kiaState.initialized) {
+            initKiaModule(false);
           }
         } else {
           switchTab(state.activeTab || "dashboard");
@@ -4918,6 +5692,7 @@
         $("modulePanduan").hidden = !isPanduan;
         $("modulePtm").hidden = isPanduan;
         $("moduleSkdr").hidden = true;
+        if ($("moduleKia")) $("moduleKia").hidden = true;
         if (!isPanduan) {
           const map = {
             dashboard: "ptm-tab-dashboard",
@@ -6107,6 +6882,1636 @@
 
         if (!all.length) {
           container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor PTM</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server PTM.</p></div>`;
+          return;
+        }
+        if (!filtered.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((p, idx) => {
+            const active = isPelaporActive(p);
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
+                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
+                <td>${esc(p.kategori || "-")}</td>
+                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:600px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>ID Pelapor</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }
+
+      /* ================= MODUL KIA LOGIC ================= */
+      const kiaState = {
+        initialized: false,
+        session: null,
+        activeTab: "dashboard",
+        jenis: "kb",
+        pelapor: [],
+        bulan: [],
+        selectedMonthKey: "",
+        kelengkapan: null,
+        rekap: null,
+        daftar: [],
+        loadingMonth: false,
+        monthError: "",
+        loadingDaftar: false,
+        daftarError: "",
+        monStatusFilter: "all",
+        monSearch: "",
+        monKategori: "",
+        masterSearch: "",
+        masterKategori: "",
+        saving: false,
+        submittingNihil: false,
+        deletingId: ""
+      };
+
+      let pendingKiaNihilPayload = null;
+      let pendingKiaHapusPayload = null;
+
+      function getKiaJenisMeta(jenis) {
+        return KIA_JENIS_META[jenis] || KIA_JENIS_META.kb;
+      }
+
+      function resetKiaState() {
+        kiaState.initialized = false;
+        kiaState.session = null;
+        kiaState.activeTab = "dashboard";
+        kiaState.jenis = "kb";
+        kiaState.pelapor = [];
+        kiaState.bulan = [];
+        kiaState.selectedMonthKey = "";
+        kiaState.kelengkapan = null;
+        kiaState.rekap = null;
+        kiaState.daftar = [];
+        kiaState.loadingMonth = false;
+        kiaState.monthError = "";
+        kiaState.loadingDaftar = false;
+        kiaState.daftarError = "";
+        kiaState.monStatusFilter = "all";
+        kiaState.monSearch = "";
+        kiaState.monKategori = "";
+        kiaState.masterSearch = "";
+        kiaState.masterKategori = "";
+        kiaState.saving = false;
+        kiaState.submittingNihil = false;
+        kiaState.deletingId = "";
+
+        closeKiaNihilModal();
+        closeKiaHapusModal();
+        hideKiaNihilAlert();
+        hideKiaFormError();
+        if ($("kiaFormResultBanner")) {
+          $("kiaFormResultBanner").hidden = true;
+          $("kiaFormResultBanner").innerHTML = "";
+        }
+        if ($("kiaLaporNihilBtn")) $("kiaLaporNihilBtn").disabled = false;
+        if ($("kiaNihilSpinner")) $("kiaNihilSpinner").hidden = true;
+        if ($("kiaNihilText")) $("kiaNihilText").textContent = "Lapor Nihil Bulan Ini";
+        if ($("kiaSaveBtn")) $("kiaSaveBtn").disabled = false;
+        if ($("kiaSaveSpinner")) $("kiaSaveSpinner").hidden = true;
+        if ($("kiaSaveText")) $("kiaSaveText").textContent = "Simpan";
+        if ($("kiaMonSearchInput")) $("kiaMonSearchInput").value = "";
+        if ($("kiaMonKategoriFilter")) $("kiaMonKategoriFilter").value = "";
+        if ($("kiaMasterSearchInput")) $("kiaMasterSearchInput").value = "";
+        if ($("kiaMasterKategoriFilter")) $("kiaMasterKategoriFilter").value = "";
+        for (const b of document.querySelectorAll("[data-kia-status-filter]")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-kia-status-filter") === "all" ? "true" : "false");
+        }
+        for (const b of document.querySelectorAll(".kia-jenis-btn")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-kia-jenis") === "kb" ? "true" : "false");
+        }
+        updateKiaJenisUI();
+      }
+
+      function switchKiaTab(tabName) {
+        if (!tabName) return;
+        kiaState.activeTab = tabName;
+        for (const btn of document.querySelectorAll("#navKia .kia-nav-tab")) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-kia-tab") === tabName ? "true" : "false");
+        }
+        const isPanduan = tabName === "panduan";
+        $("modulePanduan").hidden = !isPanduan;
+        $("moduleKia").hidden = isPanduan;
+        $("moduleSkdr").hidden = true;
+        $("modulePtm").hidden = true;
+        if (!isPanduan) {
+          const map = {
+            dashboard: "kia-tab-dashboard",
+            form: "kia-tab-form",
+            monitoring: "kia-tab-monitoring",
+            rekap: "kia-tab-rekap",
+            master: "kia-tab-master"
+          };
+          for (const [k, id] of Object.entries(map)) {
+            $(id).hidden = k !== tabName;
+          }
+          if ($("kiaJenisBar")) {
+            $("kiaJenisBar").hidden = tabName === "master";
+          }
+          if (tabName === "form" && kiaState.initialized) {
+            loadKiaDaftar();
+          }
+        }
+      }
+
+      function updateKiaJenisUI() {
+        const meta = getKiaJenisMeta(kiaState.jenis);
+        for (const btn of document.querySelectorAll(".kia-jenis-btn")) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-kia-jenis") === kiaState.jenis ? "true" : "false");
+        }
+        if ($("kiaDashTitle")) $("kiaDashTitle").textContent = `Dashboard KIA — ${meta.label}`;
+        if ($("kiaFormTitle")) $("kiaFormTitle").textContent = `Form Laporan KIA — ${meta.label}`;
+        if ($("kiaMonTitle")) $("kiaMonTitle").textContent = `Monitoring KIA — ${meta.label}`;
+        if ($("kiaRekapTitle")) $("kiaRekapTitle").textContent = `Rekap Laporan KIA — ${meta.label}`;
+        if ($("kiaRekapTableTitle")) $("kiaRekapTableTitle").textContent = `Tabel Rekap ${meta.label}`;
+        if ($("kiaDynamicFormTitle")) $("kiaDynamicFormTitle").textContent = meta.formTitle;
+        if ($("kiaDynamicFormDesc")) $("kiaDynamicFormDesc").textContent = meta.formDesc;
+        if ($("kiaDaftarTitle")) $("kiaDaftarTitle").textContent = `Data ${meta.label} Masuk Bulan Ini`;
+        if ($("kiaNihilDesc")) {
+          $("kiaNihilDesc").textContent = `Bila faskes Anda tidak ada kasus ${meta.label} pada bulan yang dipilih, klik tombol di bawah. Laporan nihil dihitung per jenis laporan dan tetap dihitung LENGKAP.`;
+        }
+        renderKiaFormFields();
+      }
+
+      function switchKiaJenis(jenis) {
+        if (!KIA_JENIS_META[jenis] || kiaState.jenis === jenis) return;
+        kiaState.jenis = jenis;
+        hideKiaFormError();
+        hideKiaNihilAlert();
+        if ($("kiaFormResultBanner")) {
+          $("kiaFormResultBanner").hidden = true;
+          $("kiaFormResultBanner").innerHTML = "";
+        }
+        updateKiaJenisUI();
+        if (kiaState.initialized) {
+          loadKiaMonthData();
+          loadKiaDaftar();
+        }
+      }
+
+      function loadKiaSessionFromStorage() {
+        try {
+          const token = sessionStorage.getItem(TOKEN_KIA_KEY);
+          if (!token) return null;
+          const raw = sessionStorage.getItem(KIA_SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.token) return parsed;
+          }
+          return { token: token, role: "", nama: "", kategori: "", id_pelapor: "" };
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function saveKiaSession(data) {
+        const obj = {
+          token: String(data.token || ""),
+          role: String(data.role || "pelapor"),
+          nama: String(data.nama || (state.session && state.session.nama) || ""),
+          kategori: String(data.kategori || ""),
+          id_pelapor: data.id_pelapor !== null && data.id_pelapor !== undefined ? String(data.id_pelapor).trim() : ""
+        };
+        kiaState.session = obj;
+        sessionStorage.setItem(TOKEN_KIA_KEY, obj.token);
+        sessionStorage.setItem(KIA_SESSION_KEY, JSON.stringify(obj));
+      }
+
+      async function kiaApiPost(bodyObj) {
+        let res;
+        try {
+          res = await fetch(SCRIPT_URL_KIA, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(bodyObj),
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server KIA. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server KIA mengembalikan galat (HTTP ${res.status}).`);
+        }
+        return await parseJsonSafe(res);
+      }
+
+      async function kiaApiGet(params) {
+        const token = (kiaState.session && kiaState.session.token) || sessionStorage.getItem(TOKEN_KIA_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login KIA tidak ditemukan. Silakan masuk kembali.");
+          throw new Error("Sesi login KIA berakhir.");
+        }
+        const search = new URLSearchParams();
+        for (const [k, v] of Object.entries(params)) {
+          search.set(k, String(v));
+        }
+        search.set("token", token);
+
+        let res;
+        try {
+          res = await fetch(`${SCRIPT_URL_KIA}?${search.toString()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server KIA. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server KIA mengembalikan galat (HTTP ${res.status}).`);
+        }
+        const data = await parseJsonSafe(res);
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          throw new Error(data.pesan);
+        }
+        if (!data || data.status !== "ok") {
+          throw new Error((data && data.pesan) ? data.pesan : "Gagal memuat data KIA dari server.");
+        }
+        return data.hasil;
+      }
+
+      async function ensureKiaLogin() {
+        const existing = loadKiaSessionFromStorage();
+        if (existing && existing.token) {
+          kiaState.session = existing;
+          return true;
+        }
+
+        let cred = null;
+        try {
+          const raw = sessionStorage.getItem(KIA_CRED_TEMP_KEY) || sessionStorage.getItem(PTM_CRED_TEMP_KEY);
+          if (raw) cred = JSON.parse(raw);
+        } catch (_err) {
+          cred = null;
+        }
+
+        if (!cred || !cred.username || !cred.password) {
+          forceLogout("Sesi login KIA belum tersedia. Silakan masuk kembali.");
+          return false;
+        }
+
+        $("kiaGlobalLoadingText").textContent = "Masuk otomatis ke modul KIA...";
+        const data = await kiaApiPost({
+          action: "login",
+          username: cred.username,
+          password: cred.password
+        });
+
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          return false;
+        }
+        if (!data || data.status !== "ok" || !data.token) {
+          throw new Error((data && data.pesan) ? data.pesan : "Login otomatis ke server KIA gagal.");
+        }
+
+        saveKiaSession(data);
+        sessionStorage.removeItem(KIA_CRED_TEMP_KEY);
+        return true;
+      }
+
+      function kiaMonthKeyOf(m) {
+        return `${m.tahun}-${m.bulan_ke}`;
+      }
+
+      function getSelectedKiaMonth() {
+        return kiaState.bulan.find((m) => kiaMonthKeyOf(m) === kiaState.selectedMonthKey) || null;
+      }
+
+      function findDefaultKiaMonth(list) {
+        if (!list.length) return null;
+        const todayStr = getTodayJakarta();
+        const parts = todayStr.split("-");
+        const curYear = Number(parts[0]);
+        const curMonth = Number(parts[1]);
+        const byYm = list.find((m) => Number(m.tahun) === curYear && Number(m.bulan_ke) === curMonth);
+        if (byYm) return byYm;
+        return list[0];
+      }
+
+      function getKiaCategoriesList() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        for (const p of kiaState.pelapor) {
+          if (p && p.kategori) set.add(String(p.kategori).trim());
+        }
+        return Array.from(set).filter(Boolean);
+      }
+
+      function populateKiaMonthDropdowns() {
+        const html = kiaState.bulan.length
+          ? kiaState.bulan
+              .map((m) => {
+                const key = kiaMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                return `<option value="${esc(key)}">${esc(lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        for (const sel of document.querySelectorAll(".js-kia-month-select")) {
+          sel.innerHTML = html;
+          if (kiaState.selectedMonthKey) sel.value = kiaState.selectedMonthKey;
+        }
+        updateKiaMonthMetaBanners();
+      }
+
+      function populateKiaCategoryDropdowns() {
+        const cats = getKiaCategoriesList();
+        const filterHtml =
+          `<option value="">Semua Kategori</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        const monKat = $("kiaMonKategoriFilter");
+        const prevMon = monKat.value;
+        monKat.innerHTML = filterHtml;
+        monKat.value = cats.includes(prevMon) ? prevMon : "";
+
+        const masterKat = $("kiaMasterKategoriFilter");
+        const prevMaster = masterKat.value;
+        masterKat.innerHTML = filterHtml;
+        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
+
+        const formKat = $("kiaFormKategoriSelect");
+        const prevForm = formKat.value;
+        formKat.innerHTML =
+          `<option value="">-- Pilih Kategori --</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        if (cats.includes(prevForm)) formKat.value = prevForm;
+      }
+
+      function updateKiaMonthMetaBanners() {
+        const m = getSelectedKiaMonth();
+        const ids = ["kiaDashMonthMeta", "kiaMonMonthMeta", "kiaRekapMonthMeta"];
+        if (!m) {
+          for (const id of ids) $(id).hidden = true;
+          if ($("kiaFormMonthHint")) $("kiaFormMonthHint").textContent = "";
+          return;
+        }
+        const label = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+        const html = `
+          <span><strong>${esc(label)}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Batas Tepat Waktu: <strong class="tabular">${esc(m.batas_tepat_waktu || "-")}</strong></span>
+        `;
+        for (const id of ids) {
+          const el = $(id);
+          el.innerHTML = html;
+          el.hidden = false;
+        }
+        if ($("kiaFormMonthHint")) {
+          $("kiaFormMonthHint").textContent = `Batas tepat waktu: ${m.batas_tepat_waktu || "tanggal 5 bulan berikutnya"}`;
+        }
+      }
+
+      function populateKiaFormFaskesByKategori(selectedKategori, preferredId) {
+        const sel = $("kiaFormFaskesSelect");
+        const lockedId = kiaState.session && kiaState.session.id_pelapor ? kiaState.session.id_pelapor : "";
+
+        if (!selectedKategori) {
+          sel.innerHTML = `<option value="">-- Pilih Kategori Terlebih Dahulu --</option>`;
+          return;
+        }
+
+        const list = kiaState.pelapor.filter((p) => {
+          const sameKat = String(p.kategori || "").trim() === selectedKategori;
+          if (!sameKat) return false;
+          if (lockedId && String(p.id_pelapor || "").trim() === lockedId) return true;
+          return isPelaporActive(p);
+        });
+
+        let html = `<option value="">-- Pilih Nama Faskes --</option>`;
+        for (const p of list) {
+          const id = String(p.id_pelapor || "").trim();
+          const label = isPelaporActive(p) ? p.nama_faskes : `${p.nama_faskes} (Nonaktif)`;
+          html += `<option value="${esc(id)}">${esc(label || id)}</option>`;
+        }
+
+        if (lockedId && !list.some((p) => String(p.id_pelapor || "").trim() === lockedId)) {
+          const fallbackName = (kiaState.session && kiaState.session.nama) || lockedId;
+          html += `<option value="${esc(lockedId)}">${esc(fallbackName)}</option>`;
+        }
+
+        sel.innerHTML = html;
+        if (preferredId) sel.value = preferredId;
+      }
+
+      function syncKiaFormFaskesState() {
+        const katSel = $("kiaFormKategoriSelect");
+        const faskesSel = $("kiaFormFaskesSelect");
+        const lockNotice = $("kiaFormLockNotice");
+        const lockedId = kiaState.session && kiaState.session.id_pelapor ? kiaState.session.id_pelapor : "";
+
+        if (lockedId) {
+          const found = kiaState.pelapor.find((p) => String(p.id_pelapor || "").trim() === lockedId);
+          const katValue = (found && found.kategori) || (kiaState.session && kiaState.session.kategori) || "";
+          const faskesLabel = (found && found.nama_faskes) || (kiaState.session && kiaState.session.nama) || lockedId;
+
+          if (katValue) {
+            const exists = Array.from(katSel.options).some((opt) => opt.value === katValue);
+            if (!exists) {
+              const opt = document.createElement("option");
+              opt.value = katValue;
+              opt.textContent = katValue;
+              katSel.appendChild(opt);
+            }
+            katSel.value = katValue;
+          }
+
+          populateKiaFormFaskesByKategori(katSel.value, lockedId);
+          faskesSel.value = lockedId;
+          katSel.disabled = true;
+          faskesSel.disabled = true;
+
+          $("kiaFormLockNoticeText").textContent = `Akun ini terkunci pada fasilitas kesehatan: ${faskesLabel}${katValue ? " (" + katValue + ")" : ""}.`;
+          lockNotice.hidden = false;
+        } else {
+          katSel.disabled = false;
+          faskesSel.disabled = false;
+          lockNotice.hidden = true;
+          populateKiaFormFaskesByKategori(katSel.value, faskesSel.value);
+        }
+      }
+
+      async function initKiaModule(forceRetry) {
+        if (kiaState.initialized && !forceRetry) return;
+        $("kiaGlobalError").hidden = true;
+        $("kiaGlobalLoading").hidden = false;
+
+        try {
+          const ok = await ensureKiaLogin();
+          if (!ok) return;
+
+          $("kiaGlobalLoadingText").textContent = "Memuat daftar faskes & bulan KIA...";
+          const [pelaporRes, bulanRes] = await Promise.all([
+            kiaApiGet({ action: "pelapor" }),
+            kiaApiGet({ action: "bulan" })
+          ]);
+
+          kiaState.pelapor = Array.isArray(pelaporRes) ? pelaporRes : [];
+          kiaState.bulan = Array.isArray(bulanRes)
+            ? bulanRes.map((m) => ({
+                tahun: m.tahun,
+                bulan_ke: m.bulan_ke,
+                nama_bulan: m.nama_bulan || "",
+                batas_tepat_waktu: normalizeDate(m.batas_tepat_waktu),
+                label: m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`
+              }))
+            : [];
+
+          const defMonth = findDefaultKiaMonth(kiaState.bulan);
+          kiaState.selectedMonthKey = defMonth ? kiaMonthKeyOf(defMonth) : "";
+
+          populateKiaCategoryDropdowns();
+          populateKiaMonthDropdowns();
+          syncKiaFormFaskesState();
+          updateKiaJenisUI();
+          renderKiaMasterPelapor();
+
+          kiaState.initialized = true;
+          $("kiaGlobalLoading").hidden = true;
+
+          if (kiaState.selectedMonthKey) {
+            await loadKiaMonthData();
+            await loadKiaDaftar();
+          } else {
+            renderKiaDashboard();
+            renderKiaMonitoring();
+            renderKiaRekap();
+            renderKiaDaftar();
+          }
+        } catch (err) {
+          $("kiaGlobalLoading").hidden = true;
+          if (!state.session) return;
+          $("kiaGlobalErrorText").textContent = err.message || "Gagal memuat modul KIA.";
+          $("kiaGlobalError").hidden = false;
+          renderKiaDashboard();
+          renderKiaMonitoring();
+          renderKiaRekap();
+          renderKiaDaftar();
+          renderKiaMasterPelapor();
+        }
+      }
+
+      async function loadKiaMonthData() {
+        const m = getSelectedKiaMonth();
+        if (!m || !kiaState.session) return;
+
+        kiaState.loadingMonth = true;
+        kiaState.monthError = "";
+        updateKiaMonthMetaBanners();
+        renderKiaDashboard();
+        renderKiaMonitoring();
+        renderKiaRekap();
+
+        try {
+          const [kelRes, rekapRes] = await Promise.all([
+            kiaApiGet({ action: "kelengkapan", jenis: kiaState.jenis, tahun: m.tahun, bulan: m.bulan_ke }),
+            kiaApiGet({ action: "rekap", jenis: kiaState.jenis, tahun: m.tahun, bulan: m.bulan_ke })
+          ]);
+          kiaState.kelengkapan = kelRes || null;
+          kiaState.rekap = rekapRes || null;
+        } catch (err) {
+          if (!state.session) return;
+          kiaState.monthError = err.message || "Gagal memuat data KIA bulan terpilih.";
+          kiaState.kelengkapan = null;
+          kiaState.rekap = null;
+        } finally {
+          kiaState.loadingMonth = false;
+          renderKiaDashboard();
+          renderKiaMonitoring();
+          renderKiaRekap();
+        }
+      }
+
+      async function loadKiaDaftar() {
+        const m = getSelectedKiaMonth();
+        const idPelapor = $("kiaFormFaskesSelect") ? $("kiaFormFaskesSelect").value.trim() : "";
+        if (!m || !idPelapor || !kiaState.session) {
+          kiaState.daftar = [];
+          kiaState.daftarError = "";
+          kiaState.loadingDaftar = false;
+          renderKiaDaftar();
+          return;
+        }
+
+        kiaState.loadingDaftar = true;
+        kiaState.daftarError = "";
+        renderKiaDaftar();
+
+        try {
+          const res = await kiaApiGet({
+            action: "daftar",
+            jenis: kiaState.jenis,
+            tahun: m.tahun,
+            bulan: m.bulan_ke,
+            id_pelapor: idPelapor
+          });
+          kiaState.daftar = Array.isArray(res) ? res : [];
+        } catch (err) {
+          if (!state.session) return;
+          kiaState.daftarError = err.message || "Gagal memuat daftar laporan bulan ini.";
+          kiaState.daftar = [];
+        } finally {
+          kiaState.loadingDaftar = false;
+          renderKiaDaftar();
+        }
+      }
+
+      async function refreshKiaPelaporOnly() {
+        if (!kiaState.session) return;
+        const btn = $("kiaRefreshPelaporBtn");
+        btn.disabled = true;
+        try {
+          const res = await kiaApiGet({ action: "pelapor" });
+          kiaState.pelapor = Array.isArray(res) ? res : [];
+          populateKiaCategoryDropdowns();
+          syncKiaFormFaskesState();
+          renderKiaMasterPelapor();
+          showToast("Daftar master pelapor KIA diperbarui.");
+        } catch (err) {
+          if (!state.session) return;
+          showToast(err.message || "Gagal memperbarui master pelapor KIA.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* ================= RENDER: DYNAMIC FORM KIA ================= */
+      function buildKiaKelurahanOptions() {
+        return `<option value="">-- Pilih Kelurahan --</option>` +
+          KIA_KELURAHAN_LIST.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+      }
+
+      function buildKiaChoiceGroup(fieldName, options, labelText, required) {
+        const reqMark = required ? ` <span style="color:var(--red-bar)">*</span>` : "";
+        const btns = options
+          .map(
+            (opt) => `<button type="button" class="kia-choice-btn" data-kia-choice-for="${esc(fieldName)}" data-kia-choice-val="${esc(opt)}" aria-pressed="false">${esc(opt)}</button>`
+          )
+          .join("");
+        return `
+          <div class="field kia-span-full" style="margin-bottom:0">
+            <label>${esc(labelText)}${reqMark}</label>
+            <input type="hidden" id="kiaField_${esc(fieldName)}" name="${esc(fieldName)}" value="" />
+            <div class="kia-choice-grid" role="group" aria-label="${esc(labelText)}">${btns}</div>
+          </div>`;
+      }
+
+      function renderKiaFormFields() {
+        const container = $("kiaFormFieldsContainer");
+        if (!container) return;
+
+        if (kiaState.jenis === "kb") {
+          container.innerHTML = `
+            <div class="kia-form-grid">
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_nomer">Nomor (opsional)</label>
+                <input id="kiaField_nomer" name="nomer" type="number" inputmode="numeric" min="1" class="input" placeholder="Kosongkan untuk nomor otomatis" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_umur">Umur (tahun) <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_umur" name="umur" type="number" inputmode="numeric" min="1" max="120" class="input" placeholder="Contoh: 28" required />
+              </div>
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_nama_akseptor">Nama Akseptor <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_nama_akseptor" name="nama_akseptor" type="text" class="input" placeholder="Masukkan nama lengkap akseptor" required />
+              </div>
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_alamat">Alamat <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_alamat" name="alamat" type="text" class="input" placeholder="Masukkan alamat lengkap" required />
+              </div>
+              ${buildKiaChoiceGroup("jenis_kb", ["IUD", "Implant", "Suntik", "Pil", "Kondom"], "Jenis KB", true)}
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_keterangan">Keterangan (opsional)</label>
+                <input id="kiaField_keterangan" name="keterangan" type="text" class="input" placeholder="Catatan tambahan bila ada" />
+              </div>
+            </div>`;
+        } else if (kiaState.jenis === "ibu_hamil") {
+          container.innerHTML = `
+            <div class="kia-form-grid">
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_nama_ibu">Nama Ibu <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_nama_ibu" name="nama_ibu" type="text" class="input" placeholder="Masukkan nama lengkap ibu hamil" required />
+              </div>
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_alamat">Alamat <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_alamat" name="alamat" type="text" class="input" placeholder="Masukkan alamat lengkap" required />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_kelurahan">Kelurahan <span style="color:var(--red-bar)">*</span></label>
+                <select id="kiaField_kelurahan" name="kelurahan" class="select" required>${buildKiaKelurahanOptions()}</select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_umur">Umur (tahun) <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_umur" name="umur" type="number" inputmode="numeric" min="1" max="120" class="input" placeholder="Contoh: 26" required />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_umur_kehamilan_minggu">Umur Kehamilan (minggu)</label>
+                <input id="kiaField_umur_kehamilan_minggu" name="umur_kehamilan_minggu" type="number" inputmode="numeric" min="1" max="45" class="input" placeholder="Contoh: 24" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_tekanan_darah">Tekanan Darah</label>
+                <input id="kiaField_tekanan_darah" name="tekanan_darah" type="text" class="input" placeholder="Contoh: 120/80" />
+              </div>
+              ${buildKiaChoiceGroup("kunjungan", ["K1", "K2", "K3", "K4", "K5", "K6"], "Kunjungan", true)}
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_hb">HB (g/dL)</label>
+                <input id="kiaField_hb" name="hb" type="number" inputmode="decimal" step="0.1" min="0" max="25" class="input" placeholder="Contoh: 11.5" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_risiko">Risiko</label>
+                <input id="kiaField_risiko" name="risiko" type="text" class="input" placeholder="Contoh: Risiko rendah / KEK / dll." />
+              </div>
+              ${buildKiaChoiceGroup("rujuk", ["Ya", "Tidak"], "Rujuk", false)}
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_keterangan">Keterangan (opsional)</label>
+                <input id="kiaField_keterangan" name="keterangan" type="text" class="input" placeholder="Catatan tambahan bila ada" />
+              </div>
+            </div>`;
+        } else {
+          container.innerHTML = `
+            <div class="kia-form-grid">
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_nama_ibu">Nama Ibu <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_nama_ibu" name="nama_ibu" type="text" class="input" placeholder="Masukkan nama lengkap ibu" required />
+              </div>
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_alamat">Alamat <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_alamat" name="alamat" type="text" class="input" placeholder="Masukkan alamat lengkap" required />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_kelurahan">Kelurahan <span style="color:var(--red-bar)">*</span></label>
+                <select id="kiaField_kelurahan" name="kelurahan" class="select" required>${buildKiaKelurahanOptions()}</select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_umur">Umur Ibu (tahun)</label>
+                <input id="kiaField_umur" name="umur" type="number" inputmode="numeric" min="1" max="120" class="input" placeholder="Contoh: 29" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_tgl_persalinan">Tanggal Persalinan <span style="color:var(--red-bar)">*</span></label>
+                <input id="kiaField_tgl_persalinan" name="tgl_persalinan" type="date" class="input" required />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_tempat_persalinan">Tempat Persalinan</label>
+                <input id="kiaField_tempat_persalinan" name="tempat_persalinan" type="text" class="input" placeholder="Contoh: Puskesmas / BPM / RS" />
+              </div>
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_penolong">Penolong</label>
+                <input id="kiaField_penolong" name="penolong" type="text" class="input" placeholder="Contoh: Bidan / Dokter" />
+              </div>
+              ${buildKiaChoiceGroup("jenis_persalinan", ["Normal", "SC", "Vakum", "Forceps", "Lainnya"], "Jenis Persalinan", true)}
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_berat_bayi_gram">Berat Bayi (gram)</label>
+                <input id="kiaField_berat_bayi_gram" name="berat_bayi_gram" type="number" inputmode="numeric" min="0" max="9000" class="input" placeholder="Contoh: 3100" />
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="kiaField_panjang_bayi_cm">Panjang Bayi (cm)</label>
+                <input id="kiaField_panjang_bayi_cm" name="panjang_bayi_cm" type="number" inputmode="decimal" step="0.1" min="0" max="100" class="input" placeholder="Contoh: 49" />
+              </div>
+              ${buildKiaChoiceGroup("jenis_kelamin_bayi", ["Laki-laki", "Perempuan"], "Jenis Kelamin Bayi", false)}
+              ${buildKiaChoiceGroup("kondisi_bayi", ["Hidup", "Meninggal"], "Kondisi Bayi", false)}
+              <div class="field kia-span-full" style="margin-bottom:0">
+                <label for="kiaField_keterangan">Keterangan (opsional)</label>
+                <input id="kiaField_keterangan" name="keterangan" type="text" class="input" placeholder="Catatan tambahan bila ada" />
+              </div>
+            </div>`;
+        }
+
+        for (const btn of container.querySelectorAll(".kia-choice-btn")) {
+          btn.addEventListener("click", () => {
+            const fieldName = btn.getAttribute("data-kia-choice-for");
+            const val = btn.getAttribute("data-kia-choice-val");
+            const hiddenInput = $(`kiaField_${fieldName}`);
+            if (hiddenInput) hiddenInput.value = val;
+            for (const sib of container.querySelectorAll(`.kia-choice-btn[data-kia-choice-for="${fieldName}"]`)) {
+              sib.setAttribute("aria-pressed", sib === btn ? "true" : "false");
+            }
+          });
+        }
+      }
+
+      function clearKiaFormInputs() {
+        const container = $("kiaFormFieldsContainer");
+        if (!container) return;
+        for (const el of container.querySelectorAll("input, select, textarea")) {
+          el.value = "";
+        }
+        for (const btn of container.querySelectorAll(".kia-choice-btn")) {
+          btn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function hideKiaFormError() {
+        const el = $("kiaFormErrorAlert");
+        if (el) {
+          el.hidden = true;
+          $("kiaFormErrorAlertText").textContent = "";
+        }
+      }
+
+      function showKiaFormError(msg) {
+        const el = $("kiaFormErrorAlert");
+        if (!el) return;
+        $("kiaFormErrorAlertText").textContent = msg;
+        el.hidden = false;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function showKiaFormResultBanner(type, message) {
+        const banner = $("kiaFormResultBanner");
+        if (!banner) return;
+        const cls = type === "success" ? "alert-success" : "alert-error";
+        banner.innerHTML = `<div class="alert ${cls}" role="${type === "success" ? "status" : "alert"}"><span>${esc(message)}</span></div>`;
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function kiaVal(fieldName) {
+        const el = $(`kiaField_${fieldName}`);
+        return el ? String(el.value || "").trim() : "";
+      }
+
+      async function handleKiaSaveSubmit(event) {
+        event.preventDefault();
+        hideKiaFormError();
+        if (kiaState.saving) return;
+
+        const token = (kiaState.session && kiaState.session.token) || sessionStorage.getItem(TOKEN_KIA_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login KIA tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+
+        const month = getSelectedKiaMonth();
+        const kategori = $("kiaFormKategoriSelect").value.trim();
+        const idPelapor = $("kiaFormFaskesSelect").value.trim();
+
+        if (!month) {
+          showKiaFormError("Pilih bulan pelaporan terlebih dahulu.");
+          $("kiaFormMonthSelect").focus();
+          return;
+        }
+        if (!kategori) {
+          showKiaFormError("Pilih kategori faskes terlebih dahulu.");
+          $("kiaFormKategoriSelect").focus();
+          return;
+        }
+        if (!idPelapor) {
+          showKiaFormError("Pilih nama faskes terlebih dahulu.");
+          $("kiaFormFaskesSelect").focus();
+          return;
+        }
+
+        const matchedPelapor = kiaState.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("kiaFormFaskesSelect").options[$("kiaFormFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+
+        let isi = {};
+        if (kiaState.jenis === "kb") {
+          const nomer = kiaVal("nomer");
+          const namaAkseptor = kiaVal("nama_akseptor");
+          const alamat = kiaVal("alamat");
+          const umur = kiaVal("umur");
+          const jenisKb = kiaVal("jenis_kb");
+          const keterangan = kiaVal("keterangan");
+
+          if (!namaAkseptor) {
+            showKiaFormError("Nama akseptor wajib diisi.");
+            if ($("kiaField_nama_akseptor")) $("kiaField_nama_akseptor").focus();
+            return;
+          }
+          if (!alamat) {
+            showKiaFormError("Alamat wajib diisi.");
+            if ($("kiaField_alamat")) $("kiaField_alamat").focus();
+            return;
+          }
+          if (!umur || Number(umur) <= 0) {
+            showKiaFormError("Umur wajib diisi dengan angka yang benar.");
+            if ($("kiaField_umur")) $("kiaField_umur").focus();
+            return;
+          }
+          if (!jenisKb) {
+            showKiaFormError("Pilih jenis KB terlebih dahulu.");
+            return;
+          }
+          isi = {
+            nomer: nomer === "" ? "" : Number(nomer),
+            nama_akseptor: namaAkseptor,
+            alamat: alamat,
+            umur: Number(umur),
+            jenis_kb: jenisKb,
+            keterangan: keterangan
+          };
+        } else if (kiaState.jenis === "ibu_hamil") {
+          const namaIbu = kiaVal("nama_ibu");
+          const alamat = kiaVal("alamat");
+          const kelurahan = kiaVal("kelurahan");
+          const umur = kiaVal("umur");
+          const umurKehamilan = kiaVal("umur_kehamilan_minggu");
+          const kunjungan = kiaVal("kunjungan");
+          const tekananDarah = kiaVal("tekanan_darah");
+          const hb = kiaVal("hb");
+          const risiko = kiaVal("risiko");
+          const rujuk = kiaVal("rujuk");
+          const keterangan = kiaVal("keterangan");
+
+          if (!namaIbu) {
+            showKiaFormError("Nama ibu wajib diisi.");
+            if ($("kiaField_nama_ibu")) $("kiaField_nama_ibu").focus();
+            return;
+          }
+          if (!alamat) {
+            showKiaFormError("Alamat wajib diisi.");
+            if ($("kiaField_alamat")) $("kiaField_alamat").focus();
+            return;
+          }
+          if (!kelurahan) {
+            showKiaFormError("Kelurahan wajib dipilih.");
+            if ($("kiaField_kelurahan")) $("kiaField_kelurahan").focus();
+            return;
+          }
+          if (!umur || Number(umur) <= 0) {
+            showKiaFormError("Umur wajib diisi dengan angka yang benar.");
+            if ($("kiaField_umur")) $("kiaField_umur").focus();
+            return;
+          }
+          if (!kunjungan) {
+            showKiaFormError("Pilih jenis kunjungan (K1–K6) terlebih dahulu.");
+            return;
+          }
+          isi = {
+            nama_ibu: namaIbu,
+            alamat: alamat,
+            kelurahan: kelurahan,
+            umur: Number(umur),
+            umur_kehamilan_minggu: umurKehamilan === "" ? "" : Number(umurKehamilan),
+            kunjungan: kunjungan,
+            tekanan_darah: tekananDarah,
+            hb: hb === "" ? "" : Number(hb),
+            risiko: risiko,
+            rujuk: rujuk,
+            keterangan: keterangan
+          };
+        } else {
+          const namaIbu = kiaVal("nama_ibu");
+          const alamat = kiaVal("alamat");
+          const kelurahan = kiaVal("kelurahan");
+          const umur = kiaVal("umur");
+          const tglPersalinan = kiaVal("tgl_persalinan");
+          const tempatPersalinan = kiaVal("tempat_persalinan");
+          const penolong = kiaVal("penolong");
+          const jenisPersalinan = kiaVal("jenis_persalinan");
+          const beratBayi = kiaVal("berat_bayi_gram");
+          const panjangBayi = kiaVal("panjang_bayi_cm");
+          const jkBayi = kiaVal("jenis_kelamin_bayi");
+          const kondisiBayi = kiaVal("kondisi_bayi");
+          const keterangan = kiaVal("keterangan");
+
+          if (!namaIbu) {
+            showKiaFormError("Nama ibu wajib diisi.");
+            if ($("kiaField_nama_ibu")) $("kiaField_nama_ibu").focus();
+            return;
+          }
+          if (!alamat) {
+            showKiaFormError("Alamat wajib diisi.");
+            if ($("kiaField_alamat")) $("kiaField_alamat").focus();
+            return;
+          }
+          if (!kelurahan) {
+            showKiaFormError("Kelurahan wajib dipilih.");
+            if ($("kiaField_kelurahan")) $("kiaField_kelurahan").focus();
+            return;
+          }
+          if (!tglPersalinan) {
+            showKiaFormError("Tanggal persalinan wajib diisi.");
+            if ($("kiaField_tgl_persalinan")) $("kiaField_tgl_persalinan").focus();
+            return;
+          }
+          if (!jenisPersalinan) {
+            showKiaFormError("Pilih jenis persalinan terlebih dahulu.");
+            return;
+          }
+          isi = {
+            nama_ibu: namaIbu,
+            alamat: alamat,
+            kelurahan: kelurahan,
+            umur: umur === "" ? "" : Number(umur),
+            tgl_persalinan: tglPersalinan,
+            tempat_persalinan: tempatPersalinan,
+            penolong: penolong,
+            jenis_persalinan: jenisPersalinan,
+            berat_bayi_gram: beratBayi === "" ? "" : Number(beratBayi),
+            panjang_bayi_cm: panjangBayi === "" ? "" : Number(panjangBayi),
+            jenis_kelamin_bayi: jkBayi,
+            kondisi_bayi: kondisiBayi,
+            keterangan: keterangan
+          };
+        }
+
+        const btn = $("kiaSaveBtn");
+        kiaState.saving = true;
+        btn.disabled = true;
+        $("kiaSaveSpinner").hidden = false;
+        $("kiaSaveText").textContent = "Menyimpan...";
+
+        try {
+          const res = await kiaApiPost({
+            action: "simpan",
+            token: token,
+            jenis: kiaState.jenis,
+            tahun: Number(month.tahun),
+            bulan_ke: Number(month.bulan_ke),
+            id_pelapor: idPelapor,
+            nama_faskes: namaFaskes,
+            kategori: kategori,
+            isi: isi
+          });
+
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showKiaFormError((res && res.pesan) ? res.pesan : "Gagal menyimpan laporan KIA.");
+            return;
+          }
+
+          const msg = res.pesan || "Laporan KIA berhasil disimpan.";
+          showKiaFormResultBanner("success", res.id_laporan ? `${msg} (ID: ${res.id_laporan})` : msg);
+          showToast(msg);
+          clearKiaFormInputs();
+          hideKiaNihilAlert();
+
+          await Promise.all([loadKiaDaftar(), loadKiaMonthData()]);
+        } catch (err) {
+          if (!state.session) return;
+          showKiaFormError(err.message || "Terjadi kesalahan saat menyimpan laporan KIA.");
+        } finally {
+          kiaState.saving = false;
+          btn.disabled = false;
+          $("kiaSaveSpinner").hidden = true;
+          $("kiaSaveText").textContent = "Simpan";
+        }
+      }
+
+      /* ================= RENDER: DAFTAR & HAPUS KIA ================= */
+      function describeKiaDaftarRow(row) {
+        const src = (row && row.isi && typeof row.isi === "object") ? Object.assign({}, row, row.isi) : (row || {});
+        if (kiaState.jenis === "kb") {
+          const title = src.nama_akseptor || src.nama || "-";
+          const metaParts = [];
+          if (src.jenis_kb) metaParts.push(src.jenis_kb);
+          if (src.umur !== undefined && src.umur !== "") metaParts.push(`${src.umur} th`);
+          if (src.alamat) metaParts.push(src.alamat);
+          if (src.nomer !== undefined && src.nomer !== "") metaParts.unshift(`No. ${src.nomer}`);
+          return { title: String(title), meta: metaParts.join(" · ") || "-" };
+        }
+        if (kiaState.jenis === "ibu_hamil") {
+          const title = src.nama_ibu || src.nama || "-";
+          const metaParts = [];
+          if (src.kunjungan) metaParts.push(src.kunjungan);
+          if (src.umur !== undefined && src.umur !== "") metaParts.push(`${src.umur} th`);
+          if (src.kelurahan) metaParts.push(`Kel. ${src.kelurahan}`);
+          if (src.umur_kehamilan_minggu !== undefined && src.umur_kehamilan_minggu !== "") metaParts.push(`UK ${src.umur_kehamilan_minggu} mgg`);
+          if (src.rujuk) metaParts.push(`Rujuk: ${src.rujuk}`);
+          return { title: String(title), meta: metaParts.join(" · ") || "-" };
+        }
+        const title = src.nama_ibu || src.nama || "-";
+        const metaParts = [];
+        if (src.jenis_persalinan) metaParts.push(src.jenis_persalinan);
+        if (src.tgl_persalinan) metaParts.push(normalizeDate(src.tgl_persalinan) || String(src.tgl_persalinan));
+        if (src.kelurahan) metaParts.push(`Kel. ${src.kelurahan}`);
+        if (src.jenis_kelamin_bayi) metaParts.push(src.jenis_kelamin_bayi);
+        if (src.berat_bayi_gram !== undefined && src.berat_bayi_gram !== "") metaParts.push(`${src.berat_bayi_gram} gr`);
+        if (src.kondisi_bayi) metaParts.push(src.kondisi_bayi);
+        return { title: String(title), meta: metaParts.join(" · ") || "-" };
+      }
+
+      function renderKiaDaftar() {
+        const container = $("kiaDaftarContainer");
+        if (!container) return;
+        const idPelapor = $("kiaFormFaskesSelect") ? $("kiaFormFaskesSelect").value.trim() : "";
+
+        if (!idPelapor) {
+          container.innerHTML = `<p style="margin:0;color:var(--text-secondary)">Pilih bulan, kategori, dan nama faskes untuk melihat data yang sudah masuk.</p>`;
+          return;
+        }
+        if (kiaState.loadingDaftar) {
+          container.innerHTML = `<div class="state-box" style="padding:20px 0"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat daftar laporan...</p></div>`;
+          return;
+        }
+        if (kiaState.daftarError) {
+          container.innerHTML = `<div class="alert alert-error" role="alert"><span>${esc(kiaState.daftarError)}</span></div>`;
+          return;
+        }
+        if (!kiaState.daftar.length) {
+          container.innerHTML = `<p style="margin:0;color:var(--text-secondary)">Belum ada data ${esc(getKiaJenisMeta(kiaState.jenis).label)} yang masuk untuk faskes dan bulan terpilih.</p>`;
+          return;
+        }
+
+        const html = kiaState.daftar
+          .map((row, idx) => {
+            const desc = describeKiaDaftarRow(row);
+            const idLaporan = row && row.id_laporan ? String(row.id_laporan) : "";
+            const isDeleting = Boolean(idLaporan && kiaState.deletingId === idLaporan);
+            return `
+              <div class="kia-record-item">
+                <div class="kia-record-main">
+                  <p class="kia-record-title">${idx + 1}. ${esc(desc.title)}</p>
+                  <div class="kia-record-meta">${esc(desc.meta)}${idLaporan ? ` · <span class="tabular" style="color:var(--text-muted)">${esc(idLaporan)}</span>` : ""}</div>
+                </div>
+                ${idLaporan ? `<button type="button" class="btn-danger-outline js-kia-hapus-btn" data-id-laporan="${esc(idLaporan)}" data-label="${esc(desc.title)}" ${isDeleting ? "disabled" : ""}>${isDeleting ? "Menghapus..." : "Hapus"}</button>` : ""}
+              </div>`;
+          })
+          .join("");
+
+        container.innerHTML = `<div class="kia-record-list">${html}</div>`;
+        for (const btn of container.querySelectorAll(".js-kia-hapus-btn")) {
+          btn.addEventListener("click", () => {
+            handleKiaHapusClick(btn.getAttribute("data-id-laporan"), btn.getAttribute("data-label"));
+          });
+        }
+      }
+
+      function closeKiaHapusModal() {
+        pendingKiaHapusPayload = null;
+        if ($("kiaHapusModal")) $("kiaHapusModal").hidden = true;
+      }
+
+      function handleKiaHapusClick(idLaporan, label) {
+        if (!idLaporan || kiaState.deletingId) return;
+        const token = (kiaState.session && kiaState.session.token) || sessionStorage.getItem(TOKEN_KIA_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login KIA tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+        const idPelapor = $("kiaFormFaskesSelect").value.trim();
+        if (!idPelapor) {
+          showToast("Pilih nama faskes dulu.");
+          return;
+        }
+        pendingKiaHapusPayload = {
+          action: "hapus",
+          token: token,
+          jenis: kiaState.jenis,
+          id_pelapor: idPelapor,
+          id_laporan: idLaporan
+        };
+        $("kiaHapusModalText").textContent = `Yakin ingin menghapus data ${getKiaJenisMeta(kiaState.jenis).label} atas nama "${label || idLaporan}"? Data yang dihapus tidak dapat dikembalikan.`;
+        $("kiaHapusModal").hidden = false;
+        $("kiaHapusConfirmBtn").focus();
+      }
+
+      async function handleKiaHapusConfirm() {
+        if (!pendingKiaHapusPayload || kiaState.deletingId) return;
+        const payload = pendingKiaHapusPayload;
+        closeKiaHapusModal();
+
+        kiaState.deletingId = payload.id_laporan;
+        renderKiaDaftar();
+
+        try {
+          const res = await kiaApiPost(payload);
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showKiaFormResultBanner("error", (res && res.pesan) ? res.pesan : "Gagal menghapus laporan KIA.");
+            return;
+          }
+          const msg = res.pesan || "Laporan KIA berhasil dihapus.";
+          showKiaFormResultBanner("success", msg);
+          showToast(msg);
+          await Promise.all([loadKiaDaftar(), loadKiaMonthData()]);
+        } catch (err) {
+          if (!state.session) return;
+          showKiaFormResultBanner("error", err.message || "Terjadi kesalahan saat menghapus laporan KIA.");
+        } finally {
+          kiaState.deletingId = "";
+          renderKiaDaftar();
+        }
+      }
+
+      /* ================= LAPORAN NIHIL KIA ================= */
+      function hideKiaNihilAlert() {
+        const el = $("kiaNihilAlert");
+        if (el) {
+          el.hidden = true;
+          $("kiaNihilAlertText").textContent = "";
+        }
+      }
+
+      function showKiaNihilAlert(type, message) {
+        const el = $("kiaNihilAlert");
+        if (!el) return;
+        el.className = `alert ${type === "success" ? "alert-success" : "alert-error"}`;
+        el.setAttribute("role", type === "success" ? "status" : "alert");
+        $("kiaNihilAlertText").textContent = message;
+        el.hidden = false;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function closeKiaNihilModal() {
+        pendingKiaNihilPayload = null;
+        if ($("kiaNihilModal")) $("kiaNihilModal").hidden = true;
+      }
+
+      function handleKiaNihilClick() {
+        hideKiaNihilAlert();
+        if (kiaState.submittingNihil) return;
+
+        const token = (kiaState.session && kiaState.session.token) || sessionStorage.getItem(TOKEN_KIA_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login KIA tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+
+        const month = getSelectedKiaMonth();
+        const kategori = $("kiaFormKategoriSelect").value.trim();
+        const idPelapor = $("kiaFormFaskesSelect").value.trim();
+
+        if (!idPelapor) {
+          showKiaNihilAlert("error", "Pilih nama faskes dulu");
+          if (!kategori) {
+            $("kiaFormKategoriSelect").focus();
+          } else {
+            $("kiaFormFaskesSelect").focus();
+          }
+          return;
+        }
+        if (!month) {
+          showKiaNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
+          $("kiaFormMonthSelect").focus();
+          return;
+        }
+
+        const matchedPelapor = kiaState.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("kiaFormFaskesSelect").options[$("kiaFormFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+        const bulanLabel = month.label || `${month.nama_bulan || "Bulan " + month.bulan_ke} ${month.tahun}`;
+        const jenisLabel = getKiaJenisMeta(kiaState.jenis).label;
+
+        pendingKiaNihilPayload = {
+          action: "nihil",
+          token: token,
+          jenis: kiaState.jenis,
+          tahun: Number(month.tahun),
+          bulan_ke: Number(month.bulan_ke),
+          id_pelapor: idPelapor,
+          nama_faskes: namaFaskes,
+          kategori: kategori
+        };
+
+        $("kiaNihilModalText").textContent = `Yakin melapor NIHIL ${jenisLabel} untuk ${namaFaskes} bulan ${bulanLabel}? Nihil hanya berlaku untuk laporan ${jenisLabel}.`;
+        $("kiaNihilModal").hidden = false;
+        $("kiaNihilConfirmBtn").focus();
+      }
+
+      async function handleKiaNihilConfirm() {
+        if (!pendingKiaNihilPayload || kiaState.submittingNihil) return;
+        const payload = pendingKiaNihilPayload;
+        closeKiaNihilModal();
+
+        const btn = $("kiaLaporNihilBtn");
+        kiaState.submittingNihil = true;
+        btn.disabled = true;
+        $("kiaNihilSpinner").hidden = false;
+        $("kiaNihilText").textContent = "Mengirim...";
+
+        try {
+          const res = await kiaApiPost(payload);
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showKiaNihilAlert("error", (res && res.pesan) ? res.pesan : "Gagal mengirim laporan nihil KIA.");
+            return;
+          }
+          const successMsg = res.pesan || "Laporan nihil berhasil tercatat.";
+          showKiaNihilAlert("success", successMsg);
+          showToast(successMsg);
+          await Promise.all([loadKiaMonthData(), loadKiaDaftar()]);
+        } catch (err) {
+          if (!state.session) return;
+          showKiaNihilAlert("error", err.message || "Terjadi kesalahan saat mengirim laporan nihil KIA.");
+        } finally {
+          kiaState.submittingNihil = false;
+          btn.disabled = false;
+          $("kiaNihilSpinner").hidden = true;
+          $("kiaNihilText").textContent = "Lapor Nihil Bulan Ini";
+        }
+      }
+
+      /* ================= RENDER: DASHBOARD KIA ================= */
+      function renderKiaDashboard() {
+        const container = $("kiaDashContent");
+        const meta = getKiaJenisMeta(kiaState.jenis);
+        if (kiaState.loadingMonth) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat dashboard ${esc(meta.label)}...</p></div></div>`;
+          return;
+        }
+        if (kiaState.monthError) {
+          container.innerHTML = `<div class="alert alert-error" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${esc(kiaState.monthError)}</span></div>`;
+          return;
+        }
+        const kel = kiaState.kelengkapan;
+        if (!kel) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><p class="state-title">Belum ada data KIA</p><p class="state-desc">Pilih bulan pelaporan atau tekan Muat Ulang untuk mengambil data terbaru.</p></div></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tidakLengkap = toNum(kel.jumlah_tidak_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const totalKasus = toNum(kel.total);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        container.innerHTML = `
+          <div class="kpi-grid kpi-grid-7">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Faskes</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(total)}</span>
+              <span class="kpi-sub">Faskes terdaftar</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Lengkap</span>
+              <span class="kpi-value kpi-value-green">${formatInt(lengkap)}</span>
+              <span class="kpi-sub">Sudah lapor / nihil</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tidak Lengkap</span>
+              <span class="kpi-value kpi-value-red">${formatInt(tidakLengkap)}</span>
+              <span class="kpi-sub">Belum mengirim laporan</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tepat Waktu</span>
+              <span class="kpi-value kpi-value-green">${formatInt(tepat)}</span>
+              <span class="kpi-sub">Lapor &le; tgl 5 bln berikutnya</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card kpi-card-wide kpi-card-feature">
+              <span class="kpi-label">${esc(meta.totalLabel)}</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(totalKasus)}</span>
+              <span class="kpi-sub">${esc(meta.totalSub)}</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel(`Rincian per Kategori (KIA — ${meta.label})`, kel)}
+        `;
+      }
+
+      /* ================= RENDER: MONITORING KIA ================= */
+      function renderKiaMonitoring() {
+        const sumEl = $("kiaMonSummaryContent");
+        const tblEl = $("kiaMonTableContainer");
+        const meta = getKiaJenisMeta(kiaState.jenis);
+
+        if (kiaState.loadingMonth) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat monitoring ${esc(meta.label)}...</p></div>`;
+          return;
+        }
+        if (kiaState.monthError) {
+          sumEl.innerHTML = `<div class="alert alert-error" role="alert"><span>${esc(kiaState.monthError)}</span></div>`;
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat monitoring KIA</p><p class="state-desc">${esc(kiaState.monthError)}</p></div>`;
+          return;
+        }
+        const kel = kiaState.kelengkapan;
+        if (!kel) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data monitoring KIA</p><p class="state-desc">Pilih bulan pelaporan untuk melihat status tiap faskes.</p></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        sumEl.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} dari ${formatInt(total)} faskes lengkap</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} dari ${formatInt(total)} faskes tepat waktu</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">${esc(meta.totalLabel)}</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(kel.total)}</span>
+              <span class="kpi-sub">${esc(meta.totalSub)}</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel(`Ringkasan per Kategori (KIA — ${meta.label})`, kel)}
+        `;
+
+        const allRows = Array.isArray(kel.hasil) ? kel.hasil : [];
+        const q = kiaState.monSearch.trim().toLowerCase();
+        const kat = kiaState.monKategori;
+        const sf = kiaState.monStatusFilter;
+
+        const filtered = allRows.filter((row) => {
+          const isLengkap = String(row.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP";
+          const isTepat = String(row.status_tepat_waktu || "").trim().toUpperCase() === "TEPAT WAKTU";
+          if (sf === "lengkap" && !isLengkap) return false;
+          if (sf === "belum" && isLengkap) return false;
+          if (sf === "tepat" && !isTepat) return false;
+          if (sf === "telat" && isTepat) return false;
+          if (kat && String(row.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${row.nama_faskes || ""} ${row.kategori || ""} ${row.id_pelapor || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada faskes yang sesuai filter</p><p class="state-desc">Ubah kata kunci pencarian, kategori, atau filter status.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((row, idx) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglPertama = normalizeDate(row.tgl_lapor_pertama) || "-";
+            const batas = normalizeDate(row.batas_tepat_waktu) || "-";
+            const totalRow = toNum(row.total);
+
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="faskes-name">${esc(row.nama_faskes || "-")}</td>
+                <td>${esc(row.kategori || "-")}</td>
+                <td class="center"><span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span></td>
+                <td class="center"><span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span></td>
+                <td class="tabular" style="white-space:nowrap">${esc(tglPertama)}</td>
+                <td class="tabular" style="white-space:nowrap">${esc(batas)}</td>
+                <td class="num ${totalRow === 0 ? "zero-val" : "strong-val"}">${formatInt(totalRow)}</td>
+              </tr>`;
+          })
+          .join("");
+
+        tblEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:820px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Kelengkapan</th>
+                  <th class="center">Tepat Waktu</th>
+                  <th>Tgl Lapor Pertama</th>
+                  <th>Batas Tepat Waktu</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
+      }
+
+      /* ================= RENDER: REKAP KIA ================= */
+      function computeKiaRekapData() {
+        const rekap = kiaState.rekap || {};
+        const barisObj = (rekap.baris && typeof rekap.baris === "object") ? rekap.baris : {};
+        const totObj = (rekap.total && typeof rekap.total === "object") ? rekap.total : {};
+
+        const rows = Object.entries(barisObj).map(([nama, val]) => {
+          const d = val && typeof val === "object" ? val : {};
+          const pkm = toNum(d["UPT Puskesmas"]);
+          const tpmd = toNum(d["TPMD"]);
+          const klinik = toNum(d["Klinik Pratama"]);
+          const bpm = toNum(d["BPM"]);
+          const total = d["TOTAL"] !== undefined && d["TOTAL"] !== null && d["TOTAL"] !== ""
+            ? toNum(d["TOTAL"])
+            : pkm + tpmd + klinik + bpm;
+          return { nama, pkm, tpmd, klinik, bpm, total };
+        });
+
+        const tPkm = toNum(totObj["UPT Puskesmas"]);
+        const tTpmd = toNum(totObj["TPMD"]);
+        const tKlinik = toNum(totObj["Klinik Pratama"]);
+        const tBpm = toNum(totObj["BPM"]);
+        const tTotal = totObj["TOTAL"] !== undefined && totObj["TOTAL"] !== null && totObj["TOTAL"] !== ""
+          ? toNum(totObj["TOTAL"])
+          : tPkm + tTpmd + tKlinik + tBpm;
+
+        return {
+          rows,
+          total: { pkm: tPkm, tpmd: tTpmd, klinik: tKlinik, bpm: tBpm, total: tTotal }
+        };
+      }
+
+      function renderKiaRekap() {
+        const container = $("kiaRekapTableContainer");
+        const csvBtn = $("kiaDownloadCsvBtn");
+        const meta = getKiaJenisMeta(kiaState.jenis);
+
+        if (kiaState.loadingMonth) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat rekap ${esc(meta.label)}...</p></div>`;
+          return;
+        }
+        if (kiaState.monthError) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat rekap KIA</p><p class="state-desc">${esc(kiaState.monthError)}</p></div>`;
+          return;
+        }
+        if (!kiaState.rekap) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data rekap KIA</p><p class="state-desc">Pilih bulan pelaporan untuk menampilkan tabel rekap.</p></div>`;
+          return;
+        }
+
+        csvBtn.disabled = false;
+        const { rows, total } = computeKiaRekapData();
+        const cell = (v) => `<td class="num ${v === 0 ? "zero-val" : "strong-val"}">${formatInt(v)}</td>`;
+
+        const bodyHtml = rows.length
+          ? rows
+              .map(
+                (r) => `
+                <tr>
+                  <td class="faskes-name">${esc(r.nama)}</td>
+                  ${cell(r.pkm)}
+                  ${cell(r.tpmd)}
+                  ${cell(r.klinik)}
+                  ${cell(r.bpm)}
+                  <td class="num ${r.total === 0 ? "zero-val" : "strong-val"}" style="${r.total > 0 ? "color:var(--teal-dark)" : ""}">${formatInt(r.total)}</td>
+                </tr>`
+              )
+              .join("")
+          : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px">Belum ada data ${esc(meta.label)} tercatat pada bulan ini.</td></tr>`;
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table data-table-rekap">
+              <thead>
+                <tr>
+                  <th>${esc(meta.rekapFirstCol)}</th>
+                  <th class="num">UPT Puskesmas</th>
+                  <th class="num">TPMD</th>
+                  <th class="num">Klinik Pratama</th>
+                  <th class="num">BPM</th>
+                  <th class="num">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td>TOTAL</td>
+                  <td class="num">${formatInt(total.pkm)}</td>
+                  <td class="num">${formatInt(total.tpmd)}</td>
+                  <td class="num">${formatInt(total.klinik)}</td>
+                  <td class="num">${formatInt(total.bpm)}</td>
+                  <td class="num">${formatInt(total.total)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>`;
+      }
+
+      function downloadKiaRekapCsv() {
+        const m = getSelectedKiaMonth();
+        if (!kiaState.rekap || !m) return;
+        const meta = getKiaJenisMeta(kiaState.jenis);
+        const { rows, total } = computeKiaRekapData();
+        const header = [meta.rekapFirstCol, "UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM", "TOTAL"];
+        const lines = [header.map(csvCell).join(",")];
+        for (const r of rows) {
+          lines.push([r.nama, r.pkm, r.tpmd, r.klinik, r.bpm, r.total].map(csvCell).join(","));
+        }
+        lines.push(["TOTAL", total.pkm, total.tpmd, total.klinik, total.bpm, total.total].map(csvCell).join(","));
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rekap-kia-${kiaState.jenis}-sananwetan-${m.tahun}-b${String(m.bulan_ke).padStart(2, "0")}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`File CSV rekap ${meta.label} diunduh.`);
+      }
+
+      /* ================= RENDER: MASTER PELAPOR KIA ================= */
+      function renderKiaMasterPelapor() {
+        const container = $("kiaMasterTableContainer");
+        const countEl = $("kiaMasterCountInfo");
+        const all = kiaState.pelapor;
+        const q = kiaState.masterSearch.trim().toLowerCase();
+        const kat = kiaState.masterKategori;
+
+        const filtered = all.filter((p) => {
+          if (kat && String(p.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
+
+        if (!all.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor KIA</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server KIA.</p></div>`;
           return;
         }
         if (!filtered.length) {
