@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --teal: #0F766E;
@@ -1322,6 +1323,329 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ================= MODULE SWITCHER [SKDR] [PTM] ================= */
+    .module-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .module-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.92);
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .module-btn:hover:not([aria-pressed="true"]) {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .module-btn[aria-pressed="true"] {
+      background: #FFFFFF;
+      color: var(--teal);
+    }
+
+    @media (max-width: 520px) {
+      .topbar-inner {
+        gap: 8px;
+      }
+      .topbar-title {
+        font-size: 0.86rem;
+      }
+      .module-btn {
+        padding: 5px 9px;
+        font-size: 0.82rem;
+      }
+      .btn-ghost-light {
+        padding: 6px 10px;
+        font-size: 0.84rem;
+      }
+      .btn-ghost-light span {
+        display: none;
+      }
+    }
+
+    /* ================= PTM UPLOAD UI ================= */
+    .upload-dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 28px 20px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .upload-dropzone:hover,
+    .upload-dropzone.is-dragover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .upload-dropzone input[type="file"] {
+      width: 100%;
+      max-width: 340px;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+
+    .upload-file-meta {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .progress-bar-lg {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar-lg-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+      transition: width 200ms ease;
+    }
+
+    .row-invalid {
+      background: #FEF2F2;
+    }
+
+    .row-invalid:hover {
+      background: #FEE2E2 !important;
+    }
+
+    .preview-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .preview-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= PANDUAN ACCORDION ================= */
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 150ms ease;
+    }
+
+    .guide-item[open] {
+      border-color: var(--teal);
+    }
+
+    .guide-summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      user-select: none;
+      min-height: 60px;
+      background: var(--surface);
+      transition: background-color 150ms ease;
+    }
+
+    .guide-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-summary:hover {
+      background: var(--teal-soft);
+    }
+
+    .guide-item[open] .guide-summary {
+      background: var(--teal-soft);
+      border-bottom: 1px solid var(--teal-border);
+    }
+
+    .guide-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .guide-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #E6F4F2;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guide-item[open] .guide-icon {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    .guide-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .guide-chevron {
+      flex-shrink: 0;
+      color: var(--teal);
+      transition: transform 180ms ease;
+    }
+
+    .guide-item[open] .guide-chevron {
+      transform: rotate(180deg);
+    }
+
+    .guide-body {
+      padding: 20px 22px 22px;
+      background: var(--surface);
+    }
+
+    .guide-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .guide-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1.03rem;
+      line-height: 1.62;
+      color: var(--text);
+    }
+
+    .guide-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      margin-top: 2px;
+      border-radius: 999px;
+      background: #E6F4F2;
+      color: var(--teal-dark);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hl-wajib {
+      color: #B91C1C;
+      font-weight: 700;
+    }
+
+    .hl-batas {
+      color: #0F766E;
+      font-weight: 700;
+    }
+
+    .guide-contact {
+      margin-top: 24px;
+      padding: 24px 22px;
+      background: var(--surface);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 720px) {
+      .guide-contact {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 28px;
+      }
+    }
+
+    .guide-contact-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .btn-wa {
+      background: #15803D;
+      color: #FFFFFF;
+      text-decoration: none;
+      min-height: 48px;
+      padding: 12px 22px;
+      font-size: 1rem;
+    }
+
+    .btn-wa:hover {
+      background: #166534;
+    }
+
+    @media (min-width: 768px) {
+      .guide-summary {
+        padding: 20px 24px;
+      }
+      .guide-title {
+        font-size: 1.15rem;
+      }
+      .guide-body {
+        padding: 22px 26px 24px;
+      }
+      .guide-steps li {
+        font-size: 1.06rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1396,9 +1720,14 @@
           <span class="topbar-title">WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
         </a>
 
+        <div class="module-switcher" role="group" aria-label="Pilih Modul Pelaporan">
+          <button type="button" class="module-btn" data-module="skdr" aria-pressed="true">SKDR</button>
+          <button type="button" class="module-btn" data-module="ptm" aria-pressed="false">PTM</button>
+        </div>
+
         <div class="topbar-account">
           <span id="headerAccountName" class="account-name"></span>
-          <button type="button" id="logoutBtn" class="btn btn-ghost-light">
+          <button type="button" id="logoutBtn" class="btn btn-ghost-light" aria-label="Logout">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
@@ -1413,7 +1742,7 @@
       <span id="mobileAccountRole"></span>
     </div>
 
-    <nav class="nav-bar" aria-label="Menu Utama">
+    <nav id="navSkdr" class="nav-bar" aria-label="Menu Utama SKDR">
       <div class="nav-inner" role="tablist">
         <button type="button" class="nav-tab" role="tab" data-tab="dashboard" aria-selected="true" aria-controls="tab-dashboard">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1445,10 +1774,58 @@
           </svg>
           Master Pelapor
         </button>
+        <button type="button" class="nav-tab" role="tab" data-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Panduan
+        </button>
+      </div>
+    </nav>
+
+    <nav id="navPtm" class="nav-bar" aria-label="Menu Utama PTM" hidden>
+      <div class="nav-inner" role="tablist">
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="dashboard" aria-selected="true" aria-controls="ptm-tab-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard PTM
+        </button>
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="upload" aria-selected="false" aria-controls="ptm-tab-upload">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          Upload PTM
+        </button>
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="monitoring" aria-selected="false" aria-controls="ptm-tab-monitoring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Monitoring PTM
+        </button>
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="rekap" aria-selected="false" aria-controls="ptm-tab-rekap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+          </svg>
+          Rekap PTM
+        </button>
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="master" aria-selected="false" aria-controls="ptm-tab-master">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Master Pelapor
+        </button>
+        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Panduan
+        </button>
       </div>
     </nav>
 
     <main class="main">
+      <div id="moduleSkdr">
       <!-- Global Initial Loading Banner -->
       <div id="globalLoading" class="panel" hidden>
         <div class="state-box">
@@ -1766,11 +2143,527 @@
           <div id="masterTableContainer"></div>
         </div>
       </section>
+      </div> <!-- /#moduleSkdr -->
+
+      <!-- ================= MODUL PTM ================= -->
+      <div id="modulePtm" hidden>
+        <div id="ptmGlobalLoading" class="panel" hidden>
+          <div class="state-box">
+            <div class="spinner spinner-lg" aria-hidden="true"></div>
+            <p class="state-title" id="ptmGlobalLoadingText">Memuat modul PTM...</p>
+            <p class="state-desc">Menghubungkan ke server PTM dan mengambil daftar faskes serta periode bulan.</p>
+          </div>
+        </div>
+
+        <div id="ptmGlobalError" class="alert alert-error" role="alert" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div style="flex:1">
+            <div id="ptmGlobalErrorText"></div>
+            <button type="button" id="ptmGlobalRetryBtn" class="btn btn-secondary" style="margin-top:10px;min-height:40px;padding:6px 14px;font-size:0.9rem;">Coba Lagi</button>
+          </div>
+        </div>
+
+        <!-- PTM TAB 1: DASHBOARD PTM -->
+        <section id="ptm-tab-dashboard" role="tabpanel" aria-label="Dashboard PTM">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard PTM</h1>
+              <p class="page-subtitle">Ringkasan kelengkapan, ketepatan waktu, dan total pasien laporan bulanan PTM.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="ptmDashMonthSelect">Bulan Pelaporan</label>
+                <select id="ptmDashMonthSelect" class="select week-select js-ptm-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-ptm-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="ptmDashMonthMeta" class="week-meta" hidden></div>
+          <div id="ptmDashContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Ketentuan Pelaporan PTM</h2>
+                <p class="panel-desc">Periode pelaporan bulanan dan batas ketepatan waktu.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="rules-list">
+                <li>Pelaporan PTM dilakukan secara <strong>bulanan</strong> menggunakan template Excel 80 kolom (sheet <strong>data_ptm</strong>, data mulai baris 3).</li>
+                <li>Batas <strong>TEPAT WAKTU</strong> adalah upload pertama paling lambat <strong>tanggal 5 bulan berikutnya</strong>.</li>
+                <li>Kolom wajib: <strong>D (NIK 16 digit)</strong>, <strong>G (Alamat)</strong>, <strong>H (Kecamatan)</strong>, <strong>I (Kelurahan)</strong>, dan <strong>L (Penyakit)</strong>.</li>
+                <li>Demi kerahasiaan pasien, nama dan NIK pasien tidak pernah ditampilkan pada halaman web ini.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- PTM TAB 2: UPLOAD PTM -->
+        <section id="ptm-tab-upload" role="tabpanel" aria-label="Upload PTM" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Upload Laporan PTM</h1>
+              <p class="page-subtitle">Unggah file Excel (.xlsx) template 80 kolom (sheet data_ptm, data mulai baris 3).</p>
+            </div>
+            <div class="toolbar">
+              <a id="ptmTemplateLink" href="#" class="btn btn-soft" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Unduh Template Excel PTM
+              </a>
+            </div>
+          </div>
+
+          <div id="ptmUploadResultBanner" hidden></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Identitas Upload &amp; File Excel</h2>
+                <p class="panel-desc">Pilih bulan pelaporan, kategori, nama faskes, lalu pilih file .xlsx.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="ptmFormLockNotice" class="alert alert-info" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span id="ptmFormLockNoticeText"></span>
+              </div>
+
+              <div class="form-grid-top">
+                <div class="field" style="margin-bottom:0">
+                  <label for="ptmUploadMonthSelect">Bulan Pelaporan <span style="color:var(--red-bar)">*</span></label>
+                  <select id="ptmUploadMonthSelect" class="select js-ptm-month-select" required></select>
+                  <span id="ptmUploadMonthHint" class="field-hint"></span>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="ptmUploadKategoriSelect">Kategori Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="ptmUploadKategoriSelect" class="select" required>
+                    <option value="">-- Pilih Kategori --</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="ptmUploadFaskesSelect">Nama Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="ptmUploadFaskesSelect" class="select" required>
+                    <option value="">-- Pilih Nama Faskes --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:20px">
+                <label class="toolbar-label" for="ptmFileInput" style="display:block;margin-bottom:8px">File Excel PTM (.xlsx) <span style="color:var(--red-bar)">*</span></label>
+                <div id="ptmDropzone" class="upload-dropzone">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/>
+                  </svg>
+                  <div style="font-weight:600;color:var(--text)">Pilih file template Excel PTM (.xlsx)</div>
+                  <input id="ptmFileInput" type="file" accept=".xlsx" />
+                  <div id="ptmFileMeta" class="upload-file-meta">Sheet yang dibaca: <strong>data_ptm</strong> (atau sheet pertama bila tidak ditemukan). Baris data mulai baris 3 (80 kolom A–CB).</div>
+                </div>
+              </div>
+
+              <div id="ptmUploadError" class="alert alert-error" role="alert" style="margin-top:18px;margin-bottom:0" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="ptmUploadErrorText"></span>
+              </div>
+
+              <div id="ptmUploadProgressWrap" class="alert alert-info" style="margin-top:18px;margin-bottom:0;display:block" hidden>
+                <div style="font-weight:700" id="ptmUploadProgressTitle">Mengirim data ke server...</div>
+                <div style="font-size:0.92rem;margin-top:2px" id="ptmUploadProgressDetail"></div>
+                <div class="progress-bar-lg" aria-hidden="true">
+                  <div id="ptmUploadProgressFill" class="progress-bar-lg-fill" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="ptmPreviewPanel" class="panel panel-gap" hidden>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Pratinjau &amp; Validasi Sebelum Kirim</h2>
+                <p class="panel-desc">Hanya menampilkan nomor baris Excel dan status validasi (tanpa nama atau NIK pasien).</p>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter pratinjau baris">
+                <button type="button" class="seg-btn" data-ptm-preview-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="seg-btn" data-ptm-preview-filter="invalid" aria-pressed="false">Tidak Valid</button>
+                <button type="button" class="seg-btn" data-ptm-preview-filter="valid" aria-pressed="false">Valid</button>
+              </div>
+            </div>
+
+            <div class="panel-body" style="padding-bottom:12px">
+              <div id="ptmPreviewSummary" class="preview-summary-grid"></div>
+              <div id="ptmPreviewPrivacyNote" style="font-size:0.9rem;color:var(--text-secondary)">
+                Baris yang dikirim ke server hanya <strong>baris valid</strong> (per 100 baris). Baris kosong diabaikan otomatis.
+              </div>
+            </div>
+
+            <div id="ptmPreviewTableWrap"></div>
+
+            <div class="panel-body" style="border-top:1px solid var(--border)">
+              <div class="submit-bar" style="margin-top:0;padding-top:0;border-top:none">
+                <div id="ptmReadyInfo" style="font-size:0.96rem;color:var(--text-secondary)"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <button type="button" id="ptmResetUploadBtn" class="btn btn-secondary">Reset Upload</button>
+                  <button type="button" id="ptmSendUploadBtn" class="btn btn-primary" disabled>
+                    <span id="ptmSendSpinner" class="spinner" hidden aria-hidden="true"></span>
+                    <span id="ptmSendText">Kirim Upload</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PTM TAB 3: MONITORING PTM -->
+        <section id="ptm-tab-monitoring" role="tabpanel" aria-label="Monitoring PTM" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Monitoring PTM</h1>
+              <p class="page-subtitle">Status kelengkapan dan ketepatan waktu upload laporan bulanan PTM per fasilitas kesehatan.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="ptmMonMonthSelect">Bulan Pelaporan</label>
+                <select id="ptmMonMonthSelect" class="select week-select js-ptm-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-ptm-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="ptmMonMonthMeta" class="week-meta" hidden></div>
+          <div id="ptmMonSummaryContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Daftar Status Upload PTM per Faskes</h2>
+                <p class="panel-desc">Saring berdasarkan nama fasilitas kesehatan, kategori, atau status upload.</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="ptmMonSearchInput" type="search" class="input" placeholder="Cari nama faskes..." aria-label="Cari nama faskes PTM" />
+                <select id="ptmMonKategoriFilter" class="select" aria-label="Filter kategori PTM">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter status PTM">
+                <button type="button" class="seg-btn" data-ptm-status-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="seg-btn" data-ptm-status-filter="lengkap" aria-pressed="false">Lengkap</button>
+                <button type="button" class="seg-btn" data-ptm-status-filter="belum" aria-pressed="false">Tidak Lengkap</button>
+                <button type="button" class="seg-btn" data-ptm-status-filter="tepat" aria-pressed="false">Tepat Waktu</button>
+                <button type="button" class="seg-btn" data-ptm-status-filter="telat" aria-pressed="false">Tidak Tepat Waktu</button>
+              </div>
+            </div>
+            <div id="ptmMonTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- PTM TAB 4: REKAP PTM -->
+        <section id="ptm-tab-rekap" role="tabpanel" aria-label="Rekap PTM" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Rekap Laporan PTM</h1>
+              <p class="page-subtitle">Agregat penyakit PTM berdasarkan kategori faskes, diurutkan dari total terbesar.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="ptmRekapMonthSelect">Bulan Pelaporan</label>
+                <select id="ptmRekapMonthSelect" class="select week-select js-ptm-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-ptm-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+              <button type="button" id="ptmDownloadCsvBtn" class="btn btn-primary" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Unduh CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="ptmRekapMonthMeta" class="week-meta" hidden></div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Tabel Rekap Penyakit PTM</h2>
+                <p class="panel-desc">Diurutkan dari total terbesar beserta total pasien bulanan.</p>
+              </div>
+            </div>
+            <div id="ptmRekapTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- PTM TAB 5: MASTER PELAPOR PTM -->
+        <section id="ptm-tab-master" role="tabpanel" aria-label="Master Pelapor PTM" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Master Pelapor PTM</h1>
+              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul PTM.</p>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="ptmRefreshPelaporBtn" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang Daftar
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="ptmMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor PTM" />
+                <select id="ptmMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor PTM">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div id="ptmMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
+            </div>
+            <div id="ptmMasterTableContainer"></div>
+          </div>
+        </section>
+      </div> <!-- /#modulePtm -->
+
+      <!-- ================= PANDUAN (SHARED SKDR & PTM) ================= -->
+      <section id="modulePanduan" role="tabpanel" aria-label="Panduan Pelaporan Jejaring" hidden>
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">PANDUAN PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</h1>
+            <p class="page-subtitle">Klik judul tiap bagian di bawah ini untuk membuka atau menutup isi panduan.</p>
+          </div>
+        </div>
+
+        <div class="guide-list">
+          <!-- 1. Cara Login -->
+          <details class="guide-item" open>
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>
+                  </svg>
+                </span>
+                <span class="guide-title">1. Cara Login</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Buka link web pelaporan jejaring dari browser HP/komputer.</span></li>
+                <li><span class="guide-num">2</span><span>Masukkan username dan password bersama yang diberikan Puskesmas.</span></li>
+                <li><span class="guide-num">3</span><span>Klik Masuk. Bila muncul "Username atau password salah", periksa huruf besar/kecilnya, jangan ada spasi di depan/belakang.</span></li>
+                <li><span class="guide-num">4</span><span>Setelah masuk, pilih modul di bagian atas: SKDR atau PTM.</span></li>
+                <li><span class="guide-num">5</span><span>Semua menu bisa dilihat semua user. Selesai melapor, klik Logout.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 2. Laporan SKDR (Mingguan) -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/>
+                  </svg>
+                </span>
+                <span class="guide-title">2. Laporan SKDR (Mingguan)</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Pilih menu Form SKDR.</span></li>
+                <li><span class="guide-num">2</span><span>Pilih Minggu Laporan yang akan dilaporkan. Perhatikan tanggalnya, jangan sampai salah minggu.</span></li>
+                <li><span class="guide-num">3</span><span>Pilih Kategori, lalu Nama Faskes Anda.</span></li>
+                <li><span class="guide-num">4</span><span>Isi jumlah kasus tiap penyakit. Bila tidak ada kasus, biarkan 0, atau klik tombol "Nihil Semua (0)".</span></li>
+                <li><span class="guide-num">5</span><span>Laporan nihil tetap <strong class="hl-wajib">WAJIB</strong> dikirim. Tidak mengirim dianggap tidak lengkap.</span></li>
+                <li><span class="guide-num">6</span><span>Isi Nama Pelapor dan No WA, lalu klik Kirim Laporan.</span></li>
+                <li><span class="guide-num">7</span><span>Tunggu sampai muncul pesan laporan tersimpan beserta status LENGKAP dan TEPAT WAKTU / TIDAK TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">8</span><span>Bila salah isi, kirim ulang minggu dan faskes yang sama. Laporan lama otomatis diperbarui, tidak dobel.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 3. Aturan Tepat Waktu SKDR -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </span>
+                <span class="guide-title">3. Aturan Tepat Waktu SKDR</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Laporan minggu ke-N tepat waktu bila dikirim hari <strong class="hl-batas">Minggu atau Senin minggu berikutnya</strong>.</span></li>
+                <li><span class="guide-num">2</span><span>Contoh: laporan Minggu 50 dikirim <strong class="hl-batas">Minggu/Senin Minggu 51</strong> = LENGKAP dan TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">3</span><span>Dikirim <strong class="hl-batas">Selasa Minggu 51</strong> atau lebih lambat = LENGKAP tapi TIDAK TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">4</span><span>Tidak mengirim sama sekali = TIDAK LENGKAP dan TIDAK TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">5</span><span>Cek status faskes Anda di menu Monitoring.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 4. Laporan PTM (Bulanan, Upload Excel) -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </span>
+                <span class="guide-title">4. Laporan PTM (Bulanan, Upload Excel)</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Pilih modul PTM, lalu menu Upload PTM.</span></li>
+                <li><span class="guide-num">2</span><span>Bila belum punya template, klik Unduh Template Excel PTM.</span></li>
+                <li><span class="guide-num">3</span><span>Isi template di sheet data_ptm mulai baris 3. Satu baris = satu pasien.</span></li>
+                <li><span class="guide-num">4</span><span>Kolom <strong class="hl-wajib">WAJIB</strong> isi hanya 5: NIK, Alamat, Kecamatan, Kelurahan, Penyakit.</span></li>
+                <li><span class="guide-num">5</span><span>Kolom lain boleh kosong. Isi hanya bila datanya ada.</span></li>
+                <li><span class="guide-num">6</span><span>Penyakit utama di kolom L. Bila ada penyakit penyerta, isi kolom M dan N. Contoh pasien hipertensi dan diabetes: L = HIPERTENSI, M = DIABETES MELITUS TIPE 2, cukup satu baris.</span></li>
+                <li><span class="guide-num">7</span><span>Jangan mengubah nama dan urutan kolom template.</span></li>
+                <li><span class="guide-num">8</span><span>Kembali ke web, pilih Bulan Laporan, Kategori, dan Nama Faskes Anda.</span></li>
+                <li><span class="guide-num">9</span><span>Klik pilih file, ambil file Excel yang sudah diisi.</span></li>
+                <li><span class="guide-num">10</span><span>Periksa pratinjau: jumlah baris terbaca dan baris yang ditandai merah. Baris merah artinya kolom wajibnya kosong atau NIK tidak 16 digit. Perbaiki dulu di Excel.</span></li>
+                <li><span class="guide-num">11</span><span>Klik Kirim Upload, tunggu sampai selesai. Akan tampil diterima berapa baris dan ditolak berapa baris beserta alasannya.</span></li>
+                <li><span class="guide-num">12</span><span>Baris yang ditolak tidak masuk. Perbaiki baris itu di Excel, lalu upload ulang file-nya. Baris yang sudah masuk tidak akan dobel karena NIK yang sama di bulan dan faskes yang sama otomatis ditolak.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 5. Aturan Tepat Waktu PTM -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                </span>
+                <span class="guide-title">5. Aturan Tepat Waktu PTM</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Laporan PTM bulanan, paling lambat <strong class="hl-batas">tanggal 5 bulan berikutnya</strong>.</span></li>
+                <li><span class="guide-num">2</span><span>Contoh: laporan Januari tepat waktu bila upload pertama paling lambat <strong class="hl-batas">5 Februari</strong>.</span></li>
+                <li><span class="guide-num">3</span><span>Lewat <strong class="hl-batas">tanggal 5</strong> = LENGKAP tapi TIDAK TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">4</span><span>Tidak upload sama sekali = TIDAK LENGKAP dan TIDAK TEPAT WAKTU.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 6. Melihat Monitoring dan Rekap -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+                  </svg>
+                </span>
+                <span class="guide-title">6. Melihat Monitoring dan Rekap</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Menu Monitoring: status kelengkapan dan tepat waktu semua faskes per minggu (SKDR) atau per bulan (PTM).</span></li>
+                <li><span class="guide-num">2</span><span>Menu Rekap: jumlah kasus semua faskes dalam satu tabel.</span></li>
+                <li><span class="guide-num">3</span><span>Nama dan NIK pasien PTM tidak ditampilkan di web. Yang tampil hanya jumlahnya.</span></li>
+              </ol>
+            </div>
+          </details>
+
+          <!-- 7. Masalah yang Sering Terjadi -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </span>
+                <span class="guide-title">7. Masalah yang Sering Terjadi</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>"Belum login / sesi berakhir": login ulang, sesi berlaku 12 jam.</span></li>
+                <li><span class="guide-num">2</span><span>Upload PTM ditolak "NIK tidak 16 digit": periksa NIK-nya, jangan sampai berubah jadi angka ilmiah seperti 3,57E+15 di Excel. Kolom NIK di template sudah diformat teks, jangan diubah.</span></li>
+                <li><span class="guide-num">3</span><span>Upload PTM ditolak "NIK dobel bulan ini": pasien itu sudah pernah terupload bulan ini dari faskes Anda, tidak perlu diupload lagi.</span></li>
+                <li><span class="guide-num">4</span><span>File tidak terbaca: pastikan file-nya .xlsx dari template resmi dan sheet-nya bernama data_ptm.</span></li>
+                <li><span class="guide-num">5</span><span>Salah minggu/bulan: hubungi admin Puskesmas, jangan membuat laporan baru di minggu/bulan lain untuk menutupinya.</span></li>
+                <li><span class="guide-num">6</span><span>Lupa username/password: hubungi admin Puskesmas. Jangan membagikan username/password ke pihak yang tidak berkepentingan.</span></li>
+              </ol>
+            </div>
+          </details>
+        </div>
+
+        <div class="guide-contact">
+          <p class="guide-contact-text">Ada kendala? Hubungi admin pelaporan jejaring UPT Puskesmas Sananwetan.</p>
+          <a href="https://wa.me/6281333634250" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp · 081333634250
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
       <span>WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
-      <span>Surveilans Berbasis Kejadian &amp; SKDR Mingguan</span>
+      <span>Surveilans SKDR Mingguan &amp; PTM Bulanan</span>
     </footer>
   </div>
 
@@ -1782,7 +2675,16 @@
 
       /* ================= KONFIGURASI BACKEND ================= */
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnVHQHSiu8Df9NytyUjFUqA_YNvSxxMHgYvGTwFAefghkua2ZTV_OT3HEh6YfTsh_/exec";
+      const SCRIPT_URL_PTM = "https://script.google.com/macros/s/AKfycby_AIrQbSiVfIWHhXfWTbhbRYYUGSeQuzzvOfeYuIIuGyts6AyWPMMdZYt3OMoSwFcS/exec";
+      // Isi link file template Excel PTM yang disediakan admin (Google Drive / GitHub Pages / dll.)
+      const PTM_TEMPLATE_URL = "";
       const SESSION_KEY = "skdr_sananwetan_session_v1";
+      const TOKEN_SKDR_KEY = "token_skdr";
+      const TOKEN_PTM_KEY = "token_ptm";
+      const PTM_SESSION_KEY = "ptm_session_v1";
+      const PTM_CRED_TEMP_KEY = "skdr_ptm_cred_temp";
+      const PTM_BATCH_SIZE = 100;
+      const PTM_COL_COUNT = 80;
       const DEFAULT_CATEGORIES = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
 
       /* ================= 25 PENYAKIT SKDR (PERSIS, TANPA I, O, X, AB) ================= */
@@ -1830,7 +2732,32 @@
         monKategori: "",
         masterSearch: "",
         masterKategori: "",
-        toastTimer: null
+        toastTimer: null,
+        activeModule: "skdr"
+      };
+
+      const ptmState = {
+        initialized: false,
+        session: null,
+        activeTab: "dashboard",
+        pelapor: [],
+        bulan: [],
+        selectedMonthKey: "",
+        kelengkapan: null,
+        rekap: null,
+        loadingMonth: false,
+        monthError: "",
+        monStatusFilter: "all",
+        monSearch: "",
+        monKategori: "",
+        masterSearch: "",
+        masterKategori: "",
+        previewFilter: "all",
+        previewShowAll: false,
+        parsedFileName: "",
+        parsedSheetName: "",
+        parsedRows: [], // [{ excelRow, cols, valid, reasons }]
+        uploading: false
       };
 
       /* ================= DOM HELPERS ================= */
@@ -2017,6 +2944,7 @@
         };
         state.session = sessionObj;
         sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionObj));
+        sessionStorage.setItem(TOKEN_SKDR_KEY, sessionObj.token);
       }
 
       function clearSession() {
@@ -2041,6 +2969,11 @@
           b.setAttribute("aria-pressed", b.getAttribute("data-status-filter") === "all" ? "true" : "false");
         }
         resetSkdrForm({ resetFaskes: true, hideResult: true });
+        sessionStorage.removeItem(TOKEN_SKDR_KEY);
+        sessionStorage.removeItem(TOKEN_PTM_KEY);
+        sessionStorage.removeItem(PTM_SESSION_KEY);
+        sessionStorage.removeItem(PTM_CRED_TEMP_KEY);
+        resetPtmState();
       }
 
       function showLoginError(message) {
@@ -2205,6 +3138,7 @@
           }
 
           saveSession(data);
+          sessionStorage.setItem(PTM_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
           $("loginPassword").value = "";
           resetPasswordVisibility();
           await enterApp();
@@ -2234,6 +3168,7 @@
         $("formResultBanner").hidden = true;
         $("formErrorBanner").hidden = true;
 
+        switchModule("skdr");
         switchTab("dashboard");
         await loadBootstrapData();
       }
@@ -2483,21 +3418,28 @@
 
       /* ================= TAB NAVIGATION ================= */
       function switchTab(tabName) {
+        if (!tabName) return;
         state.activeTab = tabName;
-        const tabs = document.querySelectorAll(".nav-tab");
+        const tabs = document.querySelectorAll("#navSkdr .nav-tab");
         for (const btn of tabs) {
           const isCurrent = btn.getAttribute("data-tab") === tabName;
           btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
         }
-        const panelMap = {
-          dashboard: "tab-dashboard",
-          form: "tab-form",
-          monitoring: "tab-monitoring",
-          rekap: "tab-rekap",
-          master: "tab-master"
-        };
-        for (const [key, id] of Object.entries(panelMap)) {
-          $(id).hidden = key !== tabName;
+        const isPanduan = tabName === "panduan";
+        $("modulePanduan").hidden = !isPanduan;
+        $("moduleSkdr").hidden = isPanduan;
+        $("modulePtm").hidden = true;
+        if (!isPanduan) {
+          const panelMap = {
+            dashboard: "tab-dashboard",
+            form: "tab-form",
+            monitoring: "tab-monitoring",
+            rekap: "tab-rekap",
+            master: "tab-master"
+          };
+          for (const [key, id] of Object.entries(panelMap)) {
+            $(id).hidden = key !== tabName;
+          }
         }
       }
 
@@ -3463,7 +4405,7 @@
         });
 
         // Tabs
-        for (const tabBtn of document.querySelectorAll(".nav-tab")) {
+        for (const tabBtn of document.querySelectorAll("#navSkdr .nav-tab")) {
           tabBtn.addEventListener("click", () => {
             switchTab(tabBtn.getAttribute("data-tab"));
           });
@@ -3566,6 +4508,1434 @@
           state.masterKategori = e.target.value;
           renderMasterPelapor();
         });
+
+        // Module switcher [SKDR] [PTM]
+        for (const btn of document.querySelectorAll(".module-btn")) {
+          btn.addEventListener("click", () => {
+            const mod = btn.getAttribute("data-module");
+            switchModule(mod);
+          });
+        }
+
+        // PTM tabs
+        for (const btn of document.querySelectorAll(".ptm-nav-tab")) {
+          btn.addEventListener("click", () => {
+            switchPtmTab(btn.getAttribute("data-ptm-tab"));
+          });
+        }
+
+        // PTM retry
+        $("ptmGlobalRetryBtn").addEventListener("click", () => {
+          initPtmModule(true);
+        });
+
+        // PTM synced month selectors
+        for (const sel of document.querySelectorAll(".js-ptm-month-select")) {
+          sel.addEventListener("change", (e) => {
+            const val = e.target.value;
+            ptmState.selectedMonthKey = val;
+            for (const other of document.querySelectorAll(".js-ptm-month-select")) {
+              if (other !== e.target) other.value = val;
+            }
+            updatePtmMonthMetaBanners();
+            loadPtmMonthData();
+          });
+        }
+
+        // PTM refresh buttons
+        for (const btn of document.querySelectorAll(".js-ptm-refresh-btn")) {
+          btn.addEventListener("click", () => {
+            loadPtmMonthData();
+          });
+        }
+
+        // PTM template link
+        $("ptmTemplateLink").addEventListener("click", (e) => {
+          if (!PTM_TEMPLATE_URL) {
+            e.preventDefault();
+            showToast("Link file template Excel PTM belum diisi oleh admin.");
+          }
+        });
+
+        // PTM Upload events
+        $("ptmUploadKategoriSelect").addEventListener("change", (e) => {
+          populatePtmFormFaskesByKategori(e.target.value, "");
+          updatePtmSendButtonState();
+        });
+        $("ptmUploadFaskesSelect").addEventListener("change", () => {
+          updatePtmSendButtonState();
+        });
+        $("ptmFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            handlePtmExcelFile(file);
+          }
+        });
+
+        const dropzone = $("ptmDropzone");
+        dropzone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+        dropzone.addEventListener("dragleave", () => {
+          dropzone.classList.remove("is-dragover");
+        });
+        dropzone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("is-dragover");
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) {
+            $("ptmFileInput").files = e.dataTransfer.files;
+            handlePtmExcelFile(file);
+          }
+        });
+
+        for (const btn of document.querySelectorAll("[data-ptm-preview-filter]")) {
+          btn.addEventListener("click", () => {
+            ptmState.previewFilter = btn.getAttribute("data-ptm-preview-filter");
+            ptmState.previewShowAll = false;
+            for (const b of document.querySelectorAll("[data-ptm-preview-filter]")) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+            renderPtmPreview();
+          });
+        }
+
+        $("ptmResetUploadBtn").addEventListener("click", () => {
+          resetPtmUploadForm(true);
+          showToast("Upload PTM direset.");
+        });
+        $("ptmSendUploadBtn").addEventListener("click", handlePtmUploadSend);
+
+        // PTM Monitoring filters
+        $("ptmMonSearchInput").addEventListener("input", (e) => {
+          ptmState.monSearch = e.target.value;
+          renderPtmMonitoring();
+        });
+        $("ptmMonKategoriFilter").addEventListener("change", (e) => {
+          ptmState.monKategori = e.target.value;
+          renderPtmMonitoring();
+        });
+        for (const btn of document.querySelectorAll("[data-ptm-status-filter]")) {
+          btn.addEventListener("click", () => {
+            ptmState.monStatusFilter = btn.getAttribute("data-ptm-status-filter");
+            for (const b of document.querySelectorAll("[data-ptm-status-filter]")) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+            renderPtmMonitoring();
+          });
+        }
+
+        // PTM Rekap CSV
+        $("ptmDownloadCsvBtn").addEventListener("click", downloadPtmRekapCsv);
+
+        // PTM Master Pelapor
+        $("ptmRefreshPelaporBtn").addEventListener("click", refreshPtmPelaporOnly);
+        $("ptmMasterSearchInput").addEventListener("input", (e) => {
+          ptmState.masterSearch = e.target.value;
+          renderPtmMasterPelapor();
+        });
+        $("ptmMasterKategoriFilter").addEventListener("change", (e) => {
+          ptmState.masterKategori = e.target.value;
+          renderPtmMasterPelapor();
+        });
+      }
+
+      /* ================= MODUL PTM LOGIC ================= */
+      function resetPtmState() {
+        ptmState.initialized = false;
+        ptmState.session = null;
+        ptmState.activeTab = "dashboard";
+        ptmState.pelapor = [];
+        ptmState.bulan = [];
+        ptmState.selectedMonthKey = "";
+        ptmState.kelengkapan = null;
+        ptmState.rekap = null;
+        ptmState.loadingMonth = false;
+        ptmState.monthError = "";
+        ptmState.monStatusFilter = "all";
+        ptmState.monSearch = "";
+        ptmState.monKategori = "";
+        ptmState.masterSearch = "";
+        ptmState.masterKategori = "";
+        ptmState.uploading = false;
+        if ($("ptmMonSearchInput")) $("ptmMonSearchInput").value = "";
+        if ($("ptmMonKategoriFilter")) $("ptmMonKategoriFilter").value = "";
+        if ($("ptmMasterSearchInput")) $("ptmMasterSearchInput").value = "";
+        if ($("ptmMasterKategoriFilter")) $("ptmMasterKategoriFilter").value = "";
+        for (const b of document.querySelectorAll("[data-ptm-status-filter]")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-ptm-status-filter") === "all" ? "true" : "false");
+        }
+        resetPtmUploadForm(true);
+      }
+
+      function switchModule(mod) {
+        const target = mod === "ptm" ? "ptm" : "skdr";
+        state.activeModule = target;
+
+        for (const btn of document.querySelectorAll(".module-btn")) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-module") === target ? "true" : "false");
+        }
+
+        const isPtm = target === "ptm";
+        $("navSkdr").hidden = isPtm;
+        $("navPtm").hidden = !isPtm;
+
+        if (isPtm) {
+          switchPtmTab(ptmState.activeTab || "dashboard");
+          if (!ptmState.initialized) {
+            initPtmModule(false);
+          }
+        } else {
+          switchTab(state.activeTab || "dashboard");
+        }
+      }
+
+      function switchPtmTab(tabName) {
+        if (!tabName) return;
+        ptmState.activeTab = tabName;
+        for (const btn of document.querySelectorAll("#navPtm .ptm-nav-tab")) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-ptm-tab") === tabName ? "true" : "false");
+        }
+        const isPanduan = tabName === "panduan";
+        $("modulePanduan").hidden = !isPanduan;
+        $("modulePtm").hidden = isPanduan;
+        $("moduleSkdr").hidden = true;
+        if (!isPanduan) {
+          const map = {
+            dashboard: "ptm-tab-dashboard",
+            upload: "ptm-tab-upload",
+            monitoring: "ptm-tab-monitoring",
+            rekap: "ptm-tab-rekap",
+            master: "ptm-tab-master"
+          };
+          for (const [k, id] of Object.entries(map)) {
+            $(id).hidden = k !== tabName;
+          }
+        }
+      }
+
+      function loadPtmSessionFromStorage() {
+        try {
+          const token = sessionStorage.getItem(TOKEN_PTM_KEY);
+          if (!token) return null;
+          const raw = sessionStorage.getItem(PTM_SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.token) return parsed;
+          }
+          return { token: token, role: "", nama: "", kategori: "", id_pelapor: "" };
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function savePtmSession(data) {
+        const obj = {
+          token: String(data.token || ""),
+          role: String(data.role || "pelapor"),
+          nama: String(data.nama || (state.session && state.session.nama) || ""),
+          kategori: String(data.kategori || ""),
+          id_pelapor: data.id_pelapor !== null && data.id_pelapor !== undefined ? String(data.id_pelapor).trim() : ""
+        };
+        ptmState.session = obj;
+        sessionStorage.setItem(TOKEN_PTM_KEY, obj.token);
+        sessionStorage.setItem(PTM_SESSION_KEY, JSON.stringify(obj));
+      }
+
+      async function ptmApiPost(bodyObj) {
+        let res;
+        try {
+          res = await fetch(SCRIPT_URL_PTM, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(bodyObj),
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server PTM. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server PTM mengembalikan galat (HTTP ${res.status}).`);
+        }
+        return await parseJsonSafe(res);
+      }
+
+      async function ptmApiGet(params) {
+        const token = (ptmState.session && ptmState.session.token) || sessionStorage.getItem(TOKEN_PTM_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login PTM tidak ditemukan. Silakan masuk kembali.");
+          throw new Error("Sesi login PTM berakhir.");
+        }
+        const search = new URLSearchParams();
+        for (const [k, v] of Object.entries(params)) {
+          search.set(k, String(v));
+        }
+        search.set("token", token);
+
+        let res;
+        try {
+          res = await fetch(`${SCRIPT_URL_PTM}?${search.toString()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server PTM. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server PTM mengembalikan galat (HTTP ${res.status}).`);
+        }
+        const data = await parseJsonSafe(res);
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          throw new Error(data.pesan);
+        }
+        if (!data || data.status !== "ok") {
+          throw new Error((data && data.pesan) ? data.pesan : "Gagal memuat data PTM dari server.");
+        }
+        return data.hasil;
+      }
+
+      async function ensurePtmLogin() {
+        const existing = loadPtmSessionFromStorage();
+        if (existing && existing.token) {
+          ptmState.session = existing;
+          return true;
+        }
+
+        let cred = null;
+        try {
+          const raw = sessionStorage.getItem(PTM_CRED_TEMP_KEY);
+          if (raw) cred = JSON.parse(raw);
+        } catch (_err) {
+          cred = null;
+        }
+
+        if (!cred || !cred.username || !cred.password) {
+          forceLogout("Sesi login PTM belum tersedia. Silakan masuk kembali.");
+          return false;
+        }
+
+        $("ptmGlobalLoadingText").textContent = "Masuk otomatis ke modul PTM...";
+        const data = await ptmApiPost({
+          action: "login",
+          username: cred.username,
+          password: cred.password
+        });
+
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          return false;
+        }
+        if (!data || data.status !== "ok" || !data.token) {
+          throw new Error((data && data.pesan) ? data.pesan : "Login otomatis ke server PTM gagal.");
+        }
+
+        savePtmSession(data);
+        sessionStorage.removeItem(PTM_CRED_TEMP_KEY);
+        return true;
+      }
+
+      function ptmMonthKeyOf(m) {
+        return `${m.tahun}-${m.bulan_ke}`;
+      }
+
+      function getSelectedPtmMonth() {
+        return ptmState.bulan.find((m) => ptmMonthKeyOf(m) === ptmState.selectedMonthKey) || null;
+      }
+
+      function findDefaultPtmMonth(list) {
+        if (!list.length) return null;
+        const todayStr = getTodayJakarta();
+        const todayParts = todayStr.split("-");
+        const curYear = Number(todayParts[0]);
+        const curMonth = Number(todayParts[1]);
+        const byYm = list.find((m) => Number(m.tahun) === curYear && Number(m.bulan_ke) === curMonth);
+        if (byYm) return byYm;
+
+        const todayMs = dateStrToMs(todayStr);
+        const byRange = list.find((m) => {
+          const s = dateStrToMs(m.tgl_mulai);
+          const e = dateStrToMs(m.tgl_selesai);
+          return !Number.isNaN(s) && !Number.isNaN(e) && s <= todayMs && todayMs <= e;
+        });
+        if (byRange) return byRange;
+
+        return list[0];
+      }
+
+      function getPtmCategoriesList() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        for (const p of ptmState.pelapor) {
+          if (p.kategori && String(p.kategori).trim()) {
+            set.add(String(p.kategori).trim());
+          }
+        }
+        return Array.from(set);
+      }
+
+      function populatePtmMonthDropdowns() {
+        const html = ptmState.bulan.length
+          ? ptmState.bulan
+              .map((m) => {
+                const key = ptmMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                return `<option value="${esc(key)}">${esc(lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        for (const sel of document.querySelectorAll(".js-ptm-month-select")) {
+          sel.innerHTML = html;
+          if (ptmState.selectedMonthKey) sel.value = ptmState.selectedMonthKey;
+        }
+        updatePtmMonthMetaBanners();
+      }
+
+      function populatePtmCategoryDropdowns() {
+        const cats = getPtmCategoriesList();
+        const filterHtml =
+          `<option value="">Semua Kategori</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        const monKat = $("ptmMonKategoriFilter");
+        const prevMon = monKat.value;
+        monKat.innerHTML = filterHtml;
+        monKat.value = cats.includes(prevMon) ? prevMon : "";
+
+        const masterKat = $("ptmMasterKategoriFilter");
+        const prevMaster = masterKat.value;
+        masterKat.innerHTML = filterHtml;
+        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
+
+        const upKat = $("ptmUploadKategoriSelect");
+        const prevUp = upKat.value;
+        upKat.innerHTML =
+          `<option value="">-- Pilih Kategori --</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        if (cats.includes(prevUp)) upKat.value = prevUp;
+      }
+
+      function updatePtmMonthMetaBanners() {
+        const m = getSelectedPtmMonth();
+        const ids = ["ptmDashMonthMeta", "ptmMonMonthMeta", "ptmRekapMonthMeta"];
+        if (!m) {
+          for (const id of ids) $(id).hidden = true;
+          $("ptmUploadMonthHint").textContent = "";
+          return;
+        }
+        const label = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+        const html = `
+          <span><strong>${esc(label)}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Periode: <strong class="tabular">${esc(m.tgl_mulai || "-")}</strong> s.d. <strong class="tabular">${esc(m.tgl_selesai || "-")}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Batas Tepat Waktu: <strong class="tabular">${esc(m.batas_tepat_waktu || "-")}</strong></span>
+        `;
+        for (const id of ids) {
+          const el = $(id);
+          el.innerHTML = html;
+          el.hidden = false;
+        }
+        $("ptmUploadMonthHint").textContent = `Periode ${m.tgl_mulai || "-"} s.d. ${m.tgl_selesai || "-"} · Batas tepat waktu ${m.batas_tepat_waktu || "-"}`;
+        updatePtmSendButtonState();
+      }
+
+      function populatePtmFormFaskesByKategori(selectedKategori, preferredId) {
+        const sel = $("ptmUploadFaskesSelect");
+        const lockedId = ptmState.session && ptmState.session.id_pelapor ? ptmState.session.id_pelapor : "";
+
+        if (!selectedKategori) {
+          sel.innerHTML = `<option value="">-- Pilih Kategori Terlebih Dahulu --</option>`;
+          return;
+        }
+
+        const list = ptmState.pelapor.filter((p) => {
+          const sameKat = String(p.kategori || "").trim() === selectedKategori;
+          if (!sameKat) return false;
+          if (lockedId && String(p.id_pelapor || "").trim() === lockedId) return true;
+          return isPelaporActive(p);
+        });
+
+        let html = `<option value="">-- Pilih Nama Faskes --</option>`;
+        for (const p of list) {
+          const id = String(p.id_pelapor || "").trim();
+          const label = isPelaporActive(p) ? p.nama_faskes : `${p.nama_faskes} (Nonaktif)`;
+          html += `<option value="${esc(id)}">${esc(label || id)}</option>`;
+        }
+
+        if (lockedId && !list.some((p) => String(p.id_pelapor || "").trim() === lockedId)) {
+          const fallbackName = (ptmState.session && ptmState.session.nama) || lockedId;
+          html += `<option value="${esc(lockedId)}">${esc(fallbackName)}</option>`;
+        }
+
+        sel.innerHTML = html;
+        if (preferredId) sel.value = preferredId;
+      }
+
+      function syncPtmFormFaskesState() {
+        const katSel = $("ptmUploadKategoriSelect");
+        const faskesSel = $("ptmUploadFaskesSelect");
+        const lockNotice = $("ptmFormLockNotice");
+        const lockedId = ptmState.session && ptmState.session.id_pelapor ? ptmState.session.id_pelapor : "";
+
+        if (lockedId) {
+          const found = ptmState.pelapor.find((p) => String(p.id_pelapor || "").trim() === lockedId);
+          const katValue = (found && found.kategori) || (ptmState.session && ptmState.session.kategori) || "";
+          const faskesLabel = (found && found.nama_faskes) || (ptmState.session && ptmState.session.nama) || lockedId;
+
+          if (katValue) {
+            const exists = Array.from(katSel.options).some((opt) => opt.value === katValue);
+            if (!exists) {
+              const opt = document.createElement("option");
+              opt.value = katValue;
+              opt.textContent = katValue;
+              katSel.appendChild(opt);
+            }
+            katSel.value = katValue;
+          }
+
+          populatePtmFormFaskesByKategori(katSel.value, lockedId);
+          faskesSel.value = lockedId;
+          katSel.disabled = true;
+          faskesSel.disabled = true;
+
+          $("ptmFormLockNoticeText").textContent = `Akun ini terkunci pada fasilitas kesehatan: ${faskesLabel}${katValue ? " (" + katValue + ")" : ""}.`;
+          lockNotice.hidden = false;
+        } else {
+          katSel.disabled = false;
+          faskesSel.disabled = false;
+          lockNotice.hidden = true;
+          populatePtmFormFaskesByKategori(katSel.value, faskesSel.value);
+        }
+        updatePtmSendButtonState();
+      }
+
+      async function initPtmModule(forceRetry) {
+        if (ptmState.initialized && !forceRetry) return;
+        $("ptmGlobalError").hidden = true;
+        $("ptmGlobalLoading").hidden = false;
+
+        try {
+          const ok = await ensurePtmLogin();
+          if (!ok) return;
+
+          $("ptmGlobalLoadingText").textContent = "Memuat daftar faskes & bulan PTM...";
+          const [pelaporRes, bulanRes] = await Promise.all([
+            ptmApiGet({ action: "pelapor" }),
+            ptmApiGet({ action: "bulan" })
+          ]);
+
+          ptmState.pelapor = Array.isArray(pelaporRes) ? pelaporRes : [];
+          ptmState.bulan = Array.isArray(bulanRes)
+            ? bulanRes.map((m) => ({
+                tahun: m.tahun,
+                bulan_ke: m.bulan_ke,
+                nama_bulan: m.nama_bulan || "",
+                tgl_mulai: normalizeDate(m.tgl_mulai),
+                tgl_selesai: normalizeDate(m.tgl_selesai),
+                batas_tepat_waktu: normalizeDate(m.batas_tepat_waktu),
+                label: m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`
+              }))
+            : [];
+
+          const defMonth = findDefaultPtmMonth(ptmState.bulan);
+          ptmState.selectedMonthKey = defMonth ? ptmMonthKeyOf(defMonth) : "";
+
+          populatePtmCategoryDropdowns();
+          populatePtmMonthDropdowns();
+          syncPtmFormFaskesState();
+          renderPtmMasterPelapor();
+
+          // Set link template Excel PTM
+          const tplLink = $("ptmTemplateLink");
+          if (PTM_TEMPLATE_URL) {
+            tplLink.href = PTM_TEMPLATE_URL;
+            tplLink.target = "_blank";
+          } else {
+            tplLink.href = "#";
+            tplLink.removeAttribute("target");
+          }
+
+          ptmState.initialized = true;
+          $("ptmGlobalLoading").hidden = true;
+
+          if (ptmState.selectedMonthKey) {
+            await loadPtmMonthData();
+          } else {
+            renderPtmDashboard();
+            renderPtmMonitoring();
+            renderPtmRekap();
+          }
+        } catch (err) {
+          $("ptmGlobalLoading").hidden = true;
+          if (!state.session) return;
+          $("ptmGlobalErrorText").textContent = err.message || "Gagal memuat modul PTM.";
+          $("ptmGlobalError").hidden = false;
+          renderPtmDashboard();
+          renderPtmMonitoring();
+          renderPtmRekap();
+          renderPtmMasterPelapor();
+        }
+      }
+
+      async function loadPtmMonthData() {
+        const m = getSelectedPtmMonth();
+        if (!m || !ptmState.session) return;
+
+        ptmState.loadingMonth = true;
+        ptmState.monthError = "";
+        updatePtmMonthMetaBanners();
+        renderPtmDashboard();
+        renderPtmMonitoring();
+        renderPtmRekap();
+
+        try {
+          const [kelRes, rekapRes] = await Promise.all([
+            ptmApiGet({ action: "kelengkapan", tahun: m.tahun, bulan: m.bulan_ke }),
+            ptmApiGet({ action: "rekap", tahun: m.tahun, bulan: m.bulan_ke })
+          ]);
+          ptmState.kelengkapan = kelRes || null;
+          ptmState.rekap = rekapRes || null;
+        } catch (err) {
+          if (!state.session) return;
+          ptmState.monthError = err.message || "Gagal memuat data PTM bulan terpilih.";
+          ptmState.kelengkapan = null;
+          ptmState.rekap = null;
+        } finally {
+          ptmState.loadingMonth = false;
+          renderPtmDashboard();
+          renderPtmMonitoring();
+          renderPtmRekap();
+        }
+      }
+
+      async function refreshPtmPelaporOnly() {
+        if (!ptmState.session) return;
+        const btn = $("ptmRefreshPelaporBtn");
+        btn.disabled = true;
+        try {
+          const res = await ptmApiGet({ action: "pelapor" });
+          ptmState.pelapor = Array.isArray(res) ? res : [];
+          populatePtmCategoryDropdowns();
+          syncPtmFormFaskesState();
+          renderPtmMasterPelapor();
+          showToast("Daftar master pelapor PTM diperbarui.");
+        } catch (err) {
+          if (!state.session) return;
+          showToast(err.message || "Gagal memperbarui master pelapor PTM.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* ================= RENDER: DASHBOARD PTM ================= */
+      function renderPtmDashboard() {
+        const container = $("ptmDashContent");
+        if (ptmState.loadingMonth) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat dashboard PTM...</p></div></div>`;
+          return;
+        }
+        if (ptmState.monthError) {
+          container.innerHTML = `<div class="alert alert-error" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${esc(ptmState.monthError)}</span></div>`;
+          return;
+        }
+        const kel = ptmState.kelengkapan;
+        if (!kel) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><p class="state-title">Belum ada data PTM</p><p class="state-desc">Pilih bulan pelaporan atau tekan Muat Ulang untuk mengambil data terbaru.</p></div></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tidakLengkap = toNum(kel.jumlah_tidak_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const totalPasien = toNum(kel.total_pasien);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        container.innerHTML = `
+          <div class="kpi-grid kpi-grid-7">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Faskes</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(total)}</span>
+              <span class="kpi-sub">Faskes terdaftar</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Lengkap</span>
+              <span class="kpi-value kpi-value-green">${formatInt(lengkap)}</span>
+              <span class="kpi-sub">Sudah upload Excel PTM</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tidak Lengkap</span>
+              <span class="kpi-value kpi-value-red">${formatInt(tidakLengkap)}</span>
+              <span class="kpi-sub">Belum upload laporan</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tepat Waktu</span>
+              <span class="kpi-value kpi-value-green">${formatInt(tepat)}</span>
+              <span class="kpi-sub">Upload &le; tgl 5 bln berikutnya</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card kpi-card-wide kpi-card-feature">
+              <span class="kpi-label">Total Pasien</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(totalPasien)}</span>
+              <span class="kpi-sub">Total baris pasien diterima bulan terpilih</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel("Rincian per Kategori (PTM)", kel)}
+        `;
+      }
+
+      /* ================= UPLOAD PTM (EXCEL SHEETJS + PRIVACY SAFE) ================= */
+      function showPtmUploadError(msg) {
+        $("ptmUploadErrorText").textContent = msg;
+        $("ptmUploadError").hidden = false;
+      }
+
+      function hidePtmUploadError() {
+        $("ptmUploadError").hidden = true;
+        $("ptmUploadErrorText").textContent = "";
+      }
+
+      function resetPtmUploadForm(clearResult) {
+        ptmState.parsedFileName = "";
+        ptmState.parsedSheetName = "";
+        ptmState.parsedRows = [];
+        ptmState.previewFilter = "all";
+        ptmState.previewShowAll = false;
+        if ($("ptmFileInput")) $("ptmFileInput").value = "";
+        if ($("ptmFileMeta")) {
+          $("ptmFileMeta").innerHTML = `Sheet yang dibaca: <strong>data_ptm</strong> (atau sheet pertama bila tidak ditemukan). Baris data mulai baris 3 (80 kolom A–CB).`;
+        }
+        if ($("ptmPreviewPanel")) $("ptmPreviewPanel").hidden = true;
+        if ($("ptmUploadProgressWrap")) $("ptmUploadProgressWrap").hidden = true;
+        hidePtmUploadError();
+        if (clearResult && $("ptmUploadResultBanner")) {
+          $("ptmUploadResultBanner").hidden = true;
+          $("ptmUploadResultBanner").innerHTML = "";
+        }
+        for (const b of document.querySelectorAll("[data-ptm-preview-filter]")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-ptm-preview-filter") === "all" ? "true" : "false");
+        }
+        updatePtmSendButtonState();
+      }
+
+      function updatePtmSendButtonState() {
+        const btn = $("ptmSendUploadBtn");
+        const info = $("ptmReadyInfo");
+        if (!btn || !info) return;
+        const validCount = ptmState.parsedRows.filter((r) => r.valid).length;
+        const invalidCount = ptmState.parsedRows.length - validCount;
+        const hasMonth = Boolean(getSelectedPtmMonth());
+        const hasKat = Boolean($("ptmUploadKategoriSelect") && $("ptmUploadKategoriSelect").value.trim());
+        const hasFaskes = Boolean($("ptmUploadFaskesSelect") && $("ptmUploadFaskesSelect").value.trim());
+
+        if (!ptmState.parsedRows.length) {
+          info.textContent = "Pilih file Excel .xlsx terlebih dahulu.";
+          btn.disabled = true;
+          return;
+        }
+        if (validCount === 0) {
+          info.textContent = "Tidak ada baris valid yang dapat dikirim.";
+          btn.disabled = true;
+          return;
+        }
+        if (!hasMonth || !hasKat || !hasFaskes) {
+          info.textContent = `${formatInt(validCount)} baris valid siap dikirim. Lengkapi bulan, kategori, dan nama faskes.`;
+          btn.disabled = true;
+          return;
+        }
+        info.innerHTML = `<strong class="tabular">${formatInt(validCount)}</strong> baris valid akan dikirim${invalidCount > 0 ? ` (<span class="tabular">${formatInt(invalidCount)}</span> baris tidak valid dilewati)` : ""}.`;
+        btn.disabled = ptmState.uploading;
+      }
+
+      function validatePtmRow(cols) {
+        const reasons = [];
+        const nik = cols[3];       // D (indeks 3)
+        const alamat = cols[6];    // G (indeks 6)
+        const kecamatan = cols[7]; // H (indeks 7)
+        const kelurahan = cols[8]; // I (indeks 8)
+        const penyakit = cols[11]; // L (indeks 11)
+
+        if (!nik) {
+          reasons.push("Kolom D (NIK) kosong");
+        } else if (!/^\d{16}$/.test(nik)) {
+          reasons.push("Kolom D (NIK) harus 16 digit angka");
+        }
+        if (!alamat) reasons.push("Kolom G (Alamat) kosong");
+        if (!kecamatan) reasons.push("Kolom H (Kecamatan) kosong");
+        if (!kelurahan) reasons.push("Kolom I (Kelurahan) kosong");
+        if (!penyakit) reasons.push("Kolom L (Penyakit) kosong");
+
+        return { valid: reasons.length === 0, reasons: reasons };
+      }
+
+      async function handlePtmExcelFile(file) {
+        hidePtmUploadError();
+        $("ptmUploadResultBanner").hidden = true;
+        ptmState.parsedRows = [];
+        ptmState.parsedFileName = file.name || "upload_ptm.xlsx";
+
+        if (typeof XLSX === "undefined") {
+          showPtmUploadError("Library pembaca Excel (SheetJS) gagal dimuat. Periksa koneksi internet Anda lalu muat ulang halaman.");
+          return;
+        }
+
+        if (!/\.xlsx$/i.test(file.name || "")) {
+          showPtmUploadError("Format file harus .xlsx (template Excel PTM).");
+          $("ptmPreviewPanel").hidden = true;
+          updatePtmSendButtonState();
+          return;
+        }
+
+        try {
+          const buffer = await file.arrayBuffer();
+          const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
+          if (!workbook.SheetNames || !workbook.SheetNames.length) {
+            throw new Error("File Excel tidak memiliki sheet.");
+          }
+
+          let sheetName = workbook.SheetNames.find((n) => n === "data_ptm");
+          if (!sheetName) {
+            sheetName = workbook.SheetNames.find((n) => n.trim().toLowerCase() === "data_ptm");
+          }
+          if (!sheetName) {
+            sheetName = workbook.SheetNames[0];
+          }
+
+          ptmState.parsedSheetName = sheetName;
+          const sheet = workbook.Sheets[sheetName];
+          const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false });
+
+          const parsed = [];
+          // Mulai baca baris 3 (indeks 2)
+          for (let i = 2; i < aoa.length; i++) {
+            const rawRow = Array.isArray(aoa[i]) ? aoa[i] : [];
+            const cols = new Array(PTM_COL_COUNT);
+            let allEmpty = true;
+            for (let c = 0; c < PTM_COL_COUNT; c++) {
+              const cellVal = rawRow[c] === null || rawRow[c] === undefined ? "" : String(rawRow[c]).trim();
+              cols[c] = cellVal;
+              if (cellVal !== "") allEmpty = false;
+            }
+            if (allEmpty) continue; // Abaikan baris kosong semua
+
+            const check = validatePtmRow(cols);
+            parsed.push({
+              excelRow: i + 1,
+              cols: cols,
+              valid: check.valid,
+              reasons: check.reasons
+            });
+          }
+
+          ptmState.parsedRows = parsed;
+          $("ptmFileMeta").innerHTML = `File: <strong>${esc(ptmState.parsedFileName)}</strong> · Sheet: <strong>${esc(sheetName)}</strong> · <strong class="tabular">${formatInt(parsed.length)}</strong> baris data terbaca.`;
+
+          if (!parsed.length) {
+            $("ptmPreviewPanel").hidden = true;
+            showPtmUploadError("Tidak ada baris data yang ditemukan mulai baris 3 pada sheet " + sheetName + ".");
+            updatePtmSendButtonState();
+            return;
+          }
+
+          ptmState.previewFilter = "all";
+          ptmState.previewShowAll = false;
+          for (const b of document.querySelectorAll("[data-ptm-preview-filter]")) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-ptm-preview-filter") === "all" ? "true" : "false");
+          }
+          renderPtmPreview();
+          $("ptmPreviewPanel").hidden = false;
+          updatePtmSendButtonState();
+        } catch (err) {
+          $("ptmPreviewPanel").hidden = true;
+          showPtmUploadError(err.message || "Gagal membaca file Excel. Pastikan file tidak rusak dan berformat .xlsx.");
+          updatePtmSendButtonState();
+        }
+      }
+
+      function renderPtmPreview() {
+        const rows = ptmState.parsedRows;
+        const validCount = rows.filter((r) => r.valid).length;
+        const invalidCount = rows.length - validCount;
+
+        $("ptmPreviewSummary").innerHTML = `
+          <div class="kpi-card">
+            <span class="kpi-label">Baris Terbaca</span>
+            <span class="kpi-value kpi-value-teal">${formatInt(rows.length)}</span>
+            <span class="kpi-sub">Baris non-kosong mulai baris 3</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Baris Valid</span>
+            <span class="kpi-value kpi-value-green">${formatInt(validCount)}</span>
+            <span class="kpi-sub">Siap dikirim ke server</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Baris Tidak Valid</span>
+            <span class="kpi-value ${invalidCount > 0 ? "kpi-value-red" : ""}" style="${invalidCount === 0 ? "color:var(--text-muted)" : ""}">${formatInt(invalidCount)}</span>
+            <span class="kpi-sub">Akan dilewati saat upload</span>
+          </div>
+        `;
+
+        const filter = ptmState.previewFilter;
+        const filtered = rows.filter((r) => {
+          if (filter === "valid") return r.valid;
+          if (filter === "invalid") return !r.valid;
+          return true;
+        });
+
+        const wrap = $("ptmPreviewTableWrap");
+        if (!filtered.length) {
+          wrap.innerHTML = `<div class="state-box" style="padding:28px 20px"><p class="state-title">Tidak ada baris pada filter ini</p></div>`;
+          return;
+        }
+
+        const LIMIT = 200;
+        const shown = ptmState.previewShowAll ? filtered : filtered.slice(0, LIMIT);
+        const bodyHtml = shown
+          .map((r) => `
+            <tr class="${r.valid ? "" : "row-invalid"}">
+              <td class="num" style="width:120px">Baris ${formatInt(r.excelRow)}</td>
+              <td class="center" style="width:150px"><span class="badge ${r.valid ? "badge-green" : "badge-red"}">${r.valid ? "VALID" : "TIDAK VALID"}</span></td>
+              <td style="color:${r.valid ? "var(--text-secondary)" : "var(--red-text)"};font-weight:${r.valid ? 400 : 600}">${r.valid ? "Lengkap dan NIK 16 digit" : esc(r.reasons.join("; "))}</td>
+            </tr>`)
+          .join("");
+
+        const moreBtn = !ptmState.previewShowAll && filtered.length > LIMIT
+          ? ` · <button type="button" id="ptmShowAllPreviewBtn" class="btn btn-secondary" style="min-height:34px;padding:4px 12px;font-size:0.86rem;margin-left:8px">Tampilkan semua (${formatInt(filtered.length)})</button>`
+          : "";
+
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:480px">
+              <thead>
+                <tr>
+                  <th class="num">No. Baris Excel</th>
+                  <th class="center">Status</th>
+                  <th>Keterangan Validasi</th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+            </table>
+          </div>
+          <div class="table-caption-bar">Menampilkan ${formatInt(shown.length)} dari ${formatInt(filtered.length)} baris.${moreBtn}</div>`;
+
+        const showAllBtn = $("ptmShowAllPreviewBtn");
+        if (showAllBtn) {
+          showAllBtn.addEventListener("click", () => {
+            ptmState.previewShowAll = true;
+            renderPtmPreview();
+          });
+        }
+      }
+
+      function showPtmUploadResult(summary) {
+        const banner = $("ptmUploadResultBanner");
+        const hasRejected = summary.ditolak > 0;
+        const rejectRows = Array.isArray(summary.rincian_ditolak) ? summary.rincian_ditolak : [];
+        const rejectTable = rejectRows.length
+          ? `
+            <div class="table-wrap" style="margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)">
+              <table class="data-table" style="min-width:420px">
+                <thead>
+                  <tr>
+                    <th class="num" style="width:140px">Baris</th>
+                    <th>Alasan Penolakan dari Server</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rejectRows.map((it) => `
+                    <tr>
+                      <td class="num">${esc(it.baris !== undefined ? it.baris : "-")}</td>
+                      <td style="color:var(--red-text)">${esc(it.alasan || "-")}</td>
+                    </tr>`).join("")}
+                </tbody>
+              </table>
+            </div>`
+          : "";
+
+        banner.className = `alert ${hasRejected && summary.diterima === 0 ? "alert-error" : hasRejected ? "alert-warning" : "alert-success"}`;
+        banner.style.display = "block";
+        banner.style.marginBottom = "20px";
+        banner.setAttribute("role", "status");
+        banner.innerHTML = `
+          <div style="font-size:1.05rem;font-weight:700">Proses upload PTM selesai.</div>
+          <div style="margin-top:4px;font-size:0.94rem">
+            <strong>${esc(summary.nama_faskes)}</strong> (${esc(summary.kategori)}) — ${esc(summary.bulanLabel)} · File: ${esc(summary.nama_file)}
+          </div>
+          <div class="result-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+            <div class="result-item">
+              <div class="result-item-label">ID Upload</div>
+              <div class="result-item-val tabular" style="font-size:0.92rem;word-break:break-all">${esc(summary.id_uploads.length ? summary.id_uploads.join(", ") : "-")}</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">Diterima Server</div>
+              <div class="result-item-val" style="color:var(--green-text)"><span class="tabular">${formatInt(summary.diterima)}</span> baris</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">Ditolak Server</div>
+              <div class="result-item-val" style="color:${summary.ditolak > 0 ? "var(--red-text)" : "var(--text-muted)"}"><span class="tabular">${formatInt(summary.ditolak)}</span> baris</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">Dilewati di Browser</div>
+              <div class="result-item-val" style="color:var(--text-secondary)"><span class="tabular">${formatInt(summary.skippedLocal)}</span> baris</div>
+            </div>
+          </div>
+          ${rejectTable}
+        `;
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      async function handlePtmUploadSend() {
+        hidePtmUploadError();
+        $("ptmUploadResultBanner").hidden = true;
+
+        const token = (ptmState.session && ptmState.session.token) || sessionStorage.getItem(TOKEN_PTM_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login PTM tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+
+        const month = getSelectedPtmMonth();
+        const kategori = $("ptmUploadKategoriSelect").value.trim();
+        const idPelapor = $("ptmUploadFaskesSelect").value.trim();
+        if (!month) {
+          showPtmUploadError("Silakan pilih bulan pelaporan terlebih dahulu.");
+          return;
+        }
+        if (!kategori || !idPelapor) {
+          showPtmUploadError("Silakan pilih kategori dan nama fasilitas kesehatan.");
+          return;
+        }
+
+        const validRows = ptmState.parsedRows.filter((r) => r.valid);
+        const skippedLocal = ptmState.parsedRows.length - validRows.length;
+        if (!validRows.length) {
+          showPtmUploadError("Tidak ada baris valid untuk dikirim.");
+          return;
+        }
+
+        const matchedPelapor = ptmState.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("ptmUploadFaskesSelect").options[$("ptmUploadFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+
+        const totalBatches = Math.ceil(validRows.length / PTM_BATCH_SIZE);
+        let totalDiterima = 0;
+        let totalDitolak = 0;
+        const idUploads = [];
+        const rincianDitolak = [];
+
+        ptmState.uploading = true;
+        $("ptmSendUploadBtn").disabled = true;
+        $("ptmResetUploadBtn").disabled = true;
+        $("ptmFileInput").disabled = true;
+        $("ptmSendSpinner").hidden = false;
+        $("ptmSendText").textContent = "Mengirim...";
+        $("ptmUploadProgressWrap").hidden = false;
+
+        try {
+          for (let b = 0; b < totalBatches; b++) {
+            const start = b * PTM_BATCH_SIZE;
+            const end = Math.min(start + PTM_BATCH_SIZE, validRows.length);
+            const chunk = validRows.slice(start, end).map((r) => r.cols);
+
+            const pctBefore = Math.round((b / totalBatches) * 100);
+            $("ptmUploadProgressTitle").textContent = `Mengirim batch ${b + 1} dari ${totalBatches}...`;
+            $("ptmUploadProgressDetail").textContent = `Mengirim baris valid ${formatInt(start + 1)}–${formatInt(end)} dari ${formatInt(validRows.length)} baris.`;
+            $("ptmUploadProgressFill").style.width = `${pctBefore}%`;
+
+            const res = await ptmApiPost({
+              action: "upload",
+              token: token,
+              tahun: Number(month.tahun),
+              bulan_ke: Number(month.bulan_ke),
+              id_pelapor: idPelapor,
+              nama_faskes: namaFaskes,
+              kategori: kategori,
+              nama_file: ptmState.parsedFileName,
+              baris: chunk
+            });
+
+            if (isLoginErrorPayload(res)) {
+              forceLogout(res.pesan);
+              return;
+            }
+            if (!res || res.status !== "ok") {
+              throw new Error((res && res.pesan) ? res.pesan : `Gagal mengirim batch ${b + 1} ke server PTM.`);
+            }
+
+            if (res.id_upload) idUploads.push(String(res.id_upload));
+            totalDiterima += toNum(res.diterima);
+            totalDitolak += toNum(res.ditolak);
+            if (Array.isArray(res.rincian_ditolak)) {
+              for (const item of res.rincian_ditolak) {
+                rincianDitolak.push({
+                  baris: totalBatches > 1 ? `Batch ${b + 1} - ${item.baris}` : item.baris,
+                  alasan: item.alasan || "Ditolak server"
+                });
+              }
+            }
+
+            const pctAfter = Math.round(((b + 1) / totalBatches) * 100);
+            $("ptmUploadProgressFill").style.width = `${pctAfter}%`;
+          }
+
+          $("ptmUploadProgressWrap").hidden = true;
+          showPtmUploadResult({
+            nama_faskes: namaFaskes,
+            kategori: kategori,
+            bulanLabel: month.label,
+            nama_file: ptmState.parsedFileName,
+            id_uploads: idUploads,
+            diterima: totalDiterima,
+            ditolak: totalDitolak,
+            skippedLocal: skippedLocal,
+            rincian_ditolak: rincianDitolak
+          });
+          showToast(`Upload PTM selesai: ${formatInt(totalDiterima)} diterima, ${formatInt(totalDitolak)} ditolak.`);
+
+          // Muat ulang data Dashboard/Monitoring/Rekap PTM
+          await loadPtmMonthData();
+        } catch (err) {
+          $("ptmUploadProgressWrap").hidden = true;
+          if (!state.session) return;
+          showPtmUploadError(err.message || "Terjadi kesalahan saat mengunggah data PTM.");
+        } finally {
+          ptmState.uploading = false;
+          $("ptmResetUploadBtn").disabled = false;
+          $("ptmFileInput").disabled = false;
+          $("ptmSendSpinner").hidden = true;
+          $("ptmSendText").textContent = "Kirim Upload";
+          updatePtmSendButtonState();
+        }
+      }
+
+      /* ================= RENDER: MONITORING PTM ================= */
+      function renderPtmMonitoring() {
+        const sumEl = $("ptmMonSummaryContent");
+        const tblEl = $("ptmMonTableContainer");
+
+        if (ptmState.loadingMonth) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat monitoring PTM...</p></div>`;
+          return;
+        }
+        if (ptmState.monthError) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat monitoring PTM</p><p class="state-desc">${esc(ptmState.monthError)}</p></div>`;
+          return;
+        }
+        const kel = ptmState.kelengkapan;
+        if (!kel) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data monitoring PTM</p><p class="state-desc">Pilih bulan pelaporan untuk menampilkan status upload.</p></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        sumEl.innerHTML = `
+          <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} dari ${formatInt(total)} faskes lengkap</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} dari ${formatInt(total)} faskes tepat waktu</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Pasien</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(kel.total_pasien)}</span>
+              <span class="kpi-sub">Total baris pasien bulan terpilih</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel("Ringkasan per Kategori (PTM)", kel)}
+        `;
+
+        const allRows = Array.isArray(kel.hasil) ? kel.hasil : [];
+        const q = ptmState.monSearch.trim().toLowerCase();
+        const kat = ptmState.monKategori;
+        const sf = ptmState.monStatusFilter;
+
+        const filtered = allRows.filter((row) => {
+          const isLengkap = String(row.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP";
+          const isTepat = String(row.status_tepat_waktu || "").trim().toUpperCase() === "TEPAT WAKTU";
+          if (sf === "lengkap" && !isLengkap) return false;
+          if (sf === "belum" && isLengkap) return false;
+          if (sf === "tepat" && !isTepat) return false;
+          if (sf === "telat" && isTepat) return false;
+          if (kat && String(row.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${row.nama_faskes || ""} ${row.kategori || ""} ${row.id_pelapor || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada faskes yang sesuai filter</p><p class="state-desc">Ubah kata kunci pencarian, kategori, atau filter status.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((row, idx) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglUp = normalizeDate(row.tgl_upload_pertama) || "-";
+            const batas = normalizeDate(row.batas_tepat_waktu) || "-";
+            const jmlUp = toNum(row.jumlah_upload);
+            const totPasien = toNum(row.total_pasien);
+
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="faskes-name">${esc(row.nama_faskes || "-")}</td>
+                <td>${esc(row.kategori || "-")}</td>
+                <td class="center"><span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span></td>
+                <td class="center"><span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span></td>
+                <td class="tabular" style="white-space:nowrap">${esc(tglUp)}</td>
+                <td class="tabular" style="white-space:nowrap">${esc(batas)}</td>
+                <td class="num ${jmlUp === 0 ? "zero-val" : "strong-val"}">${formatInt(jmlUp)}</td>
+                <td class="num ${totPasien === 0 ? "zero-val" : "strong-val"}">${formatInt(totPasien)}</td>
+              </tr>`;
+          })
+          .join("");
+
+        tblEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:860px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Kelengkapan</th>
+                  <th class="center">Tepat Waktu</th>
+                  <th>Tgl Upload Pertama</th>
+                  <th>Batas Tepat Waktu</th>
+                  <th class="num">Jumlah Upload</th>
+                  <th class="num">Total Pasien</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
+      }
+
+      /* ================= RENDER: REKAP PTM ================= */
+      function computePtmRekapData() {
+        const rekap = ptmState.rekap || {};
+        const penyakitObj = (rekap.penyakit && typeof rekap.penyakit === "object") ? rekap.penyakit : {};
+        const tpObj = (rekap.total_pasien && typeof rekap.total_pasien === "object") ? rekap.total_pasien : {};
+
+        const rows = Object.entries(penyakitObj).map(([nama, val]) => {
+          const d = val && typeof val === "object" ? val : {};
+          const pkm = toNum(d["UPT Puskesmas"]);
+          const tpmd = toNum(d["TPMD"]);
+          const klinik = toNum(d["Klinik Pratama"]);
+          const bpm = toNum(d["BPM"]);
+          const total = d["TOTAL"] !== undefined && d["TOTAL"] !== null && d["TOTAL"] !== ""
+            ? toNum(d["TOTAL"])
+            : pkm + tpmd + klinik + bpm;
+          return { nama, pkm, tpmd, klinik, bpm, total };
+        });
+
+        rows.sort((a, b) => b.total - a.total || a.nama.localeCompare(b.nama, "id"));
+
+        const tpPkm = toNum(tpObj["UPT Puskesmas"]);
+        const tpTpmd = toNum(tpObj["TPMD"]);
+        const tpKlinik = toNum(tpObj["Klinik Pratama"]);
+        const tpBpm = toNum(tpObj["BPM"]);
+        const tpTotal = tpObj["TOTAL"] !== undefined && tpObj["TOTAL"] !== null && tpObj["TOTAL"] !== ""
+          ? toNum(tpObj["TOTAL"])
+          : tpPkm + tpTpmd + tpKlinik + tpBpm;
+
+        return {
+          rows,
+          totalPasien: { pkm: tpPkm, tpmd: tpTpmd, klinik: tpKlinik, bpm: tpBpm, total: tpTotal }
+        };
+      }
+
+      function renderPtmRekap() {
+        const container = $("ptmRekapTableContainer");
+        const csvBtn = $("ptmDownloadCsvBtn");
+
+        if (ptmState.loadingMonth) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat rekap PTM...</p></div>`;
+          return;
+        }
+        if (ptmState.monthError) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat rekap PTM</p><p class="state-desc">${esc(ptmState.monthError)}</p></div>`;
+          return;
+        }
+        if (!ptmState.rekap) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data rekap PTM</p><p class="state-desc">Pilih bulan pelaporan untuk menampilkan tabel rekap PTM.</p></div>`;
+          return;
+        }
+
+        csvBtn.disabled = false;
+        const { rows, totalPasien } = computePtmRekapData();
+        const cell = (v) => `<td class="num ${v === 0 ? "zero-val" : "strong-val"}">${formatInt(v)}</td>`;
+
+        const bodyHtml = rows.length
+          ? rows
+              .map(
+                (r) => `
+                <tr>
+                  <td class="faskes-name">${esc(r.nama)}</td>
+                  ${cell(r.pkm)}
+                  ${cell(r.tpmd)}
+                  ${cell(r.klinik)}
+                  ${cell(r.bpm)}
+                  <td class="num ${r.total === 0 ? "zero-val" : "strong-val"}" style="${r.total > 0 ? "color:var(--teal-dark)" : ""}">${formatInt(r.total)}</td>
+                </tr>`
+              )
+              .join("")
+          : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px">Belum ada kasus penyakit PTM tercatat pada bulan ini.</td></tr>`;
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table data-table-rekap">
+              <thead>
+                <tr>
+                  <th>Nama Penyakit</th>
+                  <th class="num">UPT Puskesmas</th>
+                  <th class="num">TPMD</th>
+                  <th class="num">Klinik Pratama</th>
+                  <th class="num">BPM</th>
+                  <th class="num">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>${bodyHtml}</tbody>
+              <tfoot>
+                <tr>
+                  <td>TOTAL PASIEN</td>
+                  <td class="num">${formatInt(totalPasien.pkm)}</td>
+                  <td class="num">${formatInt(totalPasien.tpmd)}</td>
+                  <td class="num">${formatInt(totalPasien.klinik)}</td>
+                  <td class="num">${formatInt(totalPasien.bpm)}</td>
+                  <td class="num">${formatInt(totalPasien.total)}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>`;
+      }
+
+      function downloadPtmRekapCsv() {
+        const m = getSelectedPtmMonth();
+        if (!ptmState.rekap || !m) return;
+        const { rows, totalPasien } = computePtmRekapData();
+        const header = ["Nama Penyakit", "UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM", "TOTAL"];
+        const lines = [header.map(csvCell).join(",")];
+        for (const r of rows) {
+          lines.push([r.nama, r.pkm, r.tpmd, r.klinik, r.bpm, r.total].map(csvCell).join(","));
+        }
+        lines.push(["TOTAL PASIEN", totalPasien.pkm, totalPasien.tpmd, totalPasien.klinik, totalPasien.bpm, totalPasien.total].map(csvCell).join(","));
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rekap-ptm-sananwetan-${m.tahun}-b${String(m.bulan_ke).padStart(2, "0")}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File CSV rekap PTM diunduh.");
+      }
+
+      /* ================= RENDER: MASTER PELAPOR PTM ================= */
+      function renderPtmMasterPelapor() {
+        const container = $("ptmMasterTableContainer");
+        const countEl = $("ptmMasterCountInfo");
+        const all = ptmState.pelapor;
+        const q = ptmState.masterSearch.trim().toLowerCase();
+        const kat = ptmState.masterKategori;
+
+        const filtered = all.filter((p) => {
+          if (kat && String(p.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
+
+        if (!all.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor PTM</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server PTM.</p></div>`;
+          return;
+        }
+        if (!filtered.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((p, idx) => {
+            const active = isPelaporActive(p);
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
+                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
+                <td>${esc(p.kategori || "-")}</td>
+                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:600px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>ID Pelapor</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
       }
 
       /* ================= INIT ================= */
