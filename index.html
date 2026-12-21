@@ -1646,6 +1646,49 @@
         font-size: 1.06rem;
       }
     }
+
+    /* ================= CONFIRMATION MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-text {
+      margin: 0 0 22px;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -2325,6 +2368,28 @@
               </div>
             </div>
           </div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Tidak Ada Kasus PTM Bulan Ini?</h2>
+                <p class="panel-desc">Bila faskes Anda tidak ada kasus PTM pada bulan yang dipilih, klik tombol di bawah. Laporan nihil tetap dihitung LENGKAP.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="ptmNihilAlert" class="alert alert-error" role="alert" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="ptmNihilAlertText"></span>
+              </div>
+
+              <button type="button" id="ptmLaporNihilBtn" class="btn btn-soft">
+                <span id="ptmNihilSpinner" class="spinner" hidden aria-hidden="true"></span>
+                <span id="ptmNihilText">Lapor Nihil Bulan Ini</span>
+              </button>
+            </div>
+          </div>
         </section>
 
         <!-- PTM TAB 3: MONITORING PTM -->
@@ -2568,6 +2633,9 @@
                 <li><span class="guide-num">10</span><span>Periksa pratinjau: jumlah baris terbaca dan baris yang ditandai merah. Baris merah artinya kolom wajibnya kosong atau NIK tidak 16 digit. Perbaiki dulu di Excel.</span></li>
                 <li><span class="guide-num">11</span><span>Klik Kirim Upload, tunggu sampai selesai. Akan tampil diterima berapa baris dan ditolak berapa baris beserta alasannya.</span></li>
                 <li><span class="guide-num">12</span><span>Baris yang ditolak tidak masuk. Perbaiki baris itu di Excel, lalu upload ulang file-nya. Baris yang sudah masuk tidak akan dobel karena NIK yang sama di bulan dan faskes yang sama otomatis ditolak.</span></li>
+                <li><span class="guide-num">13</span><span>Tidak ada kasus PTM bulan ini? Jangan upload template kosong. Di menu Upload PTM ada kotak Tidak Ada Kasus PTM Bulan Ini, klik tombol Lapor <strong class="hl-batas">Nihil</strong> Bulan Ini, lalu konfirmasi. Laporan <strong class="hl-batas">nihil</strong> tetap dihitung <strong class="hl-batas">LENGKAP</strong>.</span></li>
+                <li><span class="guide-num">14</span><span>Sudah klik <strong class="hl-batas">nihil</strong> lalu ternyata ada kasus? Tetap bisa upload Excel bulan yang sama, datanya masuk seperti biasa.</span></li>
+                <li><span class="guide-num">15</span><span>Sudah upload data lalu klik <strong class="hl-batas">nihil</strong>? Akan ditolak, karena faskes Anda sudah melapor bulan tersebut.</span></li>
               </ol>
             </div>
           </details>
@@ -2593,6 +2661,7 @@
                 <li><span class="guide-num">2</span><span>Contoh: laporan Januari tepat waktu bila upload pertama paling lambat <strong class="hl-batas">5 Februari</strong>.</span></li>
                 <li><span class="guide-num">3</span><span>Lewat <strong class="hl-batas">tanggal 5</strong> = LENGKAP tapi TIDAK TEPAT WAKTU.</span></li>
                 <li><span class="guide-num">4</span><span>Tidak upload sama sekali = TIDAK LENGKAP dan TIDAK TEPAT WAKTU.</span></li>
+                <li><span class="guide-num">5</span><span>Laporan <strong class="hl-batas">nihil</strong> juga dihitung tepat waktunya dari tanggal klik tombol <strong class="hl-batas">nihil</strong>, batasnya tetap <strong class="hl-batas">tanggal 5 bulan berikutnya</strong>. Tidak upload dan tidak klik <strong class="hl-batas">nihil</strong> = <strong class="hl-wajib">TIDAK LENGKAP</strong>.</span></li>
               </ol>
             </div>
           </details>
@@ -2644,6 +2713,7 @@
                 <li><span class="guide-num">4</span><span>File tidak terbaca: pastikan file-nya .xlsx dari template resmi dan sheet-nya bernama data_ptm.</span></li>
                 <li><span class="guide-num">5</span><span>Salah minggu/bulan: hubungi admin Puskesmas, jangan membuat laporan baru di minggu/bulan lain untuk menutupinya.</span></li>
                 <li><span class="guide-num">6</span><span>Lupa username/password: hubungi admin Puskesmas. Jangan membagikan username/password ke pihak yang tidak berkepentingan.</span></li>
+                <li><span class="guide-num">7</span><span>Upload ditolak karena template kosong: bila memang tidak ada kasus, pakai tombol Lapor <strong class="hl-batas">Nihil</strong> Bulan Ini, bukan mengupload template kosong.</span></li>
               </ol>
             </div>
           </details>
@@ -2668,6 +2738,17 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="ptmNihilModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ptmNihilModalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="ptmNihilModalTitle" class="modal-title">Konfirmasi Laporan Nihil PTM</h2>
+      <p id="ptmNihilModalText" class="modal-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="ptmNihilCancelBtn" class="btn btn-secondary">Batal</button>
+        <button type="button" id="ptmNihilConfirmBtn" class="btn btn-primary">Ya, Lapor Nihil</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     const tplLink = document.getElementById("ptmTemplateLink");
@@ -4605,6 +4686,22 @@
         });
         $("ptmSendUploadBtn").addEventListener("click", handlePtmUploadSend);
 
+        // PTM Laporan Nihil events
+        $("ptmLaporNihilBtn").addEventListener("click", handlePtmNihilClick);
+        $("ptmNihilCancelBtn").addEventListener("click", closePtmNihilModal);
+        $("ptmNihilConfirmBtn").addEventListener("click", handlePtmNihilConfirm);
+        $("ptmNihilModal").addEventListener("click", (e) => {
+          if (e.target === $("ptmNihilModal")) closePtmNihilModal();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !$("ptmNihilModal").hidden) {
+            closePtmNihilModal();
+          }
+        });
+        $("ptmUploadKategoriSelect").addEventListener("change", hidePtmNihilAlert);
+        $("ptmUploadFaskesSelect").addEventListener("change", hidePtmNihilAlert);
+        $("ptmUploadMonthSelect").addEventListener("change", hidePtmNihilAlert);
+
         // PTM Monitoring filters
         $("ptmMonSearchInput").addEventListener("input", (e) => {
           ptmState.monSearch = e.target.value;
@@ -4657,6 +4754,12 @@
         ptmState.masterSearch = "";
         ptmState.masterKategori = "";
         ptmState.uploading = false;
+        ptmState.submittingNihil = false;
+        hidePtmNihilAlert();
+        closePtmNihilModal();
+        if ($("ptmLaporNihilBtn")) $("ptmLaporNihilBtn").disabled = false;
+        if ($("ptmNihilSpinner")) $("ptmNihilSpinner").hidden = true;
+        if ($("ptmNihilText")) $("ptmNihilText").textContent = "Lapor Nihil Bulan Ini";
         if ($("ptmMonSearchInput")) $("ptmMonSearchInput").value = "";
         if ($("ptmMonKategoriFilter")) $("ptmMonKategoriFilter").value = "";
         if ($("ptmMasterSearchInput")) $("ptmMasterSearchInput").value = "";
@@ -4665,6 +4768,122 @@
           b.setAttribute("aria-pressed", b.getAttribute("data-ptm-status-filter") === "all" ? "true" : "false");
         }
         resetPtmUploadForm(true);
+      }
+
+      /* ================= LAPORAN NIHIL PTM ================= */
+      let pendingPtmNihilPayload = null;
+
+      function hidePtmNihilAlert() {
+        const el = $("ptmNihilAlert");
+        if (el) {
+          el.hidden = true;
+          $("ptmNihilAlertText").textContent = "";
+        }
+      }
+
+      function showPtmNihilAlert(type, message) {
+        const el = $("ptmNihilAlert");
+        if (!el) return;
+        el.className = `alert ${type === "success" ? "alert-success" : "alert-error"}`;
+        el.setAttribute("role", type === "success" ? "status" : "alert");
+        $("ptmNihilAlertText").textContent = message;
+        el.hidden = false;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function closePtmNihilModal() {
+        pendingPtmNihilPayload = null;
+        if ($("ptmNihilModal")) $("ptmNihilModal").hidden = true;
+      }
+
+      function handlePtmNihilClick() {
+        hidePtmNihilAlert();
+        if (ptmState.submittingNihil) return;
+
+        const token = (ptmState.session && ptmState.session.token) || sessionStorage.getItem(TOKEN_PTM_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login PTM tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+
+        const month = getSelectedPtmMonth();
+        const kategori = $("ptmUploadKategoriSelect").value.trim();
+        const idPelapor = $("ptmUploadFaskesSelect").value.trim();
+
+        if (!idPelapor) {
+          showPtmNihilAlert("error", "Pilih nama faskes dulu");
+          if (!kategori) {
+            $("ptmUploadKategoriSelect").focus();
+          } else {
+            $("ptmUploadFaskesSelect").focus();
+          }
+          return;
+        }
+
+        if (!month) {
+          showPtmNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
+          $("ptmUploadMonthSelect").focus();
+          return;
+        }
+
+        const matchedPelapor = ptmState.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("ptmUploadFaskesSelect").options[$("ptmUploadFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+        const bulanLabel = month.label || `${month.nama_bulan || "Bulan " + month.bulan_ke} ${month.tahun}`;
+
+        pendingPtmNihilPayload = {
+          action: "nihil",
+          token: token,
+          tahun: Number(month.tahun),
+          bulan_ke: Number(month.bulan_ke),
+          id_pelapor: idPelapor,
+          nama_faskes: namaFaskes,
+          kategori: kategori
+        };
+
+        $("ptmNihilModalText").textContent = `Yakin melapor NIHIL untuk ${namaFaskes} bulan ${bulanLabel}? Bila ternyata ada kasus, upload Excel saja.`;
+        $("ptmNihilModal").hidden = false;
+        $("ptmNihilConfirmBtn").focus();
+      }
+
+      async function handlePtmNihilConfirm() {
+        if (!pendingPtmNihilPayload || ptmState.submittingNihil) return;
+        const payload = pendingPtmNihilPayload;
+        closePtmNihilModal();
+
+        const btn = $("ptmLaporNihilBtn");
+        ptmState.submittingNihil = true;
+        btn.disabled = true;
+        $("ptmNihilSpinner").hidden = false;
+        $("ptmNihilText").textContent = "Mengirim...";
+
+        try {
+          const res = await ptmApiPost(payload);
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showPtmNihilAlert("error", (res && res.pesan) ? res.pesan : "Gagal mengirim laporan nihil PTM.");
+            return;
+          }
+
+          const successMsg = res.pesan || "Laporan nihil berhasil tercatat.";
+          showPtmNihilAlert("success", successMsg);
+          showToast(successMsg);
+
+          await loadPtmMonthData();
+        } catch (err) {
+          if (!state.session) return;
+          showPtmNihilAlert("error", err.message || "Terjadi kesalahan saat mengirim laporan nihil PTM.");
+        } finally {
+          ptmState.submittingNihil = false;
+          btn.disabled = false;
+          $("ptmNihilSpinner").hidden = true;
+          $("ptmNihilText").textContent = "Lapor Nihil Bulan Ini";
+        }
       }
 
       function switchModule(mod) {
