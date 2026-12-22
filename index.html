@@ -313,6 +313,33 @@
       color: var(--teal-dark);
     }
 
+    .btn-excel {
+      background: #15803D;
+      color: #FFFFFF;
+      border-color: #15803D;
+    }
+
+    .btn-excel:hover:not(:disabled) {
+      background: #166534;
+      border-color: #166534;
+    }
+
+    .admin-detail-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .admin-detail-group[hidden] {
+      display: none !important;
+    }
+
+    .detail-faskes-select {
+      min-width: 210px;
+      max-width: 100%;
+    }
+
     .btn-soft {
       background: var(--teal-soft);
       color: var(--teal-dark);
@@ -2071,12 +2098,6 @@
           </svg>
           Rekap Mingguan
         </button>
-        <button type="button" class="nav-tab" role="tab" data-tab="master" aria-selected="false" aria-controls="tab-master">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          Master Pelapor
-        </button>
         <button type="button" class="nav-tab" role="tab" data-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -2111,12 +2132,6 @@
             <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
           </svg>
           Rekap PTM
-        </button>
-        <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="master" aria-selected="false" aria-controls="ptm-tab-master">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          Master Pelapor
         </button>
         <button type="button" class="nav-tab ptm-nav-tab" role="tab" data-ptm-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2153,12 +2168,6 @@
           </svg>
           Rekap
         </button>
-        <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="master" aria-selected="false" aria-controls="kia-tab-master">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          Master Pelapor
-        </button>
         <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
@@ -2193,12 +2202,6 @@
             <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
           </svg>
           Rekap
-        </button>
-        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="master" aria-selected="false" aria-controls="tb-tab-master">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          Master Pelapor
         </button>
         <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2476,16 +2479,32 @@
               </svg>
               Muat Ulang
             </button>
-            <button type="button" id="downloadCsvBtn" class="btn btn-primary" disabled>
+            <button type="button" id="downloadCsvBtn" class="btn btn-primary" disabled hidden>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
               Unduh CSV
             </button>
+            <div id="skdrAdminDetailWrap" class="admin-detail-group" hidden>
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="skdrDetailFaskesSelect">Faskes (Data Detail)</label>
+                <select id="skdrDetailFaskesSelect" class="select detail-faskes-select" aria-label="Pilih faskes untuk unduh data detail SKDR">
+                  <option value="">Semua Faskes</option>
+                </select>
+              </div>
+              <button type="button" id="skdrDownloadDetailBtn" class="btn btn-excel">
+                <svg id="skdrDetailBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+                </svg>
+                <span id="skdrDetailBtnSpinner" class="spinner" aria-hidden="true" hidden></span>
+                <span id="skdrDetailBtnText">Unduh Data Detail (Excel)</span>
+              </button>
+            </div>
           </div>
         </div>
 
         <div id="rekapWeekMeta" class="week-meta" hidden></div>
+        <div id="skdrDetailAlert" class="alert alert-warning" role="alert" hidden></div>
 
         <div class="panel">
           <div class="panel-header">
@@ -2495,37 +2514,6 @@
             </div>
           </div>
           <div id="rekapTableContainer"></div>
-        </div>
-      </section>
-
-      <!-- ============ TAB 5: MASTER PELAPOR ============ -->
-      <section id="tab-master" role="tabpanel" aria-label="Master Pelapor" hidden>
-        <div class="page-header">
-          <div>
-            <h1 class="page-title">Master Pelapor</h1>
-            <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar di UPT Puskesmas Sananwetan.</p>
-          </div>
-          <div class="toolbar">
-            <button type="button" id="refreshPelaporBtn" class="btn btn-secondary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-              </svg>
-              Muat Ulang Daftar
-            </button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="filter-bar">
-            <div class="filter-inputs">
-              <input id="masterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, PJ, atau kelurahan..." aria-label="Cari pelapor" />
-              <select id="masterKategoriFilter" class="select" aria-label="Filter kategori master pelapor">
-                <option value="">Semua Kategori</option>
-              </select>
-            </div>
-            <div id="masterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
-          </div>
-          <div id="masterTableContainer"></div>
         </div>
       </section>
       </div> <!-- /#moduleSkdr -->
@@ -2802,16 +2790,32 @@
                 </svg>
                 Muat Ulang
               </button>
-              <button type="button" id="ptmDownloadCsvBtn" class="btn btn-primary" disabled>
+              <button type="button" id="ptmDownloadCsvBtn" class="btn btn-primary" disabled hidden>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
                 Unduh CSV
               </button>
+              <div id="ptmAdminDetailWrap" class="admin-detail-group" hidden>
+                <div class="toolbar-group">
+                  <label class="toolbar-label" for="ptmDetailFaskesSelect">Faskes (Data Detail)</label>
+                  <select id="ptmDetailFaskesSelect" class="select detail-faskes-select" aria-label="Pilih faskes untuk unduh data detail PTM">
+                    <option value="">Semua Faskes</option>
+                  </select>
+                </div>
+                <button type="button" id="ptmDownloadDetailBtn" class="btn btn-excel">
+                  <svg id="ptmDetailBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+                  </svg>
+                  <span id="ptmDetailBtnSpinner" class="spinner" aria-hidden="true" hidden></span>
+                  <span id="ptmDetailBtnText">Unduh Data Detail (Excel)</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <div id="ptmRekapMonthMeta" class="week-meta" hidden></div>
+          <div id="ptmDetailAlert" class="alert alert-warning" role="alert" hidden></div>
           <div class="panel">
             <div class="panel-header">
               <div>
@@ -2820,37 +2824,6 @@
               </div>
             </div>
             <div id="ptmRekapTableContainer"></div>
-          </div>
-        </section>
-
-        <!-- PTM TAB 5: MASTER PELAPOR PTM -->
-        <section id="ptm-tab-master" role="tabpanel" aria-label="Master Pelapor PTM" hidden>
-          <div class="page-header">
-            <div>
-              <h1 class="page-title">Master Pelapor PTM</h1>
-              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul PTM.</p>
-            </div>
-            <div class="toolbar">
-              <button type="button" id="ptmRefreshPelaporBtn" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-                </svg>
-                Muat Ulang Daftar
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="filter-bar">
-              <div class="filter-inputs">
-                <input id="ptmMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor PTM" />
-                <select id="ptmMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor PTM">
-                  <option value="">Semua Kategori</option>
-                </select>
-              </div>
-              <div id="ptmMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
-            </div>
-            <div id="ptmMasterTableContainer"></div>
           </div>
         </section>
       </div> <!-- /#modulePtm -->
@@ -3106,16 +3079,32 @@
                 </svg>
                 Muat Ulang
               </button>
-              <button type="button" id="kiaDownloadCsvBtn" class="btn btn-primary" disabled>
+              <button type="button" id="kiaDownloadCsvBtn" class="btn btn-primary" disabled hidden>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
                 Unduh CSV
               </button>
+              <div id="kiaAdminDetailWrap" class="admin-detail-group" hidden>
+                <div class="toolbar-group">
+                  <label class="toolbar-label" for="kiaDetailFaskesSelect">Faskes (Data Detail)</label>
+                  <select id="kiaDetailFaskesSelect" class="select detail-faskes-select" aria-label="Pilih faskes untuk unduh data detail KIA">
+                    <option value="">Semua Faskes</option>
+                  </select>
+                </div>
+                <button type="button" id="kiaDownloadDetailBtn" class="btn btn-excel">
+                  <svg id="kiaDetailBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+                  </svg>
+                  <span id="kiaDetailBtnSpinner" class="spinner" aria-hidden="true" hidden></span>
+                  <span id="kiaDetailBtnText">Unduh Data Detail (Excel)</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <div id="kiaRekapMonthMeta" class="week-meta" hidden></div>
+          <div id="kiaDetailAlert" class="alert alert-warning" role="alert" hidden></div>
           <div class="panel">
             <div class="panel-header">
               <div>
@@ -3124,37 +3113,6 @@
               </div>
             </div>
             <div id="kiaRekapTableContainer"></div>
-          </div>
-        </section>
-
-        <!-- KIA TAB 5: MASTER PELAPOR -->
-        <section id="kia-tab-master" role="tabpanel" aria-label="Master Pelapor KIA" hidden>
-          <div class="page-header">
-            <div>
-              <h1 class="page-title">Master Pelapor KIA</h1>
-              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul KIA.</p>
-            </div>
-            <div class="toolbar">
-              <button type="button" id="kiaRefreshPelaporBtn" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-                </svg>
-                Muat Ulang Daftar
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="filter-bar">
-              <div class="filter-inputs">
-                <input id="kiaMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor KIA" />
-                <select id="kiaMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor KIA">
-                  <option value="">Semua Kategori</option>
-                </select>
-              </div>
-              <div id="kiaMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
-            </div>
-            <div id="kiaMasterTableContainer"></div>
           </div>
         </section>
       </div> <!-- /#moduleKia -->
@@ -3387,16 +3345,32 @@
                 </svg>
                 Muat Ulang
               </button>
-              <button type="button" id="tbDownloadCsvBtn" class="btn btn-primary" disabled>
+              <button type="button" id="tbDownloadCsvBtn" class="btn btn-primary" disabled hidden>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
                 Unduh CSV
               </button>
+              <div id="tbAdminDetailWrap" class="admin-detail-group" hidden>
+                <div class="toolbar-group">
+                  <label class="toolbar-label" for="tbDetailFaskesSelect">Faskes (Data Detail)</label>
+                  <select id="tbDetailFaskesSelect" class="select detail-faskes-select" aria-label="Pilih faskes untuk unduh data detail TB">
+                    <option value="">Semua Faskes</option>
+                  </select>
+                </div>
+                <button type="button" id="tbDownloadDetailBtn" class="btn btn-excel">
+                  <svg id="tbDetailBtnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>
+                  </svg>
+                  <span id="tbDetailBtnSpinner" class="spinner" aria-hidden="true" hidden></span>
+                  <span id="tbDetailBtnText">Unduh Data Detail (Excel)</span>
+                </button>
+              </div>
             </div>
           </div>
 
           <div id="tbRekapMonthMeta" class="week-meta" hidden></div>
+          <div id="tbDetailAlert" class="alert alert-warning" role="alert" hidden></div>
           <div class="panel">
             <div class="panel-header">
               <div>
@@ -3405,37 +3379,6 @@
               </div>
             </div>
             <div id="tbRekapTableContainer"></div>
-          </div>
-        </section>
-
-        <!-- TB TAB 5: MASTER PELAPOR -->
-        <section id="tb-tab-master" role="tabpanel" aria-label="Master Pelapor TB" hidden>
-          <div class="page-header">
-            <div>
-              <h1 class="page-title">Master Pelapor TB</h1>
-              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul TB.</p>
-            </div>
-            <div class="toolbar">
-              <button type="button" id="tbRefreshPelaporBtn" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
-                </svg>
-                Muat Ulang Daftar
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="filter-bar">
-              <div class="filter-inputs">
-                <input id="tbMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor TB" />
-                <select id="tbMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor TB">
-                  <option value="">Semua Kategori</option>
-                </select>
-              </div>
-              <div id="tbMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
-            </div>
-            <div id="tbMasterTableContainer"></div>
           </div>
         </section>
       </div> <!-- /#moduleTb -->
@@ -3861,8 +3804,6 @@
         monStatusFilter: "all",
         monSearch: "",
         monKategori: "",
-        masterSearch: "",
-        masterKategori: "",
         toastTimer: null,
         activeModule: "skdr"
       };
@@ -3881,8 +3822,6 @@
         monStatusFilter: "all",
         monSearch: "",
         monKategori: "",
-        masterSearch: "",
-        masterKategori: "",
         previewFilter: "all",
         previewShowAll: false,
         parsedFileName: "",
@@ -4103,12 +4042,8 @@
         state.monStatusFilter = "all";
         state.monSearch = "";
         state.monKategori = "";
-        state.masterSearch = "";
-        state.masterKategori = "";
         if ($("monSearchInput")) $("monSearchInput").value = "";
         if ($("monKategoriFilter")) $("monKategoriFilter").value = "";
-        if ($("masterSearchInput")) $("masterSearchInput").value = "";
-        if ($("masterKategoriFilter")) $("masterKategoriFilter").value = "";
         for (const b of document.querySelectorAll("[data-status-filter]")) {
           b.setAttribute("aria-pressed", b.getAttribute("data-status-filter") === "all" ? "true" : "false");
         }
@@ -4126,6 +4061,10 @@
         resetPtmState();
         resetKiaState();
         resetTbState();
+        hideDetailAlert("skdrDetailAlert");
+        setDetailBtnLoading("skdr", false);
+        if ($("skdrDetailFaskesSelect")) $("skdrDetailFaskesSelect").innerHTML = `<option value="">Semua Faskes</option>`;
+        syncAdminDetailVisibility();
       }
 
       function showLoginError(message) {
@@ -4322,6 +4261,7 @@
         $("formResultBanner").hidden = true;
         $("formErrorBanner").hidden = true;
 
+        syncAdminDetailVisibility();
         switchModule("skdr");
         switchTab("dashboard");
         await loadBootstrapData();
@@ -4355,7 +4295,8 @@
           populateCategoryDropdowns();
           populateWeekDropdowns();
           syncFormFaskesState();
-          renderMasterPelapor();
+          populateDetailFaskesSelect("skdrDetailFaskesSelect", state.pelapor);
+          syncAdminDetailVisibility();
 
           $("globalLoading").hidden = true;
 
@@ -4374,7 +4315,6 @@
           renderDashboard();
           renderMonitoring();
           renderRekap();
-          renderMasterPelapor();
         }
       }
 
@@ -4409,25 +4349,6 @@
           renderMonitoring();
           renderRekap();
           updateFormExistingNotice();
-        }
-      }
-
-      async function refreshPelaporOnly() {
-        if (!state.session) return;
-        const btn = $("refreshPelaporBtn");
-        btn.disabled = true;
-        try {
-          const res = await apiGet({ action: "pelapor" });
-          state.pelapor = Array.isArray(res) ? res : [];
-          populateCategoryDropdowns();
-          syncFormFaskesState();
-          renderMasterPelapor();
-          showToast("Daftar master pelapor diperbarui.");
-        } catch (err) {
-          if (!state.session) return;
-          showToast(err.message || "Gagal memperbarui master pelapor.");
-        } finally {
-          btn.disabled = false;
         }
       }
 
@@ -4485,7 +4406,7 @@
       function populateCategoryDropdowns() {
         const categories = getCategoriesList();
 
-        // Filter monitoring & master
+        // Filter monitoring
         const filterOpts =
           `<option value="">Semua Kategori</option>` +
           categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
@@ -4494,11 +4415,6 @@
         const prevMon = monKat.value;
         monKat.innerHTML = filterOpts;
         monKat.value = categories.includes(prevMon) ? prevMon : "";
-
-        const masterKat = $("masterKategoriFilter");
-        const prevMaster = masterKat.value;
-        masterKat.innerHTML = filterOpts;
-        masterKat.value = categories.includes(prevMaster) ? prevMaster : "";
 
         // Form kategori
         const formKat = $("formKategoriSelect");
@@ -4622,12 +4538,12 @@
             dashboard: "tab-dashboard",
             form: "tab-form",
             monitoring: "tab-monitoring",
-            rekap: "tab-rekap",
-            master: "tab-master"
+            rekap: "tab-rekap"
           };
           for (const [key, id] of Object.entries(panelMap)) {
             $(id).hidden = key !== tabName;
           }
+          if (tabName === "rekap") syncAdminDetailVisibility();
         }
       }
 
@@ -5149,80 +5065,242 @@
         showToast("File CSV rekap mingguan diunduh.");
       }
 
-      /* ================= RENDER: MASTER PELAPOR ================= */
-      function renderMasterPelapor() {
-        const container = $("masterTableContainer");
-        const countEl = $("masterCountInfo");
-        const all = state.pelapor;
-        const q = state.masterSearch.trim().toLowerCase();
-        const kat = state.masterKategori;
+      /* ================= ADMIN UNDUH DATA DETAIL (EXCEL) ================= */
+      function isAdminSession(sess) {
+        return !!(sess && String(sess.role || "").trim().toLowerCase() === "admin");
+      }
 
-        const filtered = all.filter((p) => {
-          if (kat && String(p.kategori || "") !== kat) return false;
-          if (q) {
-            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""} ${p.penanggung_jawab || ""} ${p.kelurahan || ""} ${p.no_wa || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
+      function pad2(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function sanitizeFilenamePart(s) {
+        return String(s || "")
+          .trim()
+          .replace(/[<>:"/\\|?*\x00-\x1f]+/g, "")
+          .replace(/\s+/g, "_")
+          .replace(/_+/g, "_")
+          .replace(/^_+|_+$/g, "");
+      }
+
+      function showDetailAlert(alertId, type, message) {
+        const el = $(alertId);
+        if (!el) return;
+        const isErr = type === "error";
+        el.className = `alert ${isErr ? "alert-error" : "alert-warning"}`;
+        const iconSvg = isErr
+          ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+          : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+        el.innerHTML = `${iconSvg}<span>${esc(message)}</span>`;
+        el.hidden = false;
+      }
+
+      function hideDetailAlert(alertId) {
+        const el = $(alertId);
+        if (!el) return;
+        el.hidden = true;
+        el.innerHTML = "";
+      }
+
+      function populateDetailFaskesSelect(selectId, pelaporList) {
+        const sel = $(selectId);
+        if (!sel) return;
+        const prev = sel.value;
+        const activeList = (Array.isArray(pelaporList) ? pelaporList : [])
+          .filter((p) => isPelaporActive(p) && String(p.id_pelapor || "").trim() !== "")
+          .slice()
+          .sort((a, b) => String(a.nama_faskes || "").localeCompare(String(b.nama_faskes || ""), "id"));
+        sel.innerHTML =
+          `<option value="">Semua Faskes</option>` +
+          activeList
+            .map((p) => {
+              const id = String(p.id_pelapor || "").trim();
+              const nama = String(p.nama_faskes || id).trim();
+              return `<option value="${esc(id)}">${esc(nama)}</option>`;
+            })
+            .join("");
+        if (prev && activeList.some((p) => String(p.id_pelapor || "").trim() === prev)) {
+          sel.value = prev;
+        } else {
+          sel.value = "";
+        }
+      }
+
+      function syncAdminDetailVisibility() {
+        const cfg = [
+          { wrap: "skdrAdminDetailWrap", csvBtn: "downloadCsvBtn", alert: "skdrDetailAlert", admin: isAdminSession(state.session) },
+          { wrap: "ptmAdminDetailWrap", csvBtn: "ptmDownloadCsvBtn", alert: "ptmDetailAlert", admin: isAdminSession(ptmState.session) },
+          { wrap: "kiaAdminDetailWrap", csvBtn: "kiaDownloadCsvBtn", alert: "kiaDetailAlert", admin: isAdminSession(kiaState.session) },
+          { wrap: "tbAdminDetailWrap", csvBtn: "tbDownloadCsvBtn", alert: "tbDetailAlert", admin: isAdminSession(tbState.session) }
+        ];
+        for (const c of cfg) {
+          const el = $(c.wrap);
+          if (el) el.hidden = !c.admin;
+          const csvEl = $(c.csvBtn);
+          if (csvEl) csvEl.hidden = !c.admin;
+          if (!c.admin) hideDetailAlert(c.alert);
+        }
+      }
+
+      function setDetailBtnLoading(prefix, loading) {
+        const btn = $(`${prefix}DownloadDetailBtn`);
+        const sel = $(`${prefix}DetailFaskesSelect`);
+        const icon = $(`${prefix}DetailBtnIcon`);
+        const spinner = $(`${prefix}DetailBtnSpinner`);
+        const text = $(`${prefix}DetailBtnText`);
+        if (btn) btn.disabled = !!loading;
+        if (sel) sel.disabled = !!loading;
+        if (icon) icon.hidden = !!loading;
+        if (spinner) spinner.hidden = !loading;
+        if (text) text.textContent = loading ? "Mengunduh..." : "Unduh Data Detail (Excel)";
+      }
+
+      function normalizeExcelCellValue(val) {
+        if (val === null || val === undefined) return "";
+        if (val instanceof Date) return val.toISOString();
+        if (typeof val === "number" || typeof val === "boolean") return val;
+        if (typeof val === "object") return JSON.stringify(val);
+        return String(val);
+      }
+
+      function exportDetailRowsToExcel(rows, fileName) {
+        if (typeof XLSX === "undefined") {
+          throw new Error("Library Excel (SheetJS) gagal dimuat. Periksa koneksi internet Anda lalu muat ulang halaman.");
+        }
+        const headers = Object.keys(rows[0]);
+        const aoa = [headers];
+        const colWidths = headers.map((h) => Math.max(12, Math.min(42, String(h).length + 4)));
+
+        for (const r of rows) {
+          const rowVals = headers.map((k, idx) => {
+            const v = normalizeExcelCellValue(r ? r[k] : "");
+            const len = String(v).length + 2;
+            if (len > colWidths[idx]) colWidths[idx] = Math.min(42, len);
+            return v;
+          });
+          aoa.push(rowVals);
+        }
+
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        // Pastikan nilai string/tanggal tetap bertipe teks (@) agar Excel tidak mengubah formatnya
+        for (let rIdx = 1; rIdx < aoa.length; rIdx++) {
+          for (let cIdx = 0; cIdx < headers.length; cIdx++) {
+            const val = aoa[rIdx][cIdx];
+            if (typeof val === "string") {
+              const addr = XLSX.utils.encode_cell({ r: rIdx, c: cIdx });
+              if (ws[addr]) {
+                ws[addr].t = "s";
+                ws[addr].z = "@";
+              }
+            }
           }
-          return true;
-        });
+        }
+        ws["!cols"] = colWidths.map((wch) => ({ wch }));
 
-        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Data Detail");
+        XLSX.writeFile(wb, fileName);
+      }
 
-        if (!all.length) {
-          container.innerHTML = `
-            <div class="state-box">
-              <p class="state-title">Belum ada data pelapor</p>
-              <p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server.</p>
-            </div>`;
+      async function handleDownloadDetail(mod) {
+        const alertId = `${mod}DetailAlert`;
+        const selectId = `${mod}DetailFaskesSelect`;
+        hideDetailAlert(alertId);
+
+        let sess = null;
+        let pelaporList = [];
+        let fetcher = null;
+        let params = null;
+        let baseName = "";
+
+        if (mod === "skdr") {
+          sess = state.session;
+          pelaporList = state.pelapor;
+          fetcher = apiGet;
+          const week = getSelectedWeek();
+          if (!week) {
+            showDetailAlert(alertId, "warning", "Pilih minggu epidemiologi terlebih dahulu.");
+            return;
+          }
+          params = { action: "detail", tahun: week.tahun, minggu: week.minggu_ke };
+          baseName = `Data_SKDR_${week.tahun}-M${pad2(week.minggu_ke)}`;
+        } else if (mod === "ptm") {
+          sess = ptmState.session;
+          pelaporList = ptmState.pelapor;
+          fetcher = ptmApiGet;
+          const m = getSelectedPtmMonth();
+          if (!m) {
+            showDetailAlert(alertId, "warning", "Pilih bulan pelaporan terlebih dahulu.");
+            return;
+          }
+          params = { action: "detail", tahun: m.tahun, bulan: m.bulan_ke };
+          baseName = `Data_PTM_${m.tahun}-${pad2(m.bulan_ke)}`;
+        } else if (mod === "kia") {
+          sess = kiaState.session;
+          pelaporList = kiaState.pelapor;
+          fetcher = kiaApiGet;
+          const m = getSelectedKiaMonth();
+          if (!m) {
+            showDetailAlert(alertId, "warning", "Pilih bulan pelaporan terlebih dahulu.");
+            return;
+          }
+          const jenis = kiaState.jenis || "kb";
+          const jenisSlug = jenis === "ibu_hamil" ? "IbuHamil" : jenis === "persalinan_bayi" ? "PersalinanBayi" : "KB";
+          params = { action: "detail", jenis, tahun: m.tahun, bulan: m.bulan_ke };
+          baseName = `Data_KIA_${jenisSlug}_${m.tahun}-${pad2(m.bulan_ke)}`;
+        } else if (mod === "tb") {
+          sess = tbState.session;
+          pelaporList = tbState.pelapor;
+          fetcher = tbApiGet;
+          const m = getSelectedTbMonth();
+          if (!m) {
+            showDetailAlert(alertId, "warning", "Pilih bulan pelaporan terlebih dahulu.");
+            return;
+          }
+          params = { action: "detail", tahun: m.tahun, bulan: m.bulan_ke };
+          baseName = `Data_TB_${m.tahun}-${pad2(m.bulan_ke)}`;
+        } else {
           return;
         }
 
-        if (!filtered.length) {
-          container.innerHTML = `
-            <div class="state-box">
-              <p class="state-title">Tidak ada hasil pencarian</p>
-              <p class="state-desc">Coba kata kunci atau kategori lain.</p>
-            </div>`;
+        if (!isAdminSession(sess)) {
           return;
         }
 
-        const rowsHtml = filtered
-          .map((p, idx) => {
-            const active = isPelaporActive(p);
-            const rawWa = String(p.no_wa || "").trim();
-            const waDisplay = rawWa ? `<span class="tabular">${esc(rawWa)}</span>` : "-";
-            return `
-              <tr>
-                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
-                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
-                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
-                <td>${esc(p.kategori || "-")}</td>
-                <td>${esc(p.penanggung_jawab || "-")}</td>
-                <td>${waDisplay}</td>
-                <td>${esc(p.kelurahan || "-")}</td>
-                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
-              </tr>`;
-          })
-          .join("");
+        const sel = $(selectId);
+        const idPelapor = sel ? sel.value.trim() : "";
+        let faskesSuffix = "";
+        if (idPelapor) {
+          params.id_pelapor = idPelapor;
+          const found = (Array.isArray(pelaporList) ? pelaporList : []).find(
+            (p) => String(p.id_pelapor || "").trim() === idPelapor
+          );
+          const selectedText = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
+          const namaPart = sanitizeFilenamePart((found && found.nama_faskes) || selectedText || idPelapor);
+          if (namaPart) faskesSuffix = `_${namaPart}`;
+        }
 
-        container.innerHTML = `
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th class="num">No</th>
-                  <th>ID Pelapor</th>
-                  <th>Nama Faskes</th>
-                  <th>Kategori</th>
-                  <th>Penanggung Jawab</th>
-                  <th>No. WA</th>
-                  <th>Kelurahan</th>
-                  <th class="center">Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
+        const fileName = `${baseName}${faskesSuffix}.xlsx`;
+
+        setDetailBtnLoading(mod, true);
+        try {
+          const rows = await fetcher(params);
+          if (!Array.isArray(rows) || rows.length === 0) {
+            const msg = "Tidak ada data detail pada periode ini";
+            showDetailAlert(alertId, "warning", msg);
+            showToast(msg);
+            return;
+          }
+          exportDetailRowsToExcel(rows, fileName);
+          showToast(`File Excel ${fileName} berhasil diunduh.`);
+        } catch (err) {
+          if (!state.session) return;
+          const msg = (err && err.message) ? err.message : "Gagal mengunduh data detail.";
+          showDetailAlert(alertId, "error", msg);
+          showToast(msg);
+        } finally {
+          setDetailBtnLoading(mod, false);
+        }
       }
 
       /* ================= FORM SKDR ================= */
@@ -5694,19 +5772,13 @@
           });
         }
 
-        // Rekap CSV
+        // Rekap CSV & Admin Detail Excel
         $("downloadCsvBtn").addEventListener("click", downloadRekapCsv);
-
-        // Master Pelapor
-        $("refreshPelaporBtn").addEventListener("click", refreshPelaporOnly);
-        $("masterSearchInput").addEventListener("input", (e) => {
-          state.masterSearch = e.target.value;
-          renderMasterPelapor();
-        });
-        $("masterKategoriFilter").addEventListener("change", (e) => {
-          state.masterKategori = e.target.value;
-          renderMasterPelapor();
-        });
+        $("skdrDownloadDetailBtn").addEventListener("click", () => handleDownloadDetail("skdr"));
+        $("skdrDetailFaskesSelect").addEventListener("change", () => hideDetailAlert("skdrDetailAlert"));
+        for (const el of document.querySelectorAll(".js-week-select")) {
+          el.addEventListener("change", () => hideDetailAlert("skdrDetailAlert"));
+        }
 
         // Module switcher [SKDR] [PTM]
         for (const btn of document.querySelectorAll(".module-btn")) {
@@ -5845,19 +5917,13 @@
           });
         }
 
-        // PTM Rekap CSV
+        // PTM Rekap CSV & Admin Detail Excel
         $("ptmDownloadCsvBtn").addEventListener("click", downloadPtmRekapCsv);
-
-        // PTM Master Pelapor
-        $("ptmRefreshPelaporBtn").addEventListener("click", refreshPtmPelaporOnly);
-        $("ptmMasterSearchInput").addEventListener("input", (e) => {
-          ptmState.masterSearch = e.target.value;
-          renderPtmMasterPelapor();
-        });
-        $("ptmMasterKategoriFilter").addEventListener("change", (e) => {
-          ptmState.masterKategori = e.target.value;
-          renderPtmMasterPelapor();
-        });
+        $("ptmDownloadDetailBtn").addEventListener("click", () => handleDownloadDetail("ptm"));
+        $("ptmDetailFaskesSelect").addEventListener("change", () => hideDetailAlert("ptmDetailAlert"));
+        for (const el of document.querySelectorAll(".js-ptm-month-select")) {
+          el.addEventListener("change", () => hideDetailAlert("ptmDetailAlert"));
+        }
 
         // KIA tabs
         for (const btn of document.querySelectorAll(".kia-nav-tab")) {
@@ -5979,19 +6045,16 @@
           });
         }
 
-        // KIA Rekap CSV
+        // KIA Rekap CSV & Admin Detail Excel
         $("kiaDownloadCsvBtn").addEventListener("click", downloadKiaRekapCsv);
-
-        // KIA Master Pelapor
-        $("kiaRefreshPelaporBtn").addEventListener("click", refreshKiaPelaporOnly);
-        $("kiaMasterSearchInput").addEventListener("input", (e) => {
-          kiaState.masterSearch = e.target.value;
-          renderKiaMasterPelapor();
-        });
-        $("kiaMasterKategoriFilter").addEventListener("change", (e) => {
-          kiaState.masterKategori = e.target.value;
-          renderKiaMasterPelapor();
-        });
+        $("kiaDownloadDetailBtn").addEventListener("click", () => handleDownloadDetail("kia"));
+        $("kiaDetailFaskesSelect").addEventListener("change", () => hideDetailAlert("kiaDetailAlert"));
+        for (const el of document.querySelectorAll(".js-kia-month-select")) {
+          el.addEventListener("change", () => hideDetailAlert("kiaDetailAlert"));
+        }
+        for (const el of document.querySelectorAll(".kia-jenis-btn")) {
+          el.addEventListener("click", () => hideDetailAlert("kiaDetailAlert"));
+        }
 
         // TB tabs
         for (const btn of document.querySelectorAll(".tb-nav-tab")) {
@@ -6086,19 +6149,13 @@
           });
         }
 
-        // TB Rekap CSV
+        // TB Rekap CSV & Admin Detail Excel
         $("tbDownloadCsvBtn").addEventListener("click", downloadTbRekapCsv);
-
-        // TB Master Pelapor
-        $("tbRefreshPelaporBtn").addEventListener("click", refreshTbPelaporOnly);
-        $("tbMasterSearchInput").addEventListener("input", (e) => {
-          tbState.masterSearch = e.target.value;
-          renderTbMasterPelapor();
-        });
-        $("tbMasterKategoriFilter").addEventListener("change", (e) => {
-          tbState.masterKategori = e.target.value;
-          renderTbMasterPelapor();
-        });
+        $("tbDownloadDetailBtn").addEventListener("click", () => handleDownloadDetail("tb"));
+        $("tbDetailFaskesSelect").addEventListener("change", () => hideDetailAlert("tbDetailAlert"));
+        for (const el of document.querySelectorAll(".js-tb-month-select")) {
+          el.addEventListener("change", () => hideDetailAlert("tbDetailAlert"));
+        }
       }
 
       /* ================= MODUL PTM LOGIC ================= */
@@ -6116,8 +6173,6 @@
         ptmState.monStatusFilter = "all";
         ptmState.monSearch = "";
         ptmState.monKategori = "";
-        ptmState.masterSearch = "";
-        ptmState.masterKategori = "";
         ptmState.uploading = false;
         ptmState.submittingNihil = false;
         hidePtmNihilAlert();
@@ -6127,12 +6182,14 @@
         if ($("ptmNihilText")) $("ptmNihilText").textContent = "Lapor Nihil Bulan Ini";
         if ($("ptmMonSearchInput")) $("ptmMonSearchInput").value = "";
         if ($("ptmMonKategoriFilter")) $("ptmMonKategoriFilter").value = "";
-        if ($("ptmMasterSearchInput")) $("ptmMasterSearchInput").value = "";
-        if ($("ptmMasterKategoriFilter")) $("ptmMasterKategoriFilter").value = "";
         for (const b of document.querySelectorAll("[data-ptm-status-filter]")) {
           b.setAttribute("aria-pressed", b.getAttribute("data-ptm-status-filter") === "all" ? "true" : "false");
         }
         resetPtmUploadForm(true);
+        hideDetailAlert("ptmDetailAlert");
+        setDetailBtnLoading("ptm", false);
+        if ($("ptmDetailFaskesSelect")) $("ptmDetailFaskesSelect").innerHTML = `<option value="">Semua Faskes</option>`;
+        syncAdminDetailVisibility();
       }
 
       /* ================= LAPORAN NIHIL PTM ================= */
@@ -6313,12 +6370,12 @@
             dashboard: "ptm-tab-dashboard",
             upload: "ptm-tab-upload",
             monitoring: "ptm-tab-monitoring",
-            rekap: "ptm-tab-rekap",
-            master: "ptm-tab-master"
+            rekap: "ptm-tab-rekap"
           };
           for (const [k, id] of Object.entries(map)) {
             $(id).hidden = k !== tabName;
           }
+          if (tabName === "rekap") syncAdminDetailVisibility();
         }
       }
 
@@ -6348,6 +6405,7 @@
         ptmState.session = obj;
         sessionStorage.setItem(TOKEN_PTM_KEY, obj.token);
         sessionStorage.setItem(PTM_SESSION_KEY, JSON.stringify(obj));
+        syncAdminDetailVisibility();
       }
 
       async function ptmApiPost(bodyObj) {
@@ -6541,11 +6599,6 @@
         monKat.innerHTML = filterHtml;
         monKat.value = cats.includes(prevMon) ? prevMon : "";
 
-        const masterKat = $("ptmMasterKategoriFilter");
-        const prevMaster = masterKat.value;
-        masterKat.innerHTML = filterHtml;
-        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
-
         const upKat = $("ptmUploadKategoriSelect");
         const prevUp = upKat.value;
         upKat.innerHTML =
@@ -6686,7 +6739,8 @@
           populatePtmCategoryDropdowns();
           populatePtmMonthDropdowns();
           syncPtmFormFaskesState();
-          renderPtmMasterPelapor();
+          populateDetailFaskesSelect("ptmDetailFaskesSelect", ptmState.pelapor);
+          syncAdminDetailVisibility();
 
           ptmState.initialized = true;
           $("ptmGlobalLoading").hidden = true;
@@ -6706,7 +6760,6 @@
           renderPtmDashboard();
           renderPtmMonitoring();
           renderPtmRekap();
-          renderPtmMasterPelapor();
         }
       }
 
@@ -6738,25 +6791,6 @@
           renderPtmDashboard();
           renderPtmMonitoring();
           renderPtmRekap();
-        }
-      }
-
-      async function refreshPtmPelaporOnly() {
-        if (!ptmState.session) return;
-        const btn = $("ptmRefreshPelaporBtn");
-        btn.disabled = true;
-        try {
-          const res = await ptmApiGet({ action: "pelapor" });
-          ptmState.pelapor = Array.isArray(res) ? res : [];
-          populatePtmCategoryDropdowns();
-          syncPtmFormFaskesState();
-          renderPtmMasterPelapor();
-          showToast("Daftar master pelapor PTM diperbarui.");
-        } catch (err) {
-          if (!state.session) return;
-          showToast(err.message || "Gagal memperbarui master pelapor PTM.");
-        } finally {
-          btn.disabled = false;
         }
       }
 
@@ -7515,65 +7549,6 @@
         showToast("File CSV rekap PTM diunduh.");
       }
 
-      /* ================= RENDER: MASTER PELAPOR PTM ================= */
-      function renderPtmMasterPelapor() {
-        const container = $("ptmMasterTableContainer");
-        const countEl = $("ptmMasterCountInfo");
-        const all = ptmState.pelapor;
-        const q = ptmState.masterSearch.trim().toLowerCase();
-        const kat = ptmState.masterKategori;
-
-        const filtered = all.filter((p) => {
-          if (kat && String(p.kategori || "") !== kat) return false;
-          if (q) {
-            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
-
-        if (!all.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor PTM</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server PTM.</p></div>`;
-          return;
-        }
-        if (!filtered.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
-          return;
-        }
-
-        const rowsHtml = filtered
-          .map((p, idx) => {
-            const active = isPelaporActive(p);
-            return `
-              <tr>
-                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
-                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
-                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
-                <td>${esc(p.kategori || "-")}</td>
-                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
-              </tr>`;
-          })
-          .join("");
-
-        container.innerHTML = `
-          <div class="table-wrap">
-            <table class="data-table" style="min-width:600px">
-              <thead>
-                <tr>
-                  <th class="num">No</th>
-                  <th>ID Pelapor</th>
-                  <th>Nama Faskes</th>
-                  <th>Kategori</th>
-                  <th class="center">Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
-      }
-
       /* ================= MODUL KIA LOGIC ================= */
       const kiaState = {
         initialized: false,
@@ -7593,8 +7568,6 @@
         monStatusFilter: "all",
         monSearch: "",
         monKategori: "",
-        masterSearch: "",
-        masterKategori: "",
         saving: false,
         submittingNihil: false,
         deletingId: ""
@@ -7625,8 +7598,6 @@
         kiaState.monStatusFilter = "all";
         kiaState.monSearch = "";
         kiaState.monKategori = "";
-        kiaState.masterSearch = "";
-        kiaState.masterKategori = "";
         kiaState.saving = false;
         kiaState.submittingNihil = false;
         kiaState.deletingId = "";
@@ -7647,8 +7618,6 @@
         if ($("kiaSaveText")) $("kiaSaveText").textContent = "Simpan";
         if ($("kiaMonSearchInput")) $("kiaMonSearchInput").value = "";
         if ($("kiaMonKategoriFilter")) $("kiaMonKategoriFilter").value = "";
-        if ($("kiaMasterSearchInput")) $("kiaMasterSearchInput").value = "";
-        if ($("kiaMasterKategoriFilter")) $("kiaMasterKategoriFilter").value = "";
         for (const b of document.querySelectorAll("[data-kia-status-filter]")) {
           b.setAttribute("aria-pressed", b.getAttribute("data-kia-status-filter") === "all" ? "true" : "false");
         }
@@ -7656,6 +7625,10 @@
           b.setAttribute("aria-pressed", b.getAttribute("data-kia-jenis") === "kb" ? "true" : "false");
         }
         updateKiaJenisUI();
+        hideDetailAlert("kiaDetailAlert");
+        setDetailBtnLoading("kia", false);
+        if ($("kiaDetailFaskesSelect")) $("kiaDetailFaskesSelect").innerHTML = `<option value="">Semua Faskes</option>`;
+        syncAdminDetailVisibility();
       }
 
       function switchKiaTab(tabName) {
@@ -7675,18 +7648,18 @@
             dashboard: "kia-tab-dashboard",
             form: "kia-tab-form",
             monitoring: "kia-tab-monitoring",
-            rekap: "kia-tab-rekap",
-            master: "kia-tab-master"
+            rekap: "kia-tab-rekap"
           };
           for (const [k, id] of Object.entries(map)) {
             $(id).hidden = k !== tabName;
           }
           if ($("kiaJenisBar")) {
-            $("kiaJenisBar").hidden = tabName === "master";
+            $("kiaJenisBar").hidden = false;
           }
           if (tabName === "form" && kiaState.initialized) {
             loadKiaDaftar();
           }
+          if (tabName === "rekap") syncAdminDetailVisibility();
         }
       }
 
@@ -7751,6 +7724,7 @@
         kiaState.session = obj;
         sessionStorage.setItem(TOKEN_KIA_KEY, obj.token);
         sessionStorage.setItem(KIA_SESSION_KEY, JSON.stringify(obj));
+        syncAdminDetailVisibility();
       }
 
       async function kiaApiPost(bodyObj) {
@@ -7933,11 +7907,6 @@
         monKat.innerHTML = filterHtml;
         monKat.value = cats.includes(prevMon) ? prevMon : "";
 
-        const masterKat = $("kiaMasterKategoriFilter");
-        const prevMaster = masterKat.value;
-        masterKat.innerHTML = filterHtml;
-        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
-
         const formKat = $("kiaFormKategoriSelect");
         const prevForm = formKat.value;
         formKat.innerHTML =
@@ -8075,7 +8044,8 @@
           populateKiaMonthDropdowns();
           syncKiaFormFaskesState();
           updateKiaJenisUI();
-          renderKiaMasterPelapor();
+          populateDetailFaskesSelect("kiaDetailFaskesSelect", kiaState.pelapor);
+          syncAdminDetailVisibility();
 
           kiaState.initialized = true;
           $("kiaGlobalLoading").hidden = true;
@@ -8098,7 +8068,6 @@
           renderKiaMonitoring();
           renderKiaRekap();
           renderKiaDaftar();
-          renderKiaMasterPelapor();
         }
       }
 
@@ -8164,25 +8133,6 @@
         } finally {
           kiaState.loadingDaftar = false;
           renderKiaDaftar();
-        }
-      }
-
-      async function refreshKiaPelaporOnly() {
-        if (!kiaState.session) return;
-        const btn = $("kiaRefreshPelaporBtn");
-        btn.disabled = true;
-        try {
-          const res = await kiaApiGet({ action: "pelapor" });
-          kiaState.pelapor = Array.isArray(res) ? res : [];
-          populateKiaCategoryDropdowns();
-          syncKiaFormFaskesState();
-          renderKiaMasterPelapor();
-          showToast("Daftar master pelapor KIA diperbarui.");
-        } catch (err) {
-          if (!state.session) return;
-          showToast(err.message || "Gagal memperbarui master pelapor KIA.");
-        } finally {
-          btn.disabled = false;
         }
       }
 
@@ -9200,65 +9150,6 @@
         showToast(`File CSV rekap ${meta.label} diunduh.`);
       }
 
-      /* ================= RENDER: MASTER PELAPOR KIA ================= */
-      function renderKiaMasterPelapor() {
-        const container = $("kiaMasterTableContainer");
-        const countEl = $("kiaMasterCountInfo");
-        const all = kiaState.pelapor;
-        const q = kiaState.masterSearch.trim().toLowerCase();
-        const kat = kiaState.masterKategori;
-
-        const filtered = all.filter((p) => {
-          if (kat && String(p.kategori || "") !== kat) return false;
-          if (q) {
-            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
-
-        if (!all.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor KIA</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server KIA.</p></div>`;
-          return;
-        }
-        if (!filtered.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
-          return;
-        }
-
-        const rowsHtml = filtered
-          .map((p, idx) => {
-            const active = isPelaporActive(p);
-            return `
-              <tr>
-                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
-                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
-                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
-                <td>${esc(p.kategori || "-")}</td>
-                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
-              </tr>`;
-          })
-          .join("");
-
-        container.innerHTML = `
-          <div class="table-wrap">
-            <table class="data-table" style="min-width:600px">
-              <thead>
-                <tr>
-                  <th class="num">No</th>
-                  <th>ID Pelapor</th>
-                  <th>Nama Faskes</th>
-                  <th>Kategori</th>
-                  <th class="center">Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
-      }
-
       /* ================= MODUL TB LOGIC ================= */
       const tbState = {
         initialized: false,
@@ -9274,8 +9165,6 @@
         monStatusFilter: "all",
         monSearch: "",
         monKategori: "",
-        masterSearch: "",
-        masterKategori: "",
         saving: false,
         loadingExisting: false,
         existingReqSeq: 0
@@ -9295,8 +9184,6 @@
         tbState.monStatusFilter = "all";
         tbState.monSearch = "";
         tbState.monKategori = "";
-        tbState.masterSearch = "";
-        tbState.masterKategori = "";
         tbState.saving = false;
         tbState.loadingExisting = false;
         tbState.existingReqSeq += 1;
@@ -9313,12 +9200,14 @@
         if ($("tbSaveText")) $("tbSaveText").textContent = "Simpan Laporan TB";
         if ($("tbMonSearchInput")) $("tbMonSearchInput").value = "";
         if ($("tbMonKategoriFilter")) $("tbMonKategoriFilter").value = "";
-        if ($("tbMasterSearchInput")) $("tbMasterSearchInput").value = "";
-        if ($("tbMasterKategoriFilter")) $("tbMasterKategoriFilter").value = "";
         for (const b of document.querySelectorAll("[data-tb-status-filter]")) {
           b.setAttribute("aria-pressed", b.getAttribute("data-tb-status-filter") === "all" ? "true" : "false");
         }
         updateTbLivePercent();
+        hideDetailAlert("tbDetailAlert");
+        setDetailBtnLoading("tb", false);
+        if ($("tbDetailFaskesSelect")) $("tbDetailFaskesSelect").innerHTML = `<option value="">Semua Faskes</option>`;
+        syncAdminDetailVisibility();
       }
 
       function switchTbTab(tabName) {
@@ -9338,8 +9227,7 @@
             dashboard: "tb-tab-dashboard",
             form: "tb-tab-form",
             monitoring: "tb-tab-monitoring",
-            rekap: "tb-tab-rekap",
-            master: "tb-tab-master"
+            rekap: "tb-tab-rekap"
           };
           for (const [k, id] of Object.entries(map)) {
             $(id).hidden = k !== tabName;
@@ -9347,6 +9235,7 @@
           if (tabName === "form" && tbState.initialized) {
             loadTbExistingReport();
           }
+          if (tabName === "rekap") syncAdminDetailVisibility();
         }
       }
 
@@ -9376,6 +9265,7 @@
         tbState.session = obj;
         sessionStorage.setItem(TOKEN_TB_KEY, obj.token);
         sessionStorage.setItem(TB_SESSION_KEY, JSON.stringify(obj));
+        syncAdminDetailVisibility();
       }
 
       async function tbApiPost(bodyObj) {
@@ -9561,11 +9451,6 @@
         monKat.innerHTML = filterHtml;
         monKat.value = cats.includes(prevMon) ? prevMon : "";
 
-        const masterKat = $("tbMasterKategoriFilter");
-        const prevMaster = masterKat.value;
-        masterKat.innerHTML = filterHtml;
-        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
-
         const formKat = $("tbFormKategoriSelect");
         const prevForm = formKat.value;
         formKat.innerHTML =
@@ -9703,7 +9588,8 @@
           populateTbMonthDropdowns();
           syncTbFormFaskesState();
           updateTbLivePercent();
-          renderTbMasterPelapor();
+          populateDetailFaskesSelect("tbDetailFaskesSelect", tbState.pelapor);
+          syncAdminDetailVisibility();
 
           tbState.initialized = true;
           $("tbGlobalLoading").hidden = true;
@@ -9724,7 +9610,6 @@
           renderTbDashboard();
           renderTbMonitoring();
           renderTbRekap();
-          renderTbMasterPelapor();
         }
       }
 
@@ -9756,25 +9641,6 @@
           renderTbDashboard();
           renderTbMonitoring();
           renderTbRekap();
-        }
-      }
-
-      async function refreshTbPelaporOnly() {
-        if (!tbState.session) return;
-        const btn = $("tbRefreshPelaporBtn");
-        btn.disabled = true;
-        try {
-          const res = await tbApiGet({ action: "pelapor" });
-          tbState.pelapor = Array.isArray(res) ? res : [];
-          populateTbCategoryDropdowns();
-          syncTbFormFaskesState();
-          renderTbMasterPelapor();
-          showToast("Daftar master pelapor TB diperbarui.");
-        } catch (err) {
-          if (!state.session) return;
-          showToast(err.message || "Gagal memperbarui master pelapor TB.");
-        } finally {
-          btn.disabled = false;
         }
       }
 
@@ -10350,65 +10216,6 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showToast("File CSV rekap TB diunduh.");
-      }
-
-      /* ================= RENDER: MASTER PELAPOR TB ================= */
-      function renderTbMasterPelapor() {
-        const container = $("tbMasterTableContainer");
-        const countEl = $("tbMasterCountInfo");
-        const all = tbState.pelapor;
-        const q = tbState.masterSearch.trim().toLowerCase();
-        const kat = tbState.masterKategori;
-
-        const filtered = all.filter((p) => {
-          if (kat && String(p.kategori || "") !== kat) return false;
-          if (q) {
-            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-
-        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
-
-        if (!all.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor TB</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server TB.</p></div>`;
-          return;
-        }
-        if (!filtered.length) {
-          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
-          return;
-        }
-
-        const rowsHtml = filtered
-          .map((p, idx) => {
-            const active = isPelaporActive(p);
-            return `
-              <tr>
-                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
-                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
-                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
-                <td>${esc(p.kategori || "-")}</td>
-                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
-              </tr>`;
-          })
-          .join("");
-
-        container.innerHTML = `
-          <div class="table-wrap">
-            <table class="data-table" style="min-width:600px">
-              <thead>
-                <tr>
-                  <th class="num">No</th>
-                  <th>ID Pelapor</th>
-                  <th>Nama Faskes</th>
-                  <th>Kategori</th>
-                  <th class="center">Status</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>`;
       }
 
       /* ================= INIT ================= */
