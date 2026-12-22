@@ -1899,6 +1899,54 @@
         font-size: 0.78rem;
       }
     }
+
+    /* ================= MODUL TB UI ================= */
+    .tb-percent-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--teal-soft);
+      margin-bottom: 16px;
+    }
+
+    .tb-percent-box.is-error {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+
+    .tb-percent-label {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    .tb-percent-box.is-error .tb-percent-label {
+      color: #B91C1C;
+    }
+
+    .tb-percent-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tb-percent-box.is-error .tb-percent-value {
+      color: #B91C1C;
+      font-size: 0.98rem;
+    }
+
+    .data-table-rekap tr.tb-row-pct td {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 700;
+      border-top: 2px solid var(--border-strong);
+    }
   </style>
 </head>
 <body>
@@ -1977,6 +2025,7 @@
           <button type="button" class="module-btn" data-module="skdr" aria-pressed="true">SKDR</button>
           <button type="button" class="module-btn" data-module="ptm" aria-pressed="false">PTM</button>
           <button type="button" class="module-btn" data-module="kia" aria-pressed="false">KIA</button>
+          <button type="button" class="module-btn" data-module="tb" aria-pressed="false">TB</button>
         </div>
 
         <div class="topbar-account">
@@ -2111,6 +2160,47 @@
           Master Pelapor
         </button>
         <button type="button" class="nav-tab kia-nav-tab" role="tab" data-kia-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          Panduan
+        </button>
+      </div>
+    </nav>
+
+    <nav id="navTb" class="nav-bar" aria-label="Menu Utama TB" hidden>
+      <div class="nav-inner" role="tablist">
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="dashboard" aria-selected="true" aria-controls="tb-tab-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard
+        </button>
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="form" aria-selected="false" aria-controls="tb-tab-form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/>
+          </svg>
+          Form TB
+        </button>
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="monitoring" aria-selected="false" aria-controls="tb-tab-monitoring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          Monitoring
+        </button>
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="rekap" aria-selected="false" aria-controls="tb-tab-rekap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+          </svg>
+          Rekap
+        </button>
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="master" aria-selected="false" aria-controls="tb-tab-master">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          Master Pelapor
+        </button>
+        <button type="button" class="nav-tab tb-nav-tab" role="tab" data-tb-tab="panduan" aria-selected="false" aria-controls="modulePanduan">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
           </svg>
@@ -3069,7 +3159,288 @@
         </section>
       </div> <!-- /#moduleKia -->
 
-      <!-- ================= PANDUAN (SHARED SKDR, PTM & KIA) ================= -->
+      <!-- ================= MODUL TB ================= -->
+      <div id="moduleTb" hidden>
+        <div id="tbGlobalLoading" class="panel" hidden>
+          <div class="state-box">
+            <div class="spinner spinner-lg" aria-hidden="true"></div>
+            <p class="state-title" id="tbGlobalLoadingText">Memuat modul TB...</p>
+            <p class="state-desc">Menghubungkan ke server TB dan mengambil daftar faskes serta periode bulan.</p>
+          </div>
+        </div>
+
+        <div id="tbGlobalError" class="alert alert-error" role="alert" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div style="flex:1">
+            <div id="tbGlobalErrorText"></div>
+            <button type="button" id="tbGlobalRetryBtn" class="btn btn-secondary" style="margin-top:10px;min-height:40px;padding:6px 14px;font-size:0.9rem;">Coba Lagi</button>
+          </div>
+        </div>
+
+        <!-- TB TAB 1: DASHBOARD -->
+        <section id="tb-tab-dashboard" role="tabpanel" aria-label="Dashboard TB">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard TB</h1>
+              <p class="page-subtitle">Ringkasan kelengkapan, ketepatan waktu, skrining TB, dan temuan terduga TB bulanan.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="tbDashMonthSelect">Bulan Pelaporan</label>
+                <select id="tbDashMonthSelect" class="select week-select js-tb-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-tb-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="tbDashMonthMeta" class="week-meta" hidden></div>
+          <div id="tbDashContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Ketentuan Pelaporan TB</h2>
+                <p class="panel-desc">Periode bulanan agregat per faskes dan batas ketepatan waktu.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="rules-list">
+                <li>Pelaporan TB dilakukan secara <strong>bulanan</strong> (agregat per faskes, satu laporan per bulan).</li>
+                <li>Batas <strong>TEPAT WAKTU</strong> adalah laporan pertama paling lambat <strong>tanggal 5 bulan berikutnya</strong>.</li>
+                <li>Tidak ada tombol nihil terpisah: bila tidak ada kegiatan, isi <strong>0</strong> dan <strong>0</strong> lalu simpan — statusnya tetap <strong>LENGKAP</strong>.</li>
+                <li>Menyimpan ulang pada bulan yang sama akan <strong>memperbarui angka lama</strong> tanpa menambah baris baru. Ketepatan waktu tetap dihitung dari laporan pertama.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TB TAB 2: FORM TB -->
+        <section id="tb-tab-form" role="tabpanel" aria-label="Form TB" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Form Laporan TB</h1>
+              <p class="page-subtitle">Isi rekap bulanan skrining TB dan terduga TB yang ditemukan per fasilitas kesehatan.</p>
+            </div>
+          </div>
+
+          <div id="tbFormResultBanner" hidden></div>
+
+          <form id="tbReportForm" class="panel" novalidate>
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Identitas &amp; Angka Laporan TB</h2>
+                <p class="panel-desc">Pilih bulan, kategori, dan nama faskes terlebih dahulu untuk memuat status laporan bulan terpilih.</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="tbFormLockNotice" class="alert alert-info" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span id="tbFormLockNoticeText"></span>
+              </div>
+
+              <div class="form-grid-top" style="margin-bottom:18px">
+                <div class="field" style="margin-bottom:0">
+                  <label for="tbFormMonthSelect">Bulan Pelaporan <span style="color:var(--red-bar)">*</span></label>
+                  <select id="tbFormMonthSelect" class="select js-tb-month-select" required></select>
+                  <span id="tbFormMonthHint" class="field-hint"></span>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="tbFormKategoriSelect">Kategori Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="tbFormKategoriSelect" class="select" required>
+                    <option value="">-- Pilih Kategori --</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="tbFormFaskesSelect">Nama Faskes <span style="color:var(--red-bar)">*</span></label>
+                  <select id="tbFormFaskesSelect" class="select" required>
+                    <option value="">-- Pilih Kategori Terlebih Dahulu --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="tbExistingLoading" class="alert alert-info" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span>Memeriksa laporan TB bulan ini...</span>
+              </div>
+
+              <div id="tbExistingNotice" class="alert alert-info" role="status" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                <span id="tbExistingNoticeText">Sudah lapor bulan ini, menyimpan lagi akan memperbarui angka</span>
+              </div>
+
+              <div id="tbFormErrorAlert" class="alert alert-error" role="alert" hidden>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="tbFormErrorAlertText"></span>
+              </div>
+
+              <div class="kia-form-grid" style="margin-bottom:16px">
+                <div class="field" style="margin-bottom:0">
+                  <label for="tbJumlahDiscreening">1. Jumlah penderita yang discreening TB <span style="color:var(--red-bar)">*</span></label>
+                  <input id="tbJumlahDiscreening" name="jumlah_discreening" type="number" inputmode="numeric" min="0" step="1" class="input" placeholder="Isi 0 bila tidak ada kegiatan" required />
+                  <span class="field-hint">Minimal 0 (angka bulat).</span>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="tbJumlahTerduga">2. Jumlah terduga TB yang ditemukan <span style="color:var(--red-bar)">*</span></label>
+                  <input id="tbJumlahTerduga" name="jumlah_terduga" type="number" inputmode="numeric" min="0" step="1" class="input" placeholder="Isi 0 bila tidak ada temuan" required />
+                  <span class="field-hint">Tidak boleh lebih besar dari jumlah discreening.</span>
+                </div>
+              </div>
+
+              <div id="tbPercentBox" class="tb-percent-box" aria-live="polite">
+                <span class="tb-percent-label">% terduga dari yang discreening</span>
+                <span id="tbPercentValue" class="tb-percent-value">-</span>
+              </div>
+
+              <div class="field">
+                <label for="tbKeterangan">Keterangan (opsional)</label>
+                <input id="tbKeterangan" name="keterangan" type="text" class="input" placeholder="Catatan tambahan bila ada" />
+              </div>
+
+              <div class="kia-form-actions">
+                <button type="submit" id="tbSaveBtn" class="btn btn-primary">
+                  <span id="tbSaveSpinner" class="spinner" hidden aria-hidden="true"></span>
+                  <span id="tbSaveText">Simpan Laporan TB</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- TB TAB 3: MONITORING -->
+        <section id="tb-tab-monitoring" role="tabpanel" aria-label="Monitoring TB" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Monitoring TB</h1>
+              <p class="page-subtitle">Status kelengkapan, ketepatan waktu, skrining, dan terduga TB seluruh faskes jejaring.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="tbMonMonthSelect">Bulan Pelaporan</label>
+                <select id="tbMonMonthSelect" class="select week-select js-tb-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-tb-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+            </div>
+          </div>
+
+          <div id="tbMonMonthMeta" class="week-meta" hidden></div>
+          <div id="tbMonSummaryContent"></div>
+
+          <div class="panel panel-gap">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Daftar Status Laporan TB per Faskes</h2>
+                <p class="panel-desc">Saring berdasarkan nama fasilitas kesehatan, kategori, atau status laporan.</p>
+              </div>
+            </div>
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="tbMonSearchInput" type="search" class="input" placeholder="Cari nama faskes..." aria-label="Cari nama faskes TB" />
+                <select id="tbMonKategoriFilter" class="select" aria-label="Filter kategori TB">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div class="segmented" role="group" aria-label="Filter status TB">
+                <button type="button" class="seg-btn" data-tb-status-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" class="seg-btn" data-tb-status-filter="lengkap" aria-pressed="false">Lengkap</button>
+                <button type="button" class="seg-btn" data-tb-status-filter="belum" aria-pressed="false">Tidak Lengkap</button>
+                <button type="button" class="seg-btn" data-tb-status-filter="tepat" aria-pressed="false">Tepat Waktu</button>
+                <button type="button" class="seg-btn" data-tb-status-filter="telat" aria-pressed="false">Tidak Tepat Waktu</button>
+              </div>
+            </div>
+            <div id="tbMonTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- TB TAB 4: REKAP -->
+        <section id="tb-tab-rekap" role="tabpanel" aria-label="Rekap TB" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Rekap Laporan TB</h1>
+              <p class="page-subtitle">Agregat bulanan jumlah discreening TB, terduga TB ditemukan, dan persentase terduga per kategori faskes.</p>
+            </div>
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <label class="toolbar-label" for="tbRekapMonthSelect">Bulan Pelaporan</label>
+                <select id="tbRekapMonthSelect" class="select week-select js-tb-month-select"></select>
+              </div>
+              <button type="button" class="btn btn-secondary js-tb-refresh-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang
+              </button>
+              <button type="button" id="tbDownloadCsvBtn" class="btn btn-primary" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Unduh CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="tbRekapMonthMeta" class="week-meta" hidden></div>
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Tabel Rekap TB</h2>
+                <p class="panel-desc">Jumlah discreening TB, jumlah terduga TB ditemukan, dan persentase terduga per kategori faskes.</p>
+              </div>
+            </div>
+            <div id="tbRekapTableContainer"></div>
+          </div>
+        </section>
+
+        <!-- TB TAB 5: MASTER PELAPOR -->
+        <section id="tb-tab-master" role="tabpanel" aria-label="Master Pelapor TB" hidden>
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Master Pelapor TB</h1>
+              <p class="page-subtitle">Daftar seluruh fasilitas kesehatan jejaring yang terdaftar pada modul TB.</p>
+            </div>
+            <div class="toolbar">
+              <button type="button" id="tbRefreshPelaporBtn" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>
+                </svg>
+                Muat Ulang Daftar
+              </button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="filter-bar">
+              <div class="filter-inputs">
+                <input id="tbMasterSearchInput" type="search" class="input" placeholder="Cari faskes, ID, atau kategori..." aria-label="Cari pelapor TB" />
+                <select id="tbMasterKategoriFilter" class="select" aria-label="Filter kategori master pelapor TB">
+                  <option value="">Semua Kategori</option>
+                </select>
+              </div>
+              <div id="tbMasterCountInfo" style="font-size:0.92rem;color:var(--text-secondary);white-space:nowrap"></div>
+            </div>
+            <div id="tbMasterTableContainer"></div>
+          </div>
+        </section>
+      </div> <!-- /#moduleTb -->
+
+      <!-- ================= PANDUAN (SHARED SKDR, PTM, KIA & TB) ================= -->
       <section id="modulePanduan" role="tabpanel" aria-label="Panduan Pelaporan Jejaring" hidden>
         <div class="page-header">
           <div>
@@ -3305,6 +3676,34 @@
               </ol>
             </div>
           </details>
+
+          <!-- 9. Laporan TB (Bulanan) -->
+          <details class="guide-item">
+            <summary class="guide-summary">
+              <span class="guide-summary-left">
+                <span class="guide-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/>
+                  </svg>
+                </span>
+                <span class="guide-title">9. Laporan TB (Bulanan)</span>
+              </span>
+              <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </summary>
+            <div class="guide-body">
+              <ol class="guide-steps">
+                <li><span class="guide-num">1</span><span>Pilih modul <strong>TB</strong> di bagian atas, lalu buka menu <strong>Form TB</strong>.</span></li>
+                <li><span class="guide-num">2</span><span>Pilih Bulan Laporan, Kategori, dan Nama Faskes Anda.</span></li>
+                <li><span class="guide-num">3</span><span>Isi 2 angka wajib: <strong>jumlah penderita yang discreening TB</strong> dan <strong>jumlah terduga TB yang ditemukan</strong>. Persentase terduga dihitung otomatis.</span></li>
+                <li><span class="guide-num">4</span><span>Bila tidak ada kegiatan pada bulan tersebut, isi angka <strong>0</strong> dan <strong>0</strong> lalu klik <strong>Simpan Laporan TB</strong>. Status tetap dihitung <strong class="hl-batas">LENGKAP</strong>.</span></li>
+                <li><span class="guide-num">5</span><span>Jumlah terduga TB <strong class="hl-wajib">tidak boleh lebih besar</strong> dari jumlah yang discreening.</span></li>
+                <li><span class="guide-num">6</span><span>Simpan ulang di bulan yang sama akan <strong>memperbarui angka lama</strong>, bukan menambah baris baru.</span></li>
+                <li><span class="guide-num">7</span><span>Batas <strong class="hl-batas">TEPAT WAKTU</strong> laporan TB paling lambat <strong class="hl-batas">tanggal 5 bulan berikutnya</strong>. Ketepatan waktu dihitung dari laporan pertama.</span></li>
+              </ol>
+            </div>
+          </details>
         </div>
 
         <div class="guide-contact">
@@ -3376,14 +3775,18 @@
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvnVHQHSiu8Df9NytyUjFUqA_YNvSxxMHgYvGTwFAefghkua2ZTV_OT3HEh6YfTsh_/exec";
       const SCRIPT_URL_PTM = "https://script.google.com/macros/s/AKfycby_AIrQbSiVfIWHhXfWTbhbRYYUGSeQuzzvOfeYuIIuGyts6AyWPMMdZYt3OMoSwFcS/exec";
       const SCRIPT_URL_KIA = "https://script.google.com/macros/s/AKfycbyhUUm_X_KKrd30jWa8pnncz020zCnW5HXNCx9WuuLy14SMzNQTph7bpp1naW0JoVBIug/exec";
+      const SCRIPT_URL_TB = "https://script.google.com/macros/s/AKfycbyv-whgUMR6ECIriL-xDnga6G7Omhv_FPLgaYSNdVc9E4U2Q5uu_iVejU_KKd23E5hlzg/exec";
       const SESSION_KEY = "skdr_sananwetan_session_v1";
       const TOKEN_SKDR_KEY = "token_skdr";
       const TOKEN_PTM_KEY = "token_ptm";
       const TOKEN_KIA_KEY = "token_kia";
+      const TOKEN_TB_KEY = "token_tb";
       const PTM_SESSION_KEY = "ptm_session_v1";
       const KIA_SESSION_KEY = "kia_session_v1";
+      const TB_SESSION_KEY = "tb_session_v1";
       const PTM_CRED_TEMP_KEY = "skdr_ptm_cred_temp";
       const KIA_CRED_TEMP_KEY = "skdr_kia_cred_temp";
+      const TB_CRED_TEMP_KEY = "skdr_tb_cred_temp";
       const PTM_BATCH_SIZE = 100;
       const PTM_COL_COUNT = 80;
       const DEFAULT_CATEGORIES = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
@@ -3557,6 +3960,19 @@
         return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
       }
 
+      const FUTURE_PERIOD_MSG = "Tidak bisa melapor untuk periode yang belum terjadi.";
+
+      function isMonthBeyondCurrent(monthObj) {
+        if (!monthObj) return false;
+        const parts = getTodayJakarta().split("-");
+        const curYear = Number(parts[0]);
+        const curMonth = Number(parts[1]);
+        const y = Number(monthObj.tahun);
+        const m = Number(monthObj.bulan_ke);
+        if (!Number.isFinite(y) || !Number.isFinite(m)) return false;
+        return y > curYear || (y === curYear && m > curMonth);
+      }
+
       function weekKeyOf(w) {
         return `${w.tahun}-${w.minggu_ke}`;
       }
@@ -3704,8 +4120,12 @@
         sessionStorage.removeItem(TOKEN_KIA_KEY);
         sessionStorage.removeItem(KIA_SESSION_KEY);
         sessionStorage.removeItem(KIA_CRED_TEMP_KEY);
+        sessionStorage.removeItem(TOKEN_TB_KEY);
+        sessionStorage.removeItem(TB_SESSION_KEY);
+        sessionStorage.removeItem(TB_CRED_TEMP_KEY);
         resetPtmState();
         resetKiaState();
+        resetTbState();
       }
 
       function showLoginError(message) {
@@ -3872,6 +4292,7 @@
           saveSession(data);
           sessionStorage.setItem(PTM_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
           sessionStorage.setItem(KIA_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
+          sessionStorage.setItem(TB_CRED_TEMP_KEY, JSON.stringify({ username: username, password: password }));
           $("loginPassword").value = "";
           resetPasswordVisibility();
           await enterApp();
@@ -4011,9 +4432,15 @@
       }
 
       /* ================= POPULATE DROPDOWNS ================= */
+      function getSelectedSkdrFormWeek() {
+        const sel = $("formWeekSelect");
+        const key = (sel && sel.value) ? sel.value : state.selectedWeekKey;
+        return state.minggu.find((w) => weekKeyOf(w) === key) || null;
+      }
+
       function populateWeekDropdowns() {
         const selects = document.querySelectorAll(".js-week-select");
-        const optionsHtml = state.minggu.length
+        const viewOptionsHtml = state.minggu.length
           ? state.minggu
               .map((w) => {
                 const key = weekKeyOf(w);
@@ -4023,9 +4450,32 @@
               .join("")
           : `<option value="">-- Tidak ada data minggu --</option>`;
 
+        const formOptionsHtml = state.minggu.length
+          ? state.minggu
+              .map((w) => {
+                const key = weekKeyOf(w);
+                const text = w.label || `Minggu ${w.minggu_ke} - ${w.tahun}`;
+                const isFuture = isWeekBeyondCurrent(w);
+                return `<option value="${esc(key)}"${isFuture ? " disabled" : ""}>${esc(isFuture ? text + " (belum bisa dilaporkan)" : text)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data minggu --</option>`;
+
+        const fallbackValidWeek = findCurrentRunningWeek() || [...state.minggu].reverse().find((w) => !isWeekBeyondCurrent(w)) || null;
+
         for (const sel of selects) {
-          sel.innerHTML = optionsHtml;
-          if (state.selectedWeekKey) {
+          const isFormSel = sel.id === "formWeekSelect";
+          sel.innerHTML = isFormSel ? formOptionsHtml : viewOptionsHtml;
+          if (isFormSel) {
+            const currentObj = state.minggu.find((w) => weekKeyOf(w) === state.selectedWeekKey);
+            if (currentObj && !isWeekBeyondCurrent(currentObj)) {
+              sel.value = state.selectedWeekKey;
+            } else if (fallbackValidWeek) {
+              sel.value = weekKeyOf(fallbackValidWeek);
+            } else {
+              sel.value = "";
+            }
+          } else if (state.selectedWeekKey) {
             sel.value = state.selectedWeekKey;
           }
         }
@@ -4081,7 +4531,10 @@
           el.innerHTML = html;
           el.hidden = false;
         }
-        $("formWeekHint").textContent = `Periode ${week.tgl_mulai || "-"} s.d. ${week.tgl_selesai || "-"} · Batas tepat waktu ${week.batas_tepat_waktu || "-"}`;
+        const formWeek = getSelectedSkdrFormWeek();
+        $("formWeekHint").textContent = formWeek
+          ? `Periode ${formWeek.tgl_mulai || "-"} s.d. ${formWeek.tgl_selesai || "-"} · Batas tepat waktu ${formWeek.batas_tepat_waktu || "-"}`
+          : "";
         updateFormWeekGuard();
       }
 
@@ -4110,7 +4563,7 @@
       }
 
       function updateFormWeekGuard() {
-        const week = getSelectedWeek();
+        const week = getSelectedSkdrFormWeek();
         const isFuture = isWeekBeyondCurrent(week);
         const notice = $("formFutureWeekNotice");
         const noticeText = $("formFutureWeekNoticeText");
@@ -4163,6 +4616,7 @@
         $("moduleSkdr").hidden = isPanduan;
         $("modulePtm").hidden = true;
         if ($("moduleKia")) $("moduleKia").hidden = true;
+        if ($("moduleTb")) $("moduleTb").hidden = true;
         if (!isPanduan) {
           const panelMap = {
             dashboard: "tab-dashboard",
@@ -5025,7 +5479,7 @@
           return;
         }
 
-        const week = getSelectedWeek();
+        const week = getSelectedSkdrFormWeek();
         if (!week) {
           showFormError("Silakan pilih minggu epidemiologi terlebih dahulu.");
           return;
@@ -5033,7 +5487,7 @@
 
         if (isWeekBeyondCurrent(week)) {
           updateFormWeekGuard();
-          showFormError("Minggu epidemiologi yang dipilih melebihi minggu berjalan. Silakan betulkan minggu epidemiologi terlebih dahulu.");
+          showFormError(FUTURE_PERIOD_MSG);
           $("formWeekSelect").focus();
           return;
         }
@@ -5145,18 +5599,29 @@
           });
         }
 
-        // Synced week selectors
+        // Synced week selectors (Form dropdown stays locked from future weeks)
         for (const sel of document.querySelectorAll(".js-week-select")) {
           sel.addEventListener("change", (e) => {
             const val = e.target.value;
+            const isFormSel = e.target.id === "formWeekSelect";
+            const chosenWeek = state.minggu.find((w) => weekKeyOf(w) === val) || null;
+            const chosenIsFuture = isWeekBeyondCurrent(chosenWeek);
+
+            if (isFormSel && chosenIsFuture) {
+              showFormError(FUTURE_PERIOD_MSG);
+              showToast(FUTURE_PERIOD_MSG);
+              updateFormWeekGuard();
+              return;
+            }
+
             state.selectedWeekKey = val;
             for (const other of document.querySelectorAll(".js-week-select")) {
-              if (other !== e.target) other.value = val;
+              if (other === e.target) continue;
+              if (other.id === "formWeekSelect" && chosenIsFuture) continue;
+              other.value = val;
             }
-            resetSkdrForm({ resetFaskes: false, hideResult: true });
-            const chosenWeek = getSelectedWeek();
-            if (isWeekBeyondCurrent(chosenWeek) && state.activeTab === "form") {
-              showToast("Minggu epidemiologi melebihi minggu berjalan. Silakan betulkan minggu epidemiologi.");
+            if (!chosenIsFuture) {
+              resetSkdrForm({ resetFaskes: false, hideResult: true });
             }
             loadWeekData();
           });
@@ -5263,13 +5728,25 @@
           initPtmModule(true);
         });
 
-        // PTM synced month selectors
+        // PTM synced month selectors (Upload dropdown stays locked from future months)
         for (const sel of document.querySelectorAll(".js-ptm-month-select")) {
           sel.addEventListener("change", (e) => {
             const val = e.target.value;
+            const isFormSel = e.target.id === "ptmUploadMonthSelect";
+            const chosenMonth = ptmState.bulan.find((m) => ptmMonthKeyOf(m) === val) || null;
+            const chosenIsFuture = isMonthBeyondCurrent(chosenMonth);
+
+            if (isFormSel && chosenIsFuture) {
+              showPtmUploadError(FUTURE_PERIOD_MSG);
+              showToast(FUTURE_PERIOD_MSG);
+              return;
+            }
+
             ptmState.selectedMonthKey = val;
             for (const other of document.querySelectorAll(".js-ptm-month-select")) {
-              if (other !== e.target) other.value = val;
+              if (other === e.target) continue;
+              if (other.id === "ptmUploadMonthSelect" && chosenIsFuture) continue;
+              other.value = val;
             }
             updatePtmMonthMetaBanners();
             loadPtmMonthData();
@@ -5402,18 +5879,32 @@
           initKiaModule(true);
         });
 
-        // KIA synced month selectors
+        // KIA synced month selectors (Form dropdown stays locked from future months)
         for (const sel of document.querySelectorAll(".js-kia-month-select")) {
           sel.addEventListener("change", (e) => {
             const val = e.target.value;
+            const isFormSel = e.target.id === "kiaFormMonthSelect";
+            const chosenMonth = kiaState.bulan.find((m) => kiaMonthKeyOf(m) === val) || null;
+            const chosenIsFuture = isMonthBeyondCurrent(chosenMonth);
+
+            if (isFormSel && chosenIsFuture) {
+              showKiaFormError(FUTURE_PERIOD_MSG);
+              showToast(FUTURE_PERIOD_MSG);
+              return;
+            }
+
             kiaState.selectedMonthKey = val;
             for (const other of document.querySelectorAll(".js-kia-month-select")) {
-              if (other !== e.target) other.value = val;
+              if (other === e.target) continue;
+              if (other.id === "kiaFormMonthSelect" && chosenIsFuture) continue;
+              other.value = val;
             }
             hideKiaNihilAlert();
             updateKiaMonthMetaBanners();
             loadKiaMonthData();
-            loadKiaDaftar();
+            if (!chosenIsFuture || isFormSel) {
+              loadKiaDaftar();
+            }
           });
         }
 
@@ -5501,6 +5992,113 @@
           kiaState.masterKategori = e.target.value;
           renderKiaMasterPelapor();
         });
+
+        // TB tabs
+        for (const btn of document.querySelectorAll(".tb-nav-tab")) {
+          btn.addEventListener("click", () => {
+            switchTbTab(btn.getAttribute("data-tb-tab"));
+          });
+        }
+
+        // TB retry
+        $("tbGlobalRetryBtn").addEventListener("click", () => {
+          initTbModule(true);
+        });
+
+        // TB synced month selectors (Form dropdown stays locked from future months)
+        for (const sel of document.querySelectorAll(".js-tb-month-select")) {
+          sel.addEventListener("change", (e) => {
+            const val = e.target.value;
+            const isFormSel = e.target.id === "tbFormMonthSelect";
+            const chosenMonth = tbState.bulan.find((m) => tbMonthKeyOf(m) === val) || null;
+            const chosenIsFuture = isMonthBeyondCurrent(chosenMonth);
+
+            if (isFormSel && chosenIsFuture) {
+              showTbFormError(FUTURE_PERIOD_MSG);
+              showToast(FUTURE_PERIOD_MSG);
+              return;
+            }
+
+            tbState.selectedMonthKey = val;
+            for (const other of document.querySelectorAll(".js-tb-month-select")) {
+              if (other === e.target) continue;
+              if (other.id === "tbFormMonthSelect" && chosenIsFuture) continue;
+              other.value = val;
+            }
+            if (!chosenIsFuture || isFormSel) {
+              hideTbFormResultBanner();
+              hideTbFormError();
+            }
+            updateTbMonthMetaBanners();
+            loadTbMonthData();
+            if (!chosenIsFuture || isFormSel) {
+              loadTbExistingReport();
+            }
+          });
+        }
+
+        // TB refresh buttons
+        for (const btn of document.querySelectorAll(".js-tb-refresh-btn")) {
+          btn.addEventListener("click", () => {
+            loadTbMonthData();
+            loadTbExistingReport();
+          });
+        }
+
+        // TB Form identitas & live % calculation
+        $("tbFormKategoriSelect").addEventListener("change", (e) => {
+          populateTbFormFaskesByKategori(e.target.value, "");
+          hideTbFormResultBanner();
+          hideTbFormError();
+          loadTbExistingReport();
+        });
+        $("tbFormFaskesSelect").addEventListener("change", () => {
+          hideTbFormResultBanner();
+          hideTbFormError();
+          loadTbExistingReport();
+        });
+        $("tbJumlahDiscreening").addEventListener("input", () => {
+          hideTbFormError();
+          updateTbLivePercent();
+        });
+        $("tbJumlahTerduga").addEventListener("input", () => {
+          hideTbFormError();
+          updateTbLivePercent();
+        });
+        $("tbReportForm").addEventListener("submit", handleTbSaveSubmit);
+
+        // TB Monitoring filters
+        $("tbMonSearchInput").addEventListener("input", (e) => {
+          tbState.monSearch = e.target.value;
+          renderTbMonitoring();
+        });
+        $("tbMonKategoriFilter").addEventListener("change", (e) => {
+          tbState.monKategori = e.target.value;
+          renderTbMonitoring();
+        });
+        for (const btn of document.querySelectorAll("[data-tb-status-filter]")) {
+          btn.addEventListener("click", () => {
+            tbState.monStatusFilter = btn.getAttribute("data-tb-status-filter");
+            for (const b of document.querySelectorAll("[data-tb-status-filter]")) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+            renderTbMonitoring();
+          });
+        }
+
+        // TB Rekap CSV
+        $("tbDownloadCsvBtn").addEventListener("click", downloadTbRekapCsv);
+
+        // TB Master Pelapor
+        $("tbRefreshPelaporBtn").addEventListener("click", refreshTbPelaporOnly);
+        $("tbMasterSearchInput").addEventListener("input", (e) => {
+          tbState.masterSearch = e.target.value;
+          renderTbMasterPelapor();
+        });
+        $("tbMasterKategoriFilter").addEventListener("change", (e) => {
+          tbState.masterKategori = e.target.value;
+          renderTbMasterPelapor();
+        });
       }
 
       /* ================= MODUL PTM LOGIC ================= */
@@ -5573,9 +6171,20 @@
           return;
         }
 
-        const month = getSelectedPtmMonth();
+        const month = getSelectedPtmUploadMonth();
         const kategori = $("ptmUploadKategoriSelect").value.trim();
         const idPelapor = $("ptmUploadFaskesSelect").value.trim();
+
+        if (!month) {
+          showPtmNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
+          $("ptmUploadMonthSelect").focus();
+          return;
+        }
+        if (isMonthBeyondCurrent(month)) {
+          showPtmNihilAlert("error", FUTURE_PERIOD_MSG);
+          $("ptmUploadMonthSelect").focus();
+          return;
+        }
 
         if (!idPelapor) {
           showPtmNihilAlert("error", "Pilih nama faskes dulu");
@@ -5584,12 +6193,6 @@
           } else {
             $("ptmUploadFaskesSelect").focus();
           }
-          return;
-        }
-
-        if (!month) {
-          showPtmNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
-          $("ptmUploadMonthSelect").focus();
           return;
         }
 
@@ -5619,6 +6222,10 @@
         if (!pendingPtmNihilPayload || ptmState.submittingNihil) return;
         const payload = pendingPtmNihilPayload;
         closePtmNihilModal();
+        if (isMonthBeyondCurrent({ tahun: payload.tahun, bulan_ke: payload.bulan_ke })) {
+          showPtmNihilAlert("error", FUTURE_PERIOD_MSG);
+          return;
+        }
 
         const btn = $("ptmLaporNihilBtn");
         ptmState.submittingNihil = true;
@@ -5654,7 +6261,7 @@
       }
 
       function switchModule(mod) {
-        const target = mod === "ptm" ? "ptm" : (mod === "kia" ? "kia" : "skdr");
+        const target = mod === "ptm" ? "ptm" : (mod === "kia" ? "kia" : (mod === "tb" ? "tb" : "skdr"));
         state.activeModule = target;
 
         for (const btn of document.querySelectorAll(".module-btn")) {
@@ -5663,9 +6270,11 @@
 
         const isPtm = target === "ptm";
         const isKia = target === "kia";
-        $("navSkdr").hidden = isPtm || isKia;
+        const isTb = target === "tb";
+        $("navSkdr").hidden = isPtm || isKia || isTb;
         $("navPtm").hidden = !isPtm;
         if ($("navKia")) $("navKia").hidden = !isKia;
+        if ($("navTb")) $("navTb").hidden = !isTb;
 
         if (isPtm) {
           switchPtmTab(ptmState.activeTab || "dashboard");
@@ -5676,6 +6285,11 @@
           switchKiaTab(kiaState.activeTab || "dashboard");
           if (!kiaState.initialized) {
             initKiaModule(false);
+          }
+        } else if (isTb) {
+          switchTbTab(tbState.activeTab || "dashboard");
+          if (!tbState.initialized) {
+            initTbModule(false);
           }
         } else {
           switchTab(state.activeTab || "dashboard");
@@ -5693,6 +6307,7 @@
         $("modulePtm").hidden = isPanduan;
         $("moduleSkdr").hidden = true;
         if ($("moduleKia")) $("moduleKia").hidden = true;
+        if ($("moduleTb")) $("moduleTb").hidden = true;
         if (!isPanduan) {
           const map = {
             dashboard: "ptm-tab-dashboard",
@@ -5866,8 +6481,14 @@
         return Array.from(set);
       }
 
+      function getSelectedPtmUploadMonth() {
+        const sel = $("ptmUploadMonthSelect");
+        const key = (sel && sel.value) ? sel.value : ptmState.selectedMonthKey;
+        return ptmState.bulan.find((m) => ptmMonthKeyOf(m) === key) || null;
+      }
+
       function populatePtmMonthDropdowns() {
-        const html = ptmState.bulan.length
+        const viewHtml = ptmState.bulan.length
           ? ptmState.bulan
               .map((m) => {
                 const key = ptmMonthKeyOf(m);
@@ -5877,9 +6498,34 @@
               .join("")
           : `<option value="">-- Tidak ada data bulan --</option>`;
 
+        const formHtml = ptmState.bulan.length
+          ? ptmState.bulan
+              .map((m) => {
+                const key = ptmMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                const isFuture = isMonthBeyondCurrent(m);
+                return `<option value="${esc(key)}"${isFuture ? " disabled" : ""}>${esc(isFuture ? lbl + " (belum bisa dilaporkan)" : lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        const fallbackValid = findDefaultPtmMonth(ptmState.bulan.filter((m) => !isMonthBeyondCurrent(m)));
+
         for (const sel of document.querySelectorAll(".js-ptm-month-select")) {
-          sel.innerHTML = html;
-          if (ptmState.selectedMonthKey) sel.value = ptmState.selectedMonthKey;
+          const isFormSel = sel.id === "ptmUploadMonthSelect";
+          sel.innerHTML = isFormSel ? formHtml : viewHtml;
+          if (isFormSel) {
+            const cur = ptmState.bulan.find((m) => ptmMonthKeyOf(m) === ptmState.selectedMonthKey);
+            if (cur && !isMonthBeyondCurrent(cur)) {
+              sel.value = ptmState.selectedMonthKey;
+            } else if (fallbackValid) {
+              sel.value = ptmMonthKeyOf(fallbackValid);
+            } else {
+              sel.value = "";
+            }
+          } else if (ptmState.selectedMonthKey) {
+            sel.value = ptmState.selectedMonthKey;
+          }
         }
         updatePtmMonthMetaBanners();
       }
@@ -5929,7 +6575,10 @@
           el.innerHTML = html;
           el.hidden = false;
         }
-        $("ptmUploadMonthHint").textContent = `Periode ${m.tgl_mulai || "-"} s.d. ${m.tgl_selesai || "-"} · Batas tepat waktu ${m.batas_tepat_waktu || "-"}`;
+        const upM = getSelectedPtmUploadMonth();
+        $("ptmUploadMonthHint").textContent = upM
+          ? `Periode ${upM.tgl_mulai || "-"} s.d. ${upM.tgl_selesai || "-"} · Batas tepat waktu ${upM.batas_tepat_waktu || "-"}`
+          : "";
         updatePtmSendButtonState();
       }
 
@@ -6222,7 +6871,7 @@
         if (!btn || !info) return;
         const validCount = ptmState.parsedRows.filter((r) => r.valid).length;
         const invalidCount = ptmState.parsedRows.length - validCount;
-        const hasMonth = Boolean(getSelectedPtmMonth());
+        const hasMonth = Boolean(getSelectedPtmUploadMonth());
         const hasKat = Boolean($("ptmUploadKategoriSelect") && $("ptmUploadKategoriSelect").value.trim());
         const hasFaskes = Boolean($("ptmUploadFaskesSelect") && $("ptmUploadFaskesSelect").value.trim());
 
@@ -6493,11 +7142,16 @@
           return;
         }
 
-        const month = getSelectedPtmMonth();
+        const month = getSelectedPtmUploadMonth();
         const kategori = $("ptmUploadKategoriSelect").value.trim();
         const idPelapor = $("ptmUploadFaskesSelect").value.trim();
         if (!month) {
           showPtmUploadError("Silakan pilih bulan pelaporan terlebih dahulu.");
+          return;
+        }
+        if (isMonthBeyondCurrent(month)) {
+          showPtmUploadError(FUTURE_PERIOD_MSG);
+          $("ptmUploadMonthSelect").focus();
           return;
         }
         if (!kategori || !idPelapor) {
@@ -7015,6 +7669,7 @@
         $("moduleKia").hidden = isPanduan;
         $("moduleSkdr").hidden = true;
         $("modulePtm").hidden = true;
+        if ($("moduleTb")) $("moduleTb").hidden = true;
         if (!isPanduan) {
           const map = {
             dashboard: "kia-tab-dashboard",
@@ -7218,8 +7873,14 @@
         return Array.from(set).filter(Boolean);
       }
 
+      function getSelectedKiaFormMonth() {
+        const sel = $("kiaFormMonthSelect");
+        const key = (sel && sel.value) ? sel.value : kiaState.selectedMonthKey;
+        return kiaState.bulan.find((m) => kiaMonthKeyOf(m) === key) || null;
+      }
+
       function populateKiaMonthDropdowns() {
-        const html = kiaState.bulan.length
+        const viewHtml = kiaState.bulan.length
           ? kiaState.bulan
               .map((m) => {
                 const key = kiaMonthKeyOf(m);
@@ -7229,9 +7890,34 @@
               .join("")
           : `<option value="">-- Tidak ada data bulan --</option>`;
 
+        const formHtml = kiaState.bulan.length
+          ? kiaState.bulan
+              .map((m) => {
+                const key = kiaMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                const isFuture = isMonthBeyondCurrent(m);
+                return `<option value="${esc(key)}"${isFuture ? " disabled" : ""}>${esc(isFuture ? lbl + " (belum bisa dilaporkan)" : lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        const fallbackValid = findDefaultKiaMonth(kiaState.bulan.filter((m) => !isMonthBeyondCurrent(m)));
+
         for (const sel of document.querySelectorAll(".js-kia-month-select")) {
-          sel.innerHTML = html;
-          if (kiaState.selectedMonthKey) sel.value = kiaState.selectedMonthKey;
+          const isFormSel = sel.id === "kiaFormMonthSelect";
+          sel.innerHTML = isFormSel ? formHtml : viewHtml;
+          if (isFormSel) {
+            const cur = kiaState.bulan.find((m) => kiaMonthKeyOf(m) === kiaState.selectedMonthKey);
+            if (cur && !isMonthBeyondCurrent(cur)) {
+              sel.value = kiaState.selectedMonthKey;
+            } else if (fallbackValid) {
+              sel.value = kiaMonthKeyOf(fallbackValid);
+            } else {
+              sel.value = "";
+            }
+          } else if (kiaState.selectedMonthKey) {
+            sel.value = kiaState.selectedMonthKey;
+          }
         }
         updateKiaMonthMetaBanners();
       }
@@ -7280,7 +7966,10 @@
           el.hidden = false;
         }
         if ($("kiaFormMonthHint")) {
-          $("kiaFormMonthHint").textContent = `Batas tepat waktu: ${m.batas_tepat_waktu || "tanggal 5 bulan berikutnya"}`;
+          const fm = getSelectedKiaFormMonth();
+          $("kiaFormMonthHint").textContent = fm
+            ? `Batas tepat waktu: ${fm.batas_tepat_waktu || "tanggal 5 bulan berikutnya"}`
+            : "";
         }
       }
 
@@ -7445,7 +8134,7 @@
       }
 
       async function loadKiaDaftar() {
-        const m = getSelectedKiaMonth();
+        const m = getSelectedKiaFormMonth();
         const idPelapor = $("kiaFormFaskesSelect") ? $("kiaFormFaskesSelect").value.trim() : "";
         if (!m || !idPelapor || !kiaState.session) {
           kiaState.daftar = [];
@@ -7610,7 +8299,7 @@
               </div>
               <div class="field" style="margin-bottom:0">
                 <label for="kiaField_tgl_persalinan">Tanggal Persalinan <span style="color:var(--red-bar)">*</span></label>
-                <input id="kiaField_tgl_persalinan" name="tgl_persalinan" type="date" class="input" required />
+                <input id="kiaField_tgl_persalinan" name="tgl_persalinan" type="date" max="${esc(getTodayJakarta())}" class="input" required />
               </div>
               <div class="field" style="margin-bottom:0">
                 <label for="kiaField_tempat_persalinan">Tempat Persalinan</label>
@@ -7703,12 +8392,17 @@
           return;
         }
 
-        const month = getSelectedKiaMonth();
+        const month = getSelectedKiaFormMonth();
         const kategori = $("kiaFormKategoriSelect").value.trim();
         const idPelapor = $("kiaFormFaskesSelect").value.trim();
 
         if (!month) {
           showKiaFormError("Pilih bulan pelaporan terlebih dahulu.");
+          $("kiaFormMonthSelect").focus();
+          return;
+        }
+        if (isMonthBeyondCurrent(month)) {
+          showKiaFormError(FUTURE_PERIOD_MSG);
           $("kiaFormMonthSelect").focus();
           return;
         }
@@ -7847,6 +8541,11 @@
           }
           if (!tglPersalinan) {
             showKiaFormError("Tanggal persalinan wajib diisi.");
+            if ($("kiaField_tgl_persalinan")) $("kiaField_tgl_persalinan").focus();
+            return;
+          }
+          if (dateStrToMs(tglPersalinan) > dateStrToMs(getTodayJakarta())) {
+            showKiaFormError("Tanggal persalinan tidak boleh melebihi hari ini");
             if ($("kiaField_tgl_persalinan")) $("kiaField_tgl_persalinan").focus();
             return;
           }
@@ -8090,9 +8789,20 @@
           return;
         }
 
-        const month = getSelectedKiaMonth();
+        const month = getSelectedKiaFormMonth();
         const kategori = $("kiaFormKategoriSelect").value.trim();
         const idPelapor = $("kiaFormFaskesSelect").value.trim();
+
+        if (!month) {
+          showKiaNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
+          $("kiaFormMonthSelect").focus();
+          return;
+        }
+        if (isMonthBeyondCurrent(month)) {
+          showKiaNihilAlert("error", FUTURE_PERIOD_MSG);
+          $("kiaFormMonthSelect").focus();
+          return;
+        }
 
         if (!idPelapor) {
           showKiaNihilAlert("error", "Pilih nama faskes dulu");
@@ -8101,11 +8811,6 @@
           } else {
             $("kiaFormFaskesSelect").focus();
           }
-          return;
-        }
-        if (!month) {
-          showKiaNihilAlert("error", "Pilih bulan pelaporan terlebih dahulu.");
-          $("kiaFormMonthSelect").focus();
           return;
         }
 
@@ -8137,6 +8842,10 @@
         if (!pendingKiaNihilPayload || kiaState.submittingNihil) return;
         const payload = pendingKiaNihilPayload;
         closeKiaNihilModal();
+        if (isMonthBeyondCurrent({ tahun: payload.tahun, bulan_ke: payload.bulan_ke })) {
+          showKiaNihilAlert("error", FUTURE_PERIOD_MSG);
+          return;
+        }
 
         const btn = $("kiaLaporNihilBtn");
         kiaState.submittingNihil = true;
@@ -8512,6 +9221,1158 @@
 
         if (!all.length) {
           container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor KIA</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server KIA.</p></div>`;
+          return;
+        }
+        if (!filtered.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada hasil pencarian</p><p class="state-desc">Coba kata kunci atau kategori lain.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((p, idx) => {
+            const active = isPelaporActive(p);
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="code-cell">${esc(p.id_pelapor || "-")}</td>
+                <td class="faskes-name">${esc(p.nama_faskes || "-")}</td>
+                <td>${esc(p.kategori || "-")}</td>
+                <td class="center"><span class="badge ${active ? "badge-green" : "badge-neutral"}">${active ? "Aktif" : "Nonaktif"}</span></td>
+              </tr>`;
+          })
+          .join("");
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:600px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>ID Pelapor</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Status</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>`;
+      }
+
+      /* ================= MODUL TB LOGIC ================= */
+      const tbState = {
+        initialized: false,
+        session: null,
+        activeTab: "dashboard",
+        pelapor: [],
+        bulan: [],
+        selectedMonthKey: "",
+        kelengkapan: null,
+        rekap: null,
+        loadingMonth: false,
+        monthError: "",
+        monStatusFilter: "all",
+        monSearch: "",
+        monKategori: "",
+        masterSearch: "",
+        masterKategori: "",
+        saving: false,
+        loadingExisting: false,
+        existingReqSeq: 0
+      };
+
+      function resetTbState() {
+        tbState.initialized = false;
+        tbState.session = null;
+        tbState.activeTab = "dashboard";
+        tbState.pelapor = [];
+        tbState.bulan = [];
+        tbState.selectedMonthKey = "";
+        tbState.kelengkapan = null;
+        tbState.rekap = null;
+        tbState.loadingMonth = false;
+        tbState.monthError = "";
+        tbState.monStatusFilter = "all";
+        tbState.monSearch = "";
+        tbState.monKategori = "";
+        tbState.masterSearch = "";
+        tbState.masterKategori = "";
+        tbState.saving = false;
+        tbState.loadingExisting = false;
+        tbState.existingReqSeq += 1;
+
+        hideTbFormResultBanner();
+        hideTbFormError();
+        if ($("tbExistingLoading")) $("tbExistingLoading").hidden = true;
+        if ($("tbExistingNotice")) $("tbExistingNotice").hidden = true;
+        if ($("tbJumlahDiscreening")) $("tbJumlahDiscreening").value = "";
+        if ($("tbJumlahTerduga")) $("tbJumlahTerduga").value = "";
+        if ($("tbKeterangan")) $("tbKeterangan").value = "";
+        if ($("tbSaveBtn")) $("tbSaveBtn").disabled = false;
+        if ($("tbSaveSpinner")) $("tbSaveSpinner").hidden = true;
+        if ($("tbSaveText")) $("tbSaveText").textContent = "Simpan Laporan TB";
+        if ($("tbMonSearchInput")) $("tbMonSearchInput").value = "";
+        if ($("tbMonKategoriFilter")) $("tbMonKategoriFilter").value = "";
+        if ($("tbMasterSearchInput")) $("tbMasterSearchInput").value = "";
+        if ($("tbMasterKategoriFilter")) $("tbMasterKategoriFilter").value = "";
+        for (const b of document.querySelectorAll("[data-tb-status-filter]")) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-tb-status-filter") === "all" ? "true" : "false");
+        }
+        updateTbLivePercent();
+      }
+
+      function switchTbTab(tabName) {
+        if (!tabName) return;
+        tbState.activeTab = tabName;
+        for (const btn of document.querySelectorAll("#navTb .tb-nav-tab")) {
+          btn.setAttribute("aria-selected", btn.getAttribute("data-tb-tab") === tabName ? "true" : "false");
+        }
+        const isPanduan = tabName === "panduan";
+        $("modulePanduan").hidden = !isPanduan;
+        $("moduleTb").hidden = isPanduan;
+        $("moduleSkdr").hidden = true;
+        $("modulePtm").hidden = true;
+        $("moduleKia").hidden = true;
+        if (!isPanduan) {
+          const map = {
+            dashboard: "tb-tab-dashboard",
+            form: "tb-tab-form",
+            monitoring: "tb-tab-monitoring",
+            rekap: "tb-tab-rekap",
+            master: "tb-tab-master"
+          };
+          for (const [k, id] of Object.entries(map)) {
+            $(id).hidden = k !== tabName;
+          }
+          if (tabName === "form" && tbState.initialized) {
+            loadTbExistingReport();
+          }
+        }
+      }
+
+      function loadTbSessionFromStorage() {
+        try {
+          const token = sessionStorage.getItem(TOKEN_TB_KEY);
+          if (!token) return null;
+          const raw = sessionStorage.getItem(TB_SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.token) return parsed;
+          }
+          return { token: token, role: "", nama: "", kategori: "", id_pelapor: "" };
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function saveTbSession(data) {
+        const obj = {
+          token: String(data.token || ""),
+          role: String(data.role || "pelapor"),
+          nama: String(data.nama || (state.session && state.session.nama) || ""),
+          kategori: String(data.kategori || ""),
+          id_pelapor: data.id_pelapor !== null && data.id_pelapor !== undefined ? String(data.id_pelapor).trim() : ""
+        };
+        tbState.session = obj;
+        sessionStorage.setItem(TOKEN_TB_KEY, obj.token);
+        sessionStorage.setItem(TB_SESSION_KEY, JSON.stringify(obj));
+      }
+
+      async function tbApiPost(bodyObj) {
+        let res;
+        try {
+          res = await fetch(SCRIPT_URL_TB, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(bodyObj),
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server TB. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server TB mengembalikan galat (HTTP ${res.status}).`);
+        }
+        return await parseJsonSafe(res);
+      }
+
+      async function tbApiGet(params) {
+        const token = (tbState.session && tbState.session.token) || sessionStorage.getItem(TOKEN_TB_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login TB tidak ditemukan. Silakan masuk kembali.");
+          throw new Error("Sesi login TB berakhir.");
+        }
+        const search = new URLSearchParams();
+        for (const [k, v] of Object.entries(params)) {
+          search.set(k, String(v));
+        }
+        search.set("token", token);
+
+        let res;
+        try {
+          res = await fetch(`${SCRIPT_URL_TB}?${search.toString()}`, {
+            method: "GET",
+            redirect: "follow"
+          });
+        } catch (_err) {
+          throw new Error("Gagal terhubung ke server TB. Periksa koneksi internet Anda lalu coba lagi.");
+        }
+        if (!res.ok) {
+          throw new Error(`Server TB mengembalikan galat (HTTP ${res.status}).`);
+        }
+        const data = await parseJsonSafe(res);
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          throw new Error(data.pesan);
+        }
+        if (!data || data.status !== "ok") {
+          throw new Error((data && data.pesan) ? data.pesan : "Gagal memuat data TB dari server.");
+        }
+        return data.hasil;
+      }
+
+      async function ensureTbLogin() {
+        const existing = loadTbSessionFromStorage();
+        if (existing && existing.token) {
+          tbState.session = existing;
+          return true;
+        }
+
+        let cred = null;
+        try {
+          const raw =
+            sessionStorage.getItem(TB_CRED_TEMP_KEY) ||
+            sessionStorage.getItem(KIA_CRED_TEMP_KEY) ||
+            sessionStorage.getItem(PTM_CRED_TEMP_KEY);
+          if (raw) cred = JSON.parse(raw);
+        } catch (_err) {
+          cred = null;
+        }
+
+        if (!cred || !cred.username || !cred.password) {
+          forceLogout("Sesi login TB belum tersedia. Silakan masuk kembali.");
+          return false;
+        }
+
+        $("tbGlobalLoadingText").textContent = "Masuk otomatis ke modul TB...";
+        const data = await tbApiPost({
+          action: "login",
+          username: cred.username,
+          password: cred.password
+        });
+
+        if (isLoginErrorPayload(data)) {
+          forceLogout(data.pesan);
+          return false;
+        }
+        if (!data || data.status !== "ok" || !data.token) {
+          throw new Error((data && data.pesan) ? data.pesan : "Login otomatis ke server TB gagal.");
+        }
+
+        saveTbSession(data);
+        sessionStorage.removeItem(TB_CRED_TEMP_KEY);
+        return true;
+      }
+
+      function tbMonthKeyOf(m) {
+        return `${m.tahun}-${m.bulan_ke}`;
+      }
+
+      function getSelectedTbMonth() {
+        return tbState.bulan.find((m) => tbMonthKeyOf(m) === tbState.selectedMonthKey) || null;
+      }
+
+      function findDefaultTbMonth(list) {
+        if (!list.length) return null;
+        const todayStr = getTodayJakarta();
+        const parts = todayStr.split("-");
+        const curYear = Number(parts[0]);
+        const curMonth = Number(parts[1]);
+        const byYm = list.find((m) => Number(m.tahun) === curYear && Number(m.bulan_ke) === curMonth);
+        if (byYm) return byYm;
+        return list[0];
+      }
+
+      function getTbCategoriesList() {
+        const set = new Set(DEFAULT_CATEGORIES);
+        for (const p of tbState.pelapor) {
+          if (p && p.kategori) set.add(String(p.kategori).trim());
+        }
+        return Array.from(set).filter(Boolean);
+      }
+
+      function getSelectedTbFormMonth() {
+        const sel = $("tbFormMonthSelect");
+        const key = (sel && sel.value) ? sel.value : tbState.selectedMonthKey;
+        return tbState.bulan.find((m) => tbMonthKeyOf(m) === key) || null;
+      }
+
+      function populateTbMonthDropdowns() {
+        const viewHtml = tbState.bulan.length
+          ? tbState.bulan
+              .map((m) => {
+                const key = tbMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                return `<option value="${esc(key)}">${esc(lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        const formHtml = tbState.bulan.length
+          ? tbState.bulan
+              .map((m) => {
+                const key = tbMonthKeyOf(m);
+                const lbl = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+                const isFuture = isMonthBeyondCurrent(m);
+                return `<option value="${esc(key)}"${isFuture ? " disabled" : ""}>${esc(isFuture ? lbl + " (belum bisa dilaporkan)" : lbl)}</option>`;
+              })
+              .join("")
+          : `<option value="">-- Tidak ada data bulan --</option>`;
+
+        const fallbackValid = findDefaultTbMonth(tbState.bulan.filter((m) => !isMonthBeyondCurrent(m)));
+
+        for (const sel of document.querySelectorAll(".js-tb-month-select")) {
+          const isFormSel = sel.id === "tbFormMonthSelect";
+          sel.innerHTML = isFormSel ? formHtml : viewHtml;
+          if (isFormSel) {
+            const cur = tbState.bulan.find((m) => tbMonthKeyOf(m) === tbState.selectedMonthKey);
+            if (cur && !isMonthBeyondCurrent(cur)) {
+              sel.value = tbState.selectedMonthKey;
+            } else if (fallbackValid) {
+              sel.value = tbMonthKeyOf(fallbackValid);
+            } else {
+              sel.value = "";
+            }
+          } else if (tbState.selectedMonthKey) {
+            sel.value = tbState.selectedMonthKey;
+          }
+        }
+        updateTbMonthMetaBanners();
+      }
+
+      function populateTbCategoryDropdowns() {
+        const cats = getTbCategoriesList();
+        const filterHtml =
+          `<option value="">Semua Kategori</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        const monKat = $("tbMonKategoriFilter");
+        const prevMon = monKat.value;
+        monKat.innerHTML = filterHtml;
+        monKat.value = cats.includes(prevMon) ? prevMon : "";
+
+        const masterKat = $("tbMasterKategoriFilter");
+        const prevMaster = masterKat.value;
+        masterKat.innerHTML = filterHtml;
+        masterKat.value = cats.includes(prevMaster) ? prevMaster : "";
+
+        const formKat = $("tbFormKategoriSelect");
+        const prevForm = formKat.value;
+        formKat.innerHTML =
+          `<option value="">-- Pilih Kategori --</option>` +
+          cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        if (cats.includes(prevForm)) formKat.value = prevForm;
+      }
+
+      function updateTbMonthMetaBanners() {
+        const m = getSelectedTbMonth();
+        const ids = ["tbDashMonthMeta", "tbMonMonthMeta", "tbRekapMonthMeta"];
+        if (!m) {
+          for (const id of ids) $(id).hidden = true;
+          if ($("tbFormMonthHint")) $("tbFormMonthHint").textContent = "";
+          return;
+        }
+        const label = m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`;
+        const html = `
+          <span><strong>${esc(label)}</strong></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Batas Tepat Waktu: <strong class="tabular">${esc(m.batas_tepat_waktu || "-")}</strong></span>
+        `;
+        for (const id of ids) {
+          const el = $(id);
+          el.innerHTML = html;
+          el.hidden = false;
+        }
+        if ($("tbFormMonthHint")) {
+          const fm = getSelectedTbFormMonth();
+          $("tbFormMonthHint").textContent = fm
+            ? `Batas tepat waktu: ${fm.batas_tepat_waktu || "tanggal 5 bulan berikutnya"}`
+            : "";
+        }
+      }
+
+      function populateTbFormFaskesByKategori(selectedKategori, preferredId) {
+        const sel = $("tbFormFaskesSelect");
+        const lockedId = tbState.session && tbState.session.id_pelapor ? tbState.session.id_pelapor : "";
+
+        if (!selectedKategori) {
+          sel.innerHTML = `<option value="">-- Pilih Kategori Terlebih Dahulu --</option>`;
+          return;
+        }
+
+        const list = tbState.pelapor.filter((p) => {
+          const sameKat = String(p.kategori || "").trim() === selectedKategori;
+          if (!sameKat) return false;
+          if (lockedId && String(p.id_pelapor || "").trim() === lockedId) return true;
+          return isPelaporActive(p);
+        });
+
+        let html = `<option value="">-- Pilih Nama Faskes --</option>`;
+        for (const p of list) {
+          const id = String(p.id_pelapor || "").trim();
+          const label = isPelaporActive(p) ? p.nama_faskes : `${p.nama_faskes} (Nonaktif)`;
+          html += `<option value="${esc(id)}">${esc(label || id)}</option>`;
+        }
+
+        if (lockedId && !list.some((p) => String(p.id_pelapor || "").trim() === lockedId)) {
+          const fallbackName = (tbState.session && tbState.session.nama) || lockedId;
+          html += `<option value="${esc(lockedId)}">${esc(fallbackName)}</option>`;
+        }
+
+        sel.innerHTML = html;
+        if (preferredId) sel.value = preferredId;
+      }
+
+      function syncTbFormFaskesState() {
+        const katSel = $("tbFormKategoriSelect");
+        const faskesSel = $("tbFormFaskesSelect");
+        const lockNotice = $("tbFormLockNotice");
+        const lockedId = tbState.session && tbState.session.id_pelapor ? tbState.session.id_pelapor : "";
+
+        if (lockedId) {
+          const found = tbState.pelapor.find((p) => String(p.id_pelapor || "").trim() === lockedId);
+          const katValue = (found && found.kategori) || (tbState.session && tbState.session.kategori) || "";
+          const faskesLabel = (found && found.nama_faskes) || (tbState.session && tbState.session.nama) || lockedId;
+
+          if (katValue) {
+            const exists = Array.from(katSel.options).some((opt) => opt.value === katValue);
+            if (!exists) {
+              const opt = document.createElement("option");
+              opt.value = katValue;
+              opt.textContent = katValue;
+              katSel.appendChild(opt);
+            }
+            katSel.value = katValue;
+          }
+
+          populateTbFormFaskesByKategori(katSel.value, lockedId);
+          faskesSel.value = lockedId;
+          katSel.disabled = true;
+          faskesSel.disabled = true;
+
+          $("tbFormLockNoticeText").textContent = `Akun ini terkunci pada fasilitas kesehatan: ${faskesLabel}${katValue ? " (" + katValue + ")" : ""}.`;
+          lockNotice.hidden = false;
+        } else {
+          katSel.disabled = false;
+          faskesSel.disabled = false;
+          lockNotice.hidden = true;
+          populateTbFormFaskesByKategori(katSel.value, faskesSel.value);
+        }
+      }
+
+      async function initTbModule(forceRetry) {
+        if (tbState.initialized && !forceRetry) return;
+        $("tbGlobalError").hidden = true;
+        $("tbGlobalLoading").hidden = false;
+
+        try {
+          const ok = await ensureTbLogin();
+          if (!ok) return;
+
+          $("tbGlobalLoadingText").textContent = "Memuat daftar faskes & bulan TB...";
+          const [pelaporRes, bulanRes] = await Promise.all([
+            tbApiGet({ action: "pelapor" }),
+            tbApiGet({ action: "bulan" })
+          ]);
+
+          tbState.pelapor = Array.isArray(pelaporRes) ? pelaporRes : [];
+          tbState.bulan = Array.isArray(bulanRes)
+            ? bulanRes.map((m) => ({
+                tahun: m.tahun,
+                bulan_ke: m.bulan_ke,
+                nama_bulan: m.nama_bulan || "",
+                batas_tepat_waktu: normalizeDate(m.batas_tepat_waktu),
+                label: m.label || `${m.nama_bulan || "Bulan " + m.bulan_ke} ${m.tahun}`
+              }))
+            : [];
+
+          const defMonth = findDefaultTbMonth(tbState.bulan);
+          tbState.selectedMonthKey = defMonth ? tbMonthKeyOf(defMonth) : "";
+
+          populateTbCategoryDropdowns();
+          populateTbMonthDropdowns();
+          syncTbFormFaskesState();
+          updateTbLivePercent();
+          renderTbMasterPelapor();
+
+          tbState.initialized = true;
+          $("tbGlobalLoading").hidden = true;
+
+          if (tbState.selectedMonthKey) {
+            await loadTbMonthData();
+            await loadTbExistingReport();
+          } else {
+            renderTbDashboard();
+            renderTbMonitoring();
+            renderTbRekap();
+          }
+        } catch (err) {
+          $("tbGlobalLoading").hidden = true;
+          if (!state.session) return;
+          $("tbGlobalErrorText").textContent = err.message || "Gagal memuat modul TB.";
+          $("tbGlobalError").hidden = false;
+          renderTbDashboard();
+          renderTbMonitoring();
+          renderTbRekap();
+          renderTbMasterPelapor();
+        }
+      }
+
+      async function loadTbMonthData() {
+        const m = getSelectedTbMonth();
+        if (!m || !tbState.session) return;
+
+        tbState.loadingMonth = true;
+        tbState.monthError = "";
+        updateTbMonthMetaBanners();
+        renderTbDashboard();
+        renderTbMonitoring();
+        renderTbRekap();
+
+        try {
+          const [kelRes, rekapRes] = await Promise.all([
+            tbApiGet({ action: "kelengkapan", tahun: m.tahun, bulan: m.bulan_ke }),
+            tbApiGet({ action: "rekap", tahun: m.tahun, bulan: m.bulan_ke })
+          ]);
+          tbState.kelengkapan = kelRes || null;
+          tbState.rekap = rekapRes || null;
+        } catch (err) {
+          if (!state.session) return;
+          tbState.monthError = err.message || "Gagal memuat data TB bulan terpilih.";
+          tbState.kelengkapan = null;
+          tbState.rekap = null;
+        } finally {
+          tbState.loadingMonth = false;
+          renderTbDashboard();
+          renderTbMonitoring();
+          renderTbRekap();
+        }
+      }
+
+      async function refreshTbPelaporOnly() {
+        if (!tbState.session) return;
+        const btn = $("tbRefreshPelaporBtn");
+        btn.disabled = true;
+        try {
+          const res = await tbApiGet({ action: "pelapor" });
+          tbState.pelapor = Array.isArray(res) ? res : [];
+          populateTbCategoryDropdowns();
+          syncTbFormFaskesState();
+          renderTbMasterPelapor();
+          showToast("Daftar master pelapor TB diperbarui.");
+        } catch (err) {
+          if (!state.session) return;
+          showToast(err.message || "Gagal memperbarui master pelapor TB.");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      /* ================= FORM TB ================= */
+      function hideTbFormError() {
+        const el = $("tbFormErrorAlert");
+        if (el) {
+          el.hidden = true;
+          $("tbFormErrorAlertText").textContent = "";
+        }
+      }
+
+      function showTbFormError(msg) {
+        const el = $("tbFormErrorAlert");
+        if (!el) return;
+        $("tbFormErrorAlertText").textContent = msg;
+        el.hidden = false;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function hideTbFormResultBanner() {
+        const banner = $("tbFormResultBanner");
+        if (banner) {
+          banner.hidden = true;
+          banner.innerHTML = "";
+        }
+      }
+
+      function showTbFormResultBanner(type, message) {
+        const banner = $("tbFormResultBanner");
+        if (!banner) return;
+        const cls = type === "success" ? "alert-success" : "alert-error";
+        banner.innerHTML = `<div class="alert ${cls}" role="${type === "success" ? "status" : "alert"}"><span>${esc(message)}</span></div>`;
+        banner.hidden = false;
+        banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function updateTbLivePercent() {
+        const box = $("tbPercentBox");
+        const valEl = $("tbPercentValue");
+        const scrEl = $("tbJumlahDiscreening");
+        const terdEl = $("tbJumlahTerduga");
+        if (!box || !valEl || !scrEl || !terdEl) return;
+
+        const scrRaw = String(scrEl.value || "").trim();
+        const terdRaw = String(terdEl.value || "").trim();
+
+        if (scrRaw === "" || terdRaw === "") {
+          box.classList.remove("is-error");
+          valEl.textContent = "-";
+          return;
+        }
+
+        const scr = Number(scrRaw);
+        const terd = Number(terdRaw);
+        if (!Number.isFinite(scr) || !Number.isFinite(terd) || scr < 0 || terd < 0) {
+          box.classList.add("is-error");
+          valEl.textContent = "Angka tidak valid";
+          return;
+        }
+        if (terd > scr) {
+          box.classList.add("is-error");
+          valEl.textContent = "Terduga melebihi discreening";
+          return;
+        }
+
+        box.classList.remove("is-error");
+        const pct = scr > 0 ? (terd / scr) * 100 : 0;
+        const rounded = Math.round(pct * 10) / 10;
+        valEl.textContent = rounded.toLocaleString("id-ID", {
+          minimumFractionDigits: Number.isInteger(rounded) ? 0 : 1,
+          maximumFractionDigits: 1
+        }) + "%";
+      }
+
+      async function loadTbExistingReport() {
+        const seq = ++tbState.existingReqSeq;
+        const m = getSelectedTbFormMonth();
+        const idPelapor = $("tbFormFaskesSelect") ? $("tbFormFaskesSelect").value.trim() : "";
+
+        $("tbExistingNotice").hidden = true;
+        if (!m || !idPelapor || !tbState.session) {
+          $("tbExistingLoading").hidden = true;
+          $("tbJumlahDiscreening").value = "";
+          $("tbJumlahTerduga").value = "";
+          $("tbKeterangan").value = "";
+          updateTbLivePercent();
+          return;
+        }
+
+        $("tbExistingLoading").hidden = false;
+        try {
+          const hasil = await tbApiGet({
+            action: "laporan_saya",
+            tahun: m.tahun,
+            bulan: m.bulan_ke,
+            id_pelapor: idPelapor
+          });
+          if (seq !== tbState.existingReqSeq) return;
+
+          if (hasil && typeof hasil === "object") {
+            $("tbJumlahDiscreening").value =
+              hasil.jumlah_discreening !== undefined && hasil.jumlah_discreening !== null ? String(hasil.jumlah_discreening) : "0";
+            $("tbJumlahTerduga").value =
+              hasil.jumlah_terduga !== undefined && hasil.jumlah_terduga !== null ? String(hasil.jumlah_terduga) : "0";
+            $("tbKeterangan").value = hasil.keterangan !== undefined && hasil.keterangan !== null ? String(hasil.keterangan) : "";
+            $("tbExistingNoticeText").textContent = "Sudah lapor bulan ini, menyimpan lagi akan memperbarui angka";
+            $("tbExistingNotice").hidden = false;
+          } else {
+            $("tbJumlahDiscreening").value = "";
+            $("tbJumlahTerduga").value = "";
+            $("tbKeterangan").value = "";
+            $("tbExistingNotice").hidden = true;
+          }
+          updateTbLivePercent();
+        } catch (err) {
+          if (seq !== tbState.existingReqSeq || !state.session) return;
+          showTbFormError(err.message || "Gagal memeriksa laporan TB bulan ini.");
+        } finally {
+          if (seq === tbState.existingReqSeq && $("tbExistingLoading")) {
+            $("tbExistingLoading").hidden = true;
+          }
+        }
+      }
+
+      async function handleTbSaveSubmit(event) {
+        event.preventDefault();
+        hideTbFormError();
+        if (tbState.saving) return;
+
+        const token = (tbState.session && tbState.session.token) || sessionStorage.getItem(TOKEN_TB_KEY) || "";
+        if (!token) {
+          forceLogout("Sesi login TB tidak ditemukan. Silakan masuk kembali.");
+          return;
+        }
+
+        const month = getSelectedTbFormMonth();
+        const kategori = $("tbFormKategoriSelect").value.trim();
+        const idPelapor = $("tbFormFaskesSelect").value.trim();
+        const scrRaw = String($("tbJumlahDiscreening").value || "").trim();
+        const terdRaw = String($("tbJumlahTerduga").value || "").trim();
+        const keterangan = String($("tbKeterangan").value || "").trim();
+
+        if (!month) {
+          showTbFormError("Pilih bulan pelaporan terlebih dahulu.");
+          $("tbFormMonthSelect").focus();
+          return;
+        }
+        if (isMonthBeyondCurrent(month)) {
+          showTbFormError(FUTURE_PERIOD_MSG);
+          $("tbFormMonthSelect").focus();
+          return;
+        }
+        if (!kategori) {
+          showTbFormError("Pilih kategori faskes terlebih dahulu.");
+          $("tbFormKategoriSelect").focus();
+          return;
+        }
+        if (!idPelapor) {
+          showTbFormError("Pilih nama faskes terlebih dahulu.");
+          $("tbFormFaskesSelect").focus();
+          return;
+        }
+        if (scrRaw === "" || !Number.isInteger(Number(scrRaw)) || Number(scrRaw) < 0) {
+          showTbFormError("Jumlah penderita yang discreening TB wajib diisi angka bulat minimal 0.");
+          $("tbJumlahDiscreening").focus();
+          return;
+        }
+        if (terdRaw === "" || !Number.isInteger(Number(terdRaw)) || Number(terdRaw) < 0) {
+          showTbFormError("Jumlah terduga TB yang ditemukan wajib diisi angka bulat minimal 0.");
+          $("tbJumlahTerduga").focus();
+          return;
+        }
+
+        const jumlahDiscreening = Number(scrRaw);
+        const jumlahTerduga = Number(terdRaw);
+
+        if (jumlahTerduga > jumlahDiscreening) {
+          showTbFormError("Jumlah terduga TB tidak boleh lebih besar dari jumlah penderita yang discreening.");
+          $("tbJumlahTerduga").focus();
+          updateTbLivePercent();
+          return;
+        }
+
+        const matchedPelapor = tbState.pelapor.find((p) => String(p.id_pelapor || "").trim() === idPelapor);
+        const faskesOpt = $("tbFormFaskesSelect").options[$("tbFormFaskesSelect").selectedIndex];
+        const namaFaskes = (matchedPelapor && matchedPelapor.nama_faskes)
+          ? matchedPelapor.nama_faskes
+          : (faskesOpt ? faskesOpt.textContent.replace(/\s*\(Nonaktif\)$/, "") : "");
+
+        const btn = $("tbSaveBtn");
+        tbState.saving = true;
+        btn.disabled = true;
+        $("tbSaveSpinner").hidden = false;
+        $("tbSaveText").textContent = "Menyimpan...";
+
+        try {
+          const res = await tbApiPost({
+            action: "simpan",
+            token: token,
+            tahun: Number(month.tahun),
+            bulan_ke: Number(month.bulan_ke),
+            id_pelapor: idPelapor,
+            nama_faskes: namaFaskes,
+            kategori: kategori,
+            jumlah_discreening: jumlahDiscreening,
+            jumlah_terduga: jumlahTerduga,
+            keterangan: keterangan
+          });
+
+          if (isLoginErrorPayload(res)) {
+            forceLogout(res.pesan);
+            return;
+          }
+          if (!res || res.status !== "ok") {
+            showTbFormError((res && res.pesan) ? res.pesan : "Gagal menyimpan laporan TB.");
+            return;
+          }
+
+          const msg = res.pesan || (res.update ? "Laporan TB berhasil diperbarui." : "Laporan TB berhasil disimpan.");
+          showTbFormResultBanner("success", msg);
+          showToast(msg);
+          $("tbExistingNoticeText").textContent = "Sudah lapor bulan ini, menyimpan lagi akan memperbarui angka";
+          $("tbExistingNotice").hidden = false;
+
+          await loadTbMonthData();
+        } catch (err) {
+          if (!state.session) return;
+          showTbFormError(err.message || "Terjadi kesalahan saat menyimpan laporan TB.");
+        } finally {
+          tbState.saving = false;
+          btn.disabled = false;
+          $("tbSaveSpinner").hidden = true;
+          $("tbSaveText").textContent = "Simpan Laporan TB";
+        }
+      }
+
+      /* ================= RENDER: DASHBOARD TB ================= */
+      function renderTbDashboard() {
+        const container = $("tbDashContent");
+        if (tbState.loadingMonth) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat dashboard TB...</p></div></div>`;
+          return;
+        }
+        if (tbState.monthError) {
+          container.innerHTML = `<div class="alert alert-error" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>${esc(tbState.monthError)}</span></div>`;
+          return;
+        }
+        const kel = tbState.kelengkapan;
+        if (!kel) {
+          container.innerHTML = `<div class="panel"><div class="state-box"><p class="state-title">Belum ada data TB</p><p class="state-desc">Pilih bulan pelaporan atau tekan Muat Ulang untuk mengambil data terbaru.</p></div></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tidakLengkap = toNum(kel.jumlah_tidak_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const totalScr = toNum(kel.total_discreening);
+        const totalTerd = toNum(kel.total_terduga);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctTerdStr = formatPercent(kel.persen_terduga, totalTerd, totalScr);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        container.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Faskes</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(total)}</span>
+              <span class="kpi-sub">Faskes terdaftar</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Lengkap</span>
+              <span class="kpi-value kpi-value-green">${formatInt(lengkap)}</span>
+              <span class="kpi-sub">Sudah lapor bulan ini</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tidak Lengkap</span>
+              <span class="kpi-value kpi-value-red">${formatInt(tidakLengkap)}</span>
+              <span class="kpi-sub">Belum mengirim laporan</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Tepat Waktu</span>
+              <span class="kpi-value kpi-value-green">${formatInt(tepat)}</span>
+              <span class="kpi-sub">Lapor &le; tgl 5 bln berikutnya</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} / ${formatInt(total)} faskes</span>
+            </div>
+            <div class="kpi-card kpi-card-feature">
+              <span class="kpi-label">Total Discreening</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(totalScr)}</span>
+              <span class="kpi-sub">Penderita discreening TB</span>
+            </div>
+            <div class="kpi-card kpi-card-feature">
+              <span class="kpi-label">Total Terduga</span>
+              <span class="kpi-value kpi-value-teal">${formatInt(totalTerd)}</span>
+              <span class="kpi-sub">Terduga TB ditemukan</span>
+            </div>
+            <div class="kpi-card kpi-card-feature">
+              <span class="kpi-label">% Terduga</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctTerdStr)}</span>
+              <span class="kpi-sub">Dari total discreening</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel("Rincian per Kategori (TB)", kel)}
+        `;
+      }
+
+      /* ================= RENDER: MONITORING TB ================= */
+      function renderTbMonitoring() {
+        const sumEl = $("tbMonSummaryContent");
+        const tblEl = $("tbMonTableContainer");
+
+        if (tbState.loadingMonth) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat monitoring TB...</p></div>`;
+          return;
+        }
+        if (tbState.monthError) {
+          sumEl.innerHTML = `<div class="alert alert-error" role="alert"><span>${esc(tbState.monthError)}</span></div>`;
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat monitoring TB</p><p class="state-desc">${esc(tbState.monthError)}</p></div>`;
+          return;
+        }
+        const kel = tbState.kelengkapan;
+        if (!kel) {
+          sumEl.innerHTML = "";
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data monitoring TB</p><p class="state-desc">Pilih bulan pelaporan untuk melihat status tiap faskes.</p></div>`;
+          return;
+        }
+
+        const total = toNum(kel.total_faskes);
+        const lengkap = toNum(kel.jumlah_lengkap);
+        const tepat = toNum(kel.jumlah_tepat_waktu);
+        const totalScr = toNum(kel.total_discreening);
+        const totalTerd = toNum(kel.total_terduga);
+        const pctLengkapStr = formatPercent(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatStr = formatPercent(kel.persen_tepat_waktu, tepat, total);
+        const pctTerdStr = formatPercent(kel.persen_terduga, totalTerd, totalScr);
+        const pctLengkapNum = percentNumber(kel.persen_kelengkapan, lengkap, total);
+        const pctTepatNum = percentNumber(kel.persen_tepat_waktu, tepat, total);
+
+        sumEl.innerHTML = `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">% Kelengkapan</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctLengkapStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${pctLengkapNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(lengkap)} dari ${formatInt(total)} faskes lengkap</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Tepat Waktu</span>
+              <span class="kpi-value ${pctTepatNum >= 80 ? "kpi-value-green" : "kpi-value-teal"}">${esc(pctTepatStr)}</span>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill ${pctTepatNum >= 80 ? "progress-fill-green" : ""}" style="width:${pctTepatNum.toFixed(1)}%"></div></div>
+              <span class="kpi-sub tabular">${formatInt(tepat)} dari ${formatInt(total)} faskes tepat waktu</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">% Terduga</span>
+              <span class="kpi-value kpi-value-teal">${esc(pctTerdStr)}</span>
+              <span class="kpi-sub tabular">${formatInt(totalTerd)} dari ${formatInt(totalScr)} discreening</span>
+            </div>
+          </div>
+          ${renderPerKategoriPanel("Ringkasan per Kategori (TB)", kel)}
+        `;
+
+        const allRows = Array.isArray(kel.hasil) ? kel.hasil : [];
+        const q = tbState.monSearch.trim().toLowerCase();
+        const kat = tbState.monKategori;
+        const sf = tbState.monStatusFilter;
+
+        const filtered = allRows.filter((row) => {
+          const isLengkap = String(row.status_kelengkapan || "").trim().toUpperCase() === "LENGKAP";
+          const isTepat = String(row.status_tepat_waktu || "").trim().toUpperCase() === "TEPAT WAKTU";
+          if (sf === "lengkap" && !isLengkap) return false;
+          if (sf === "belum" && isLengkap) return false;
+          if (sf === "tepat" && !isTepat) return false;
+          if (sf === "telat" && isTepat) return false;
+          if (kat && String(row.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${row.nama_faskes || ""} ${row.kategori || ""} ${row.id_pelapor || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (!filtered.length) {
+          tblEl.innerHTML = `<div class="state-box"><p class="state-title">Tidak ada faskes yang sesuai filter</p><p class="state-desc">Ubah kata kunci pencarian, kategori, atau filter status.</p></div>`;
+          return;
+        }
+
+        const rowsHtml = filtered
+          .map((row, idx) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglPertama = normalizeDate(row.tgl_lapor_pertama) || "-";
+            const batas = normalizeDate(row.batas_tepat_waktu) || "-";
+            const scr = toNum(row.jumlah_discreening);
+            const terd = toNum(row.jumlah_terduga);
+            const pctStr = isLengkap ? formatPercent(row.persen_terduga, terd, scr) : "-";
+
+            return `
+              <tr>
+                <td class="num" style="color:var(--text-muted)">${idx + 1}</td>
+                <td class="faskes-name">${esc(row.nama_faskes || "-")}</td>
+                <td>${esc(row.kategori || "-")}</td>
+                <td class="center"><span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span></td>
+                <td class="center"><span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span></td>
+                <td class="tabular" style="white-space:nowrap">${esc(tglPertama)}</td>
+                <td class="tabular" style="white-space:nowrap">${esc(batas)}</td>
+                <td class="num ${scr === 0 ? "zero-val" : "strong-val"}">${formatInt(scr)}</td>
+                <td class="num ${terd === 0 ? "zero-val" : "strong-val"}">${formatInt(terd)}</td>
+                <td class="num ${isLengkap ? "strong-val" : "zero-val"}">${esc(pctStr)}</td>
+              </tr>`;
+          })
+          .join("");
+
+        tblEl.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table" style="min-width:940px">
+              <thead>
+                <tr>
+                  <th class="num">No</th>
+                  <th>Nama Faskes</th>
+                  <th>Kategori</th>
+                  <th class="center">Kelengkapan</th>
+                  <th class="center">Tepat Waktu</th>
+                  <th>Tgl Lapor Pertama</th>
+                  <th>Batas Tepat Waktu</th>
+                  <th class="num">Discreening</th>
+                  <th class="num">Terduga</th>
+                  <th class="num">% Terduga</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
+      }
+
+      /* ================= RENDER: REKAP TB ================= */
+      function computeTbRekapData() {
+        const rekap = tbState.rekap || {};
+        const barisObj = (rekap.baris && typeof rekap.baris === "object") ? rekap.baris : {};
+        const pctObj = (rekap.persen_terduga && typeof rekap.persen_terduga === "object") ? rekap.persen_terduga : {};
+        const cats = ["UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM"];
+
+        const pickRow = (label) => {
+          const d = (barisObj[label] && typeof barisObj[label] === "object") ? barisObj[label] : {};
+          const pkm = toNum(d["UPT Puskesmas"]);
+          const tpmd = toNum(d["TPMD"]);
+          const klinik = toNum(d["Klinik Pratama"]);
+          const bpm = toNum(d["BPM"]);
+          const total = d["TOTAL"] !== undefined && d["TOTAL"] !== null && d["TOTAL"] !== ""
+            ? toNum(d["TOTAL"])
+            : pkm + tpmd + klinik + bpm;
+          return { pkm, tpmd, klinik, bpm, total };
+        };
+
+        const scr = pickRow("Jumlah Discreening TB");
+        const terd = pickRow("Jumlah Terduga TB Ditemukan");
+
+        const pct = {
+          pkm: formatPercent(pctObj["UPT Puskesmas"], terd.pkm, scr.pkm),
+          tpmd: formatPercent(pctObj["TPMD"], terd.tpmd, scr.tpmd),
+          klinik: formatPercent(pctObj["Klinik Pratama"], terd.klinik, scr.klinik),
+          bpm: formatPercent(pctObj["BPM"], terd.bpm, scr.bpm),
+          total: formatPercent(pctObj["TOTAL"], terd.total, scr.total)
+        };
+
+        return { cats, scr, terd, pct };
+      }
+
+      function renderTbRekap() {
+        const container = $("tbRekapTableContainer");
+        const csvBtn = $("tbDownloadCsvBtn");
+
+        if (tbState.loadingMonth) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><div class="spinner spinner-lg" aria-hidden="true"></div><p class="state-title">Memuat rekap TB...</p></div>`;
+          return;
+        }
+        if (tbState.monthError) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Gagal memuat rekap TB</p><p class="state-desc">${esc(tbState.monthError)}</p></div>`;
+          return;
+        }
+        if (!tbState.rekap) {
+          csvBtn.disabled = true;
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data rekap TB</p><p class="state-desc">Pilih bulan pelaporan untuk menampilkan tabel rekap TB.</p></div>`;
+          return;
+        }
+
+        csvBtn.disabled = false;
+        const { scr, terd, pct } = computeTbRekapData();
+        const cell = (v) => `<td class="num ${v === 0 ? "zero-val" : "strong-val"}">${formatInt(v)}</td>`;
+
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="data-table data-table-rekap">
+              <thead>
+                <tr>
+                  <th>Indikator</th>
+                  <th class="num">UPT Puskesmas</th>
+                  <th class="num">TPMD</th>
+                  <th class="num">Klinik Pratama</th>
+                  <th class="num">BPM</th>
+                  <th class="num">TOTAL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="faskes-name">Jumlah Discreening TB</td>
+                  ${cell(scr.pkm)}
+                  ${cell(scr.tpmd)}
+                  ${cell(scr.klinik)}
+                  ${cell(scr.bpm)}
+                  <td class="num ${scr.total === 0 ? "zero-val" : "strong-val"}" style="${scr.total > 0 ? "color:var(--teal-dark)" : ""}">${formatInt(scr.total)}</td>
+                </tr>
+                <tr>
+                  <td class="faskes-name">Jumlah Terduga TB Ditemukan</td>
+                  ${cell(terd.pkm)}
+                  ${cell(terd.tpmd)}
+                  ${cell(terd.klinik)}
+                  ${cell(terd.bpm)}
+                  <td class="num ${terd.total === 0 ? "zero-val" : "strong-val"}" style="${terd.total > 0 ? "color:var(--teal-dark)" : ""}">${formatInt(terd.total)}</td>
+                </tr>
+                <tr class="tb-row-pct">
+                  <td>% Terduga</td>
+                  <td class="num">${esc(pct.pkm)}</td>
+                  <td class="num">${esc(pct.tpmd)}</td>
+                  <td class="num">${esc(pct.klinik)}</td>
+                  <td class="num">${esc(pct.bpm)}</td>
+                  <td class="num">${esc(pct.total)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`;
+      }
+
+      function downloadTbRekapCsv() {
+        const m = getSelectedTbMonth();
+        if (!tbState.rekap || !m) return;
+        const { scr, terd, pct } = computeTbRekapData();
+        const header = ["Indikator", "UPT Puskesmas", "TPMD", "Klinik Pratama", "BPM", "TOTAL"];
+        const lines = [
+          header.map(csvCell).join(","),
+          ["Jumlah Discreening TB", scr.pkm, scr.tpmd, scr.klinik, scr.bpm, scr.total].map(csvCell).join(","),
+          ["Jumlah Terduga TB Ditemukan", terd.pkm, terd.tpmd, terd.klinik, terd.bpm, terd.total].map(csvCell).join(","),
+          ["% Terduga", pct.pkm, pct.tpmd, pct.klinik, pct.bpm, pct.total].map(csvCell).join(",")
+        ];
+
+        const csvContent = "\uFEFF" + lines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rekap-tb-sananwetan-${m.tahun}-b${String(m.bulan_ke).padStart(2, "0")}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("File CSV rekap TB diunduh.");
+      }
+
+      /* ================= RENDER: MASTER PELAPOR TB ================= */
+      function renderTbMasterPelapor() {
+        const container = $("tbMasterTableContainer");
+        const countEl = $("tbMasterCountInfo");
+        const all = tbState.pelapor;
+        const q = tbState.masterSearch.trim().toLowerCase();
+        const kat = tbState.masterKategori;
+
+        const filtered = all.filter((p) => {
+          if (kat && String(p.kategori || "") !== kat) return false;
+          if (q) {
+            const hay = `${p.id_pelapor || ""} ${p.nama_faskes || ""} ${p.kategori || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        countEl.textContent = `${formatInt(filtered.length)} dari ${formatInt(all.length)} faskes`;
+
+        if (!all.length) {
+          container.innerHTML = `<div class="state-box"><p class="state-title">Belum ada data pelapor TB</p><p class="state-desc">Tekan Muat Ulang Daftar untuk mengambil data fasilitas kesehatan dari server TB.</p></div>`;
           return;
         }
         if (!filtered.length) {
