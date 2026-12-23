@@ -1137,6 +1137,14 @@
       background: var(--teal-soft);
     }
 
+    .disease-label-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     .disease-label {
       display: flex;
       align-items: flex-start;
@@ -1159,11 +1167,111 @@
       font-weight: 600;
     }
 
+    .disease-name-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+    }
+
     .disease-name {
       font-size: 0.94rem;
       font-weight: 600;
       line-height: 1.35;
       color: var(--text);
+    }
+
+    .disease-info-btn {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      margin-top: 1px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--teal-border);
+      background: #FFFFFF;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .disease-info-btn:hover {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .disease-info-btn:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .pd3i-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1px solid #FCA5A5;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .pd3i-warning-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      background: #FFF1F2;
+      border: 1.5px solid #F43F5E;
+      border-left: 6px solid #E11D48;
+      color: #881337;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .pd3i-warning-box svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #E11D48;
+    }
+
+    .rekap-disease-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--teal-dark);
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(15, 118, 110, 0.35);
+      text-underline-offset: 3px;
+    }
+
+    .rekap-disease-btn:hover {
+      color: var(--teal);
+      text-decoration-color: var(--teal);
+    }
+
+    .rekap-disease-btn:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+      border-radius: 3px;
     }
 
     .disease-input {
@@ -1715,6 +1823,200 @@
       flex-wrap: wrap;
       justify-content: flex-end;
       gap: 10px;
+    }
+
+    /* ================= MODAL DO SKDR & PANDUAN DO ================= */
+    .do-modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 88vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .do-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px;
+      background: var(--teal-soft);
+      border-bottom: 1px solid var(--teal-border);
+    }
+
+    .do-modal-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .do-modal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .do-modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .do-modal-close-x {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .do-modal-close-x:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .do-modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .do-modal-body .pd3i-warning-box {
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+
+    .do-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .do-detail-block {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+
+    .do-detail-block.is-report {
+      background: #F0FDFA;
+      border-color: var(--teal-border);
+    }
+
+    .do-detail-block.is-report-pd3i {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+
+    .do-detail-block.is-exclude {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    .do-detail-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .do-detail-block.is-report-pd3i .do-detail-label {
+      color: #B91C1C;
+    }
+
+    .do-detail-block.is-exclude .do-detail-label {
+      color: #92400E;
+    }
+
+    .do-detail-text {
+      margin: 0;
+      font-size: 0.99rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .do-panduan-section {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border);
+    }
+
+    .do-panduan-title {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .do-panduan-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .do-search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .do-search-bar .input {
+      flex: 1 1 260px;
+      min-height: 48px;
+      font-size: 1rem;
+    }
+
+    .do-search-count {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .do-guide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .do-guide-body .pd3i-warning-box {
+      margin-top: 2px;
+      margin-bottom: 0;
+    }
+
+    .do-summary-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     /* ================= MODUL KIA UI ================= */
@@ -2288,6 +2590,13 @@
         </div>
 
         <div id="formResultBanner" hidden></div>
+
+        <div class="pd3i-warning-box" role="alert">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>PERHATIAN: Laporan mingguan SKDR di web ini TIDAK menggantikan laporan 1x24 jam. Bila menemukan campak, pertusis, difteri, AFP, atau tetanus neonatorum, segera hubungi petugas surveilans Puskesmas hari itu juga, jangan menunggu jadwal laporan mingguan. Angka mingguannya tetap diisi di web seperti biasa.</span>
+        </div>
 
         <form id="skdrForm" class="panel" novalidate>
           <div class="panel-header">
@@ -3649,6 +3958,25 @@
           </details>
         </div>
 
+        <section id="doPanduanSection" class="do-panduan-section" aria-label="Definisi Operasional SKDR">
+          <h2 class="do-panduan-title">Definisi Operasional SKDR</h2>
+          <p class="do-panduan-subtitle">Klik judul penyakit untuk membuka atau menutup detail definisi operasional. Data tersimpan di dalam aplikasi sehingga dapat dibuka dengan cepat.</p>
+
+          <div class="pd3i-warning-box" role="alert">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>PERHATIAN: Laporan mingguan SKDR di web ini TIDAK menggantikan laporan 1x24 jam. Bila menemukan campak, pertusis, difteri, AFP, atau tetanus neonatorum, segera hubungi petugas surveilans Puskesmas hari itu juga, jangan menunggu jadwal laporan mingguan. Angka mingguannya tetap diisi di web seperti biasa.</span>
+          </div>
+
+          <div class="do-search-bar">
+            <input id="doPanduanSearchInput" type="search" class="input" placeholder="Cari kode, nama penyakit, atau definisi..." aria-label="Cari Definisi Operasional SKDR" />
+            <span id="doPanduanCount" class="do-search-count"></span>
+          </div>
+
+          <div id="doPanduanList" class="guide-list"></div>
+        </section>
+
         <div class="guide-contact">
           <p class="guide-contact-text">Ada kendala? Hubungi admin pelaporan jejaring UPT Puskesmas Sananwetan.</p>
           <a href="https://wa.me/6281333634250" target="_blank" rel="noopener noreferrer" class="btn btn-wa">
@@ -3698,6 +4026,29 @@
       <div class="modal-actions">
         <button type="button" id="kiaHapusCancelBtn" class="btn btn-secondary">Batal</button>
         <button type="button" id="kiaHapusConfirmBtn" class="btn btn-danger">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="skdrDoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="skdrDoModalTitle" hidden>
+    <div class="do-modal-card">
+      <div class="do-modal-header">
+        <div class="do-modal-heading">
+          <span id="skdrDoModalKode" class="disease-code"></span>
+          <div class="do-modal-title-wrap">
+            <h2 id="skdrDoModalTitle" class="do-modal-title"></h2>
+            <span id="skdrDoModalPd3iBadge" class="pd3i-badge" hidden>PD3I 1x24 JAM</span>
+          </div>
+        </div>
+        <button type="button" id="skdrDoModalCloseX" class="do-modal-close-x" aria-label="Tutup modal Definisi Operasional">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="skdrDoModalBody" class="do-modal-body"></div>
+      <div class="do-modal-footer">
+        <button type="button" id="skdrDoModalCloseBtn" class="btn btn-primary">Tutup</button>
       </div>
     </div>
   </div>
@@ -3789,6 +4140,218 @@
         { kode: "AA", nama: "ISPA" },
         { kode: "AC", nama: "SUSPEK COVID-19" }
       ];
+
+      /* ================= DEFINISI OPERASIONAL (DO) SKDR ================= */
+      const PD3I_KODES = new Set(["K", "L", "M", "N", "V"]);
+      const PD3I_WARNING_TEXT = "PERHATIAN: Laporan mingguan SKDR di web ini TIDAK menggantikan laporan 1x24 jam. Bila menemukan campak, pertusis, difteri, AFP, atau tetanus neonatorum, segera hubungi petugas surveilans Puskesmas hari itu juga, jangan menunggu jadwal laporan mingguan. Angka mingguannya tetap diisi di web seperti biasa.";
+
+      const DO_SKDR = [
+        {
+          kode: "A",
+          nama: "DIARE AKUT",
+          definisi: "BAB cair/lembek 3 kali atau lebih dalam 24 jam, berlangsung kurang dari 14 hari.",
+          gejala_kunci: "Tinja cair, frekuensi BAB meningkat, dapat disertai muntah, demam, tanda dehidrasi.",
+          yang_dilaporkan: "Kasus baru yang datang berobat minggu ini.",
+          bukan_termasuk: "Diare 14 hari atau lebih (kronis) masuk bukan A; diare berdarah masuk E."
+        },
+        {
+          kode: "B",
+          nama: "MALARIA KONFIRMASI",
+          definisi: "Demam atau riwayat demam dengan hasil pemeriksaan parasit malaria positif (mikroskopis atau RDT).",
+          gejala_kunci: "Demam menggigil berkeringat, sakit kepala, nyeri otot, hasil lab positif.",
+          yang_dilaporkan: "Hanya kasus terkonfirmasi lab, bukan tersangka klinis.",
+          bukan_termasuk: "Demam tanpa hasil lab positif tidak dilaporkan di B."
+        },
+        {
+          kode: "C",
+          nama: "TERSANGKA DENGUE",
+          definisi: "Demam mendadak 2-7 hari disertai 2 atau lebih gejala dengue, tanpa sebab jelas lain.",
+          gejala_kunci: "Nyeri kepala, nyeri belakang mata, nyeri otot/sendi, ruam, manifestasi perdarahan, leukopenia.",
+          yang_dilaporkan: "Tersangka klinis, tidak menunggu NS1/IgM.",
+          bukan_termasuk: "Demam dengan sebab jelas lain, misal ISPA berat atau tifoid terkonfirmasi."
+        },
+        {
+          kode: "D",
+          nama: "PNEUMONIA",
+          definisi: "Batuk dan/atau sukar bernapas disertai napas cepat sesuai umur atau tarikan dinding dada ke dalam.",
+          gejala_kunci: "Napas cepat: <2 bln >=60, 2-11 bln >=50, 1-5 thn >=40 kali/menit; tarikan dada, demam.",
+          yang_dilaporkan: "Kasus pneumonia balita dan anak sesuai kriteria MTBS/klinis.",
+          bukan_termasuk: "Batuk pilek tanpa napas cepat dan tanpa tarikan dada masuk ISPA (AA)."
+        },
+        {
+          kode: "E",
+          nama: "DIARE BERDARAH / DISENTRI",
+          definisi: "Diare dengan tinja berdarah yang terlihat mata, dapat disertai lendir, demam, nyeri perut, tenesmus.",
+          gejala_kunci: "BAB cair/lembek berdarah, kram perut, demam.",
+          yang_dilaporkan: "Kasus baru diare berdarah.",
+          bukan_termasuk: "Darah karena wasir/luka anus tanpa diare; diare tanpa darah masuk A."
+        },
+        {
+          kode: "F",
+          nama: "TERSANGKA DEMAM TIFOID",
+          definisi: "Demam 3 hari atau lebih, meningkat bertahap terutama sore/malam, disertai gejala saluran cerna, tanpa sebab jelas.",
+          gejala_kunci: "Sakit kepala, lidah kotor, nyeri perut, konstipasi/diare, dapat disertai bradikardia relatif.",
+          yang_dilaporkan: "Tersangka klinis, hasil Widal/Tubex bila ada dicatat di keterangan.",
+          bukan_termasuk: "Demam <3 hari tanpa gejala khas; demam sebab jelas lain."
+        },
+        {
+          kode: "G",
+          nama: "SINDROM JAUNDICE AKUT",
+          definisi: "Kulit dan/atau mata kuning mendadak (ikterus) dengan urine gelap seperti teh, onset akut.",
+          gejala_kunci: "Ikterus, urine gelap, tinja pucat, mual, nyeri perut kanan atas, demam.",
+          yang_dilaporkan: "Semua kasus jaundice akut baru, tersangka hepatitis/leptospirosis kuning.",
+          bukan_termasuk: "Kuning kronis lama, kuning fisiologis bayi baru lahir."
+        },
+        {
+          kode: "H",
+          nama: "TERSANGKA CHIKUNGUNYA",
+          definisi: "Demam mendadak disertai nyeri sendi hebat, terutama sendi kecil tangan/kaki, dapat disertai ruam.",
+          gejala_kunci: "Demam tinggi, nyeri sendi simetris sampai sulit bergerak, ruam makulopapular.",
+          yang_dilaporkan: "Tersangka klinis, terutama bila ada klaster di wilayah.",
+          bukan_termasuk: "Nyeri sendi kronis tanpa demam akut."
+        },
+        {
+          kode: "J",
+          nama: "TERSANGKA FLU BURUNG",
+          definisi: "ISPA berat/pneumonia dengan riwayat kontak unggas sakit/mati atau lingkungan peternakan dalam 14 hari terakhir.",
+          gejala_kunci: "Demam >=38C, batuk, sesak, riwayat kontak unggas.",
+          yang_dilaporkan: "Wajib dilaporkan 1x24 jam sejak ditemukan, jangan menunggu lab. Ini penyakit wajib waspada.",
+          bukan_termasuk: "ISPA ringan tanpa riwayat kontak unggas masuk AA/Y."
+        },
+        {
+          kode: "K",
+          nama: "TERSANGKA CAMPAK",
+          definisi: "Demam dan ruam makulopapular disertai salah satu: batuk, pilek (coryza), atau mata merah (konjungtivitis).",
+          gejala_kunci: "Ruam mulai belakang telinga/wajah menyebar ke badan, demam, 3C (cough, coryza, conjunctivitis).",
+          yang_dilaporkan: "PENYAKIT PD3I, wajib dilaporkan 1x24 jam sejak ditemukan, jangan menunggu hasil lab. Semua tersangka campak dilaporkan dan diambil spesimennya sesuai pedoman PD3I.",
+          bukan_termasuk: "Ruam alergi tanpa demam; HFMD masuk Z."
+        },
+        {
+          kode: "L",
+          nama: "TERSANGKA DIFTERI",
+          definisi: "Radang tenggorok/tonsil/faring dengan pseudomembran putih keabuan melekat dan mudah berdarah bila dilepas.",
+          gejala_kunci: "Sakit menelan, demam ringan, pseudomembran, leher bengkak (bull neck), suara sengau.",
+          yang_dilaporkan: "PENYAKIT PD3I, wajib dilaporkan 1x24 jam sejak ditemukan, ini KLB potensial, jangan menunggu kultur.",
+          bukan_termasuk: "Tonsilitis biasa tanpa pseudomembran."
+        },
+        {
+          kode: "M",
+          nama: "TERSANGKA PERTUSIS",
+          definisi: "Batuk 2 minggu atau lebih disertai batuk paroksismal, bunyi whoop saat menarik napas, atau muntah setelah batuk.",
+          gejala_kunci: "Batuk beruntun sulit berhenti, whoop, muntah pasca batuk, pada bayi dapat apnea.",
+          yang_dilaporkan: "PENYAKIT PD3I, wajib dilaporkan 1x24 jam sejak ditemukan, jangan menunggu hasil lab. Tersangka klinis terutama anak belum imunisasi lengkap.",
+          bukan_termasuk: "Batuk <2 minggu tanpa ciri khas masuk AA."
+        },
+        {
+          kode: "N",
+          nama: "AFP (LUMPUH LAYU MENDADAK)",
+          definisi: "Anak <15 tahun dengan kelumpuhan layu (flaccid) mendadak, atau semua umur bila dicurigai polio.",
+          gejala_kunci: "Lumpuh lemas mendadak, tonus menurun, refleks berkurang, biasanya asimetris.",
+          yang_dilaporkan: "PENYAKIT PD3I, wajib dilaporkan 1x24 jam sejak ditemukan, ini surveilans PD3I prioritas.",
+          bukan_termasuk: "Lumpuh kaku/spastik, lumpuh lama sejak lahir."
+        },
+        {
+          kode: "P",
+          nama: "KASUS GIGITAN HEWAN PENULAR RABIES (GHPR)",
+          definisi: "Gigitan, cakaran, atau jilatan hewan penular rabies (anjing, kucing, kera) pada kulit luka/mukosa.",
+          gejala_kunci: "Luka gigitan/cakaran, riwayat hewan tersangka rabies, hewan mati/berperilaku aneh.",
+          yang_dilaporkan: "Semua kasus GHPR yang datang, berapa pun ringannya.",
+          bukan_termasuk: "Gigitan hewan bukan penular rabies, misal tikus, ular."
+        },
+        {
+          kode: "Q",
+          nama: "TERSANGKA ANTRAKS",
+          definisi: "Lesi kulit papul menjadi vesikel lalu ulkus dengan eskar hitam tidak nyeri, atau gejala berat dengan riwayat kontak hewan/produk hewan.",
+          gejala_kunci: "Eskar hitam, edema sekitar lesi, riwayat kontak sapi/kambing sakit/mati, daging tidak resmi.",
+          yang_dilaporkan: "Segera lapor, terutama bila ada klaster atau kematian hewan.",
+          bukan_termasuk: "Bisul/ulkus kulit biasa tanpa eskar dan tanpa riwayat kontak."
+        },
+        {
+          kode: "R",
+          nama: "TERSANGKA LEPTOSPIROSIS",
+          definisi: "Demam mendadak disertai nyeri betis hebat, mata merah (suffusi konjungtiva), riwayat kontak air/banjir/lingkungan tikus.",
+          gejala_kunci: "Demam, mialgia betis, mata merah tanpa belekan, dapat kuning dan gangguan ginjal.",
+          yang_dilaporkan: "Tersangka klinis, catat riwayat banjir/kontak air di keterangan.",
+          bukan_termasuk: "Demam tanpa nyeri betis dan tanpa riwayat paparan."
+        },
+        {
+          kode: "S",
+          nama: "TERSANGKA KOLERA",
+          definisi: "Diare cair hebat seperti air cucian beras dengan dehidrasi berat cepat, atau diare akut pada wilayah KLB kolera.",
+          gejala_kunci: "BAB cair sangat banyak, muntah, dehidrasi berat, kram kaki.",
+          yang_dilaporkan: "Wajib dilaporkan 1x24 jam sejak ditemukan, ambil spesimen tinja.",
+          bukan_termasuk: "Diare akut biasa tanpa dehidrasi berat masuk A."
+        },
+        {
+          kode: "T",
+          nama: "KLASTER PENYAKIT TIDAK LAZIM",
+          definisi: "Kumpulan kasus penyakit/gejala tidak biasa, tidak dikenal, atau kematian tidak jelas sebabnya dalam waktu dan tempat berdekatan.",
+          gejala_kunci: "Gejala mirip pada beberapa orang, sebab belum jelas, atau kejadian luar biasa.",
+          yang_dilaporkan: "Laporkan jumlah kasus dalam klaster, jelaskan gejalanya di keterangan.",
+          bukan_termasuk: "Klaster penyakit yang sudah jelas jenisnya, laporkan di kode penyakitnya."
+        },
+        {
+          kode: "U",
+          nama: "TERSANGKA MENINGITIS",
+          definisi: "Demam mendadak disertai kaku kuduk, sakit kepala hebat, muntah, kesadaran menurun, atau kejang.",
+          gejala_kunci: "Demam, kaku leher, fotofobia, petekie, penurunan kesadaran.",
+          yang_dilaporkan: "Segera lapor dan rujuk, jangan menunggu lab.",
+          bukan_termasuk: "Demam dengan sakit kepala ringan tanpa kaku kuduk."
+        },
+        {
+          kode: "V",
+          nama: "TERSANGKA TETANUS NEONATORUM",
+          definisi: "Bayi umur 3-28 hari yang semula bisa menyusu lalu tidak bisa menyusu, mulut mencucu, kejang/rigiditas.",
+          gejala_kunci: "Trismus, risus sardonicus, badan kaku, kejang rangsang, riwayat persalinan tidak bersih.",
+          yang_dilaporkan: "PENYAKIT PD3I, wajib dilaporkan 1x24 jam sejak ditemukan, catat riwayat imunisasi TT ibu dan penolong persalinan.",
+          bukan_termasuk: "Bayi <3 hari atau >28 hari, kejang demam biasa."
+        },
+        {
+          kode: "W",
+          nama: "TERSANGKA TETANUS",
+          definisi: "Kekakuan otot rahang (trismus) dan/atau kejang otot menyeluruh dengan kesadaran tetap baik, riwayat luka.",
+          gejala_kunci: "Mulut sulit dibuka, risus sardonicus, opistotonus, kejang rangsang.",
+          yang_dilaporkan: "Kasus tetanus non-neonatorum semua umur.",
+          bukan_termasuk: "Kejang demam anak, kaku karena sebab lain yang jelas."
+        },
+        {
+          kode: "Y",
+          nama: "ILI (INFLUENZA LIKE ILLNESS)",
+          definisi: "Demam >=38C onset mendadak dalam 10 hari terakhir disertai batuk.",
+          gejala_kunci: "Demam, batuk, dapat nyeri tenggorok, pilek, nyeri badan.",
+          yang_dilaporkan: "Kasus ILI sesuai kriteria, untuk pemantauan influenza.",
+          bukan_termasuk: "Batuk pilek tanpa demam >=38C masuk AA."
+        },
+        {
+          kode: "Z",
+          nama: "TERSANGKA HFMD (HAND, FOOT, MOUTH DISEASE)",
+          definisi: "Lesi/ruam di telapak tangan dan kaki disertai luka/sariawan di mulut, terutama anak <5 tahun.",
+          gejala_kunci: "Vesikel tangan-kaki, ulkus mulut, demam ringan, sulit makan.",
+          yang_dilaporkan: "Tersangka klinis HFMD.",
+          bukan_termasuk: "Cacar air menyebar seluruh badan; sariawan tunggal tanpa lesi tangan-kaki."
+        },
+        {
+          kode: "AA",
+          nama: "ISPA",
+          definisi: "Infeksi saluran pernapasan akut: batuk/pilek/sakit tenggorok, dengan atau tanpa demam, tanpa kriteria pneumonia.",
+          gejala_kunci: "Batuk, pilek, demam ringan, napas tidak cepat, tidak ada tarikan dada.",
+          yang_dilaporkan: "Kasus ISPA baru yang berobat.",
+          bukan_termasuk: "Pneumonia masuk D, ILI demam >=38C+batuk masuk Y, tersangka flu burung masuk J."
+        },
+        {
+          kode: "AC",
+          nama: "SUSPEK COVID-19",
+          definisi: "ISPA/gejala COVID-19 dengan kriteria suspek sesuai pedoman terbaru: demam/batuk/sesak/anosmia disertai riwayat kontak atau hasil antigen/PCR mengarah.",
+          gejala_kunci: "Demam, batuk, sesak, hilang penciuman/perasa, nyeri badan.",
+          yang_dilaporkan: "Suspek sesuai definisi Kemenkes yang berlaku saat ini.",
+          bukan_termasuk: "ISPA biasa tanpa kriteria suspek masuk AA."
+        }
+      ];
+
+      const DO_SKDR_MAP = Object.create(null);
+      for (const item of DO_SKDR) {
+        DO_SKDR_MAP[item.kode] = item;
+      }
 
       /* ================= STATE ================= */
       const state = {
@@ -4994,7 +5557,7 @@
             (r) => `
             <tr>
               <td class="code-cell">${esc(r.kode)}</td>
-              <td class="faskes-name">${esc(r.nama)}</td>
+              <td class="faskes-name"><button type="button" class="rekap-disease-btn js-do-rekap-btn" data-kode="${esc(r.kode)}" title="Lihat Definisi Operasional ${esc(r.nama)}">${esc(r.nama)}</button></td>
               ${cell(r.pkm)}
               ${cell(r.tpmd)}
               ${cell(r.klinik)}
@@ -5303,17 +5866,145 @@
         }
       }
 
+      /* ================= DEFINISI OPERASIONAL MODAL & PANDUAN ================= */
+      function isPd3iKode(kode) {
+        return PD3I_KODES.has(String(kode || "").trim().toUpperCase());
+      }
+
+      function buildPd3iWarningHtml() {
+        return `
+          <div class="pd3i-warning-box" role="alert">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>${esc(PD3I_WARNING_TEXT)}</span>
+          </div>`;
+      }
+
+      function buildDoDetailHtml(item) {
+        const pd3i = isPd3iKode(item.kode);
+        return `
+          <div class="do-detail-block">
+            <div class="do-detail-label">Definisi</div>
+            <p class="do-detail-text">${esc(item.definisi || "-")}</p>
+          </div>
+          <div class="do-detail-block">
+            <div class="do-detail-label">Gejala kunci</div>
+            <p class="do-detail-text">${esc(item.gejala_kunci || "-")}</p>
+          </div>
+          <div class="do-detail-block ${pd3i ? "is-report-pd3i" : "is-report"}">
+            <div class="do-detail-label">Yang dilaporkan</div>
+            <p class="do-detail-text">${esc(item.yang_dilaporkan || "-")}</p>
+          </div>
+          <div class="do-detail-block is-exclude">
+            <div class="do-detail-label">Bukan termasuk</div>
+            <p class="do-detail-text">${esc(item.bukan_termasuk || "-")}</p>
+          </div>
+          ${pd3i ? buildPd3iWarningHtml() : ""}`;
+      }
+
+      function openDoModal(kode) {
+        const key = String(kode || "").trim().toUpperCase();
+        const item = DO_SKDR_MAP[key];
+        const modal = $("skdrDoModal");
+        if (!item || !modal) return;
+        const pd3i = isPd3iKode(item.kode);
+        $("skdrDoModalKode").textContent = item.kode;
+        $("skdrDoModalTitle").textContent = item.nama;
+        $("skdrDoModalPd3iBadge").hidden = !pd3i;
+        $("skdrDoModalBody").innerHTML = buildDoDetailHtml(item);
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        if ($("skdrDoModalCloseBtn")) $("skdrDoModalCloseBtn").focus();
+      }
+
+      function closeDoModal() {
+        const modal = $("skdrDoModal");
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      function renderDoPanduanList(query) {
+        const listEl = $("doPanduanList");
+        const countEl = $("doPanduanCount");
+        if (!listEl) return;
+        const q = String(query || "").trim().toLowerCase();
+        const filtered = DO_SKDR.filter((item) => {
+          if (!q) return true;
+          return (
+            String(item.kode || "").toLowerCase().includes(q) ||
+            String(item.nama || "").toLowerCase().includes(q) ||
+            String(item.definisi || "").toLowerCase().includes(q)
+          );
+        });
+
+        if (countEl) {
+          countEl.textContent = `Menampilkan ${filtered.length} dari ${DO_SKDR.length} penyakit`;
+        }
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="state-box" style="border:1px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--surface)">
+              <p class="state-title">Penyakit tidak ditemukan</p>
+              <p class="state-desc">Coba kata kunci lain berdasarkan kode, nama penyakit, atau isi definisi.</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const pd3i = isPd3iKode(item.kode);
+            return `
+              <details class="guide-item">
+                <summary class="guide-summary">
+                  <div class="guide-summary-left">
+                    <span class="disease-code">${esc(item.kode)}</span>
+                    <div class="do-summary-title-wrap">
+                      <span class="guide-title">${esc(item.nama)}</span>
+                      ${pd3i ? `<span class="pd3i-badge">PD3I 1x24 JAM</span>` : ""}
+                    </div>
+                  </div>
+                  <svg class="guide-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </summary>
+                <div class="guide-body do-guide-body">
+                  ${buildDoDetailHtml(item)}
+                </div>
+              </details>`;
+          })
+          .join("");
+      }
+
       /* ================= FORM SKDR ================= */
       function buildDiseaseInputs() {
         const grid = $("diseaseInputsGrid");
         grid.innerHTML = PENYAKIT_SKDR.map((p) => {
           const inputId = `kasus_${p.kode}`;
+          const pd3i = isPd3iKode(p.kode);
           return `
             <div class="disease-item" id="item_${esc(p.kode)}">
-              <label class="disease-label" for="${esc(inputId)}">
-                <span class="disease-code">${esc(p.kode)}</span>
-                <span class="disease-name">${esc(p.nama)}</span>
-              </label>
+              <div class="disease-label-wrap">
+                <label class="disease-label" for="${esc(inputId)}">
+                  <span class="disease-code">${esc(p.kode)}</span>
+                  <span class="disease-name-group">
+                    <span class="disease-name">${esc(p.nama)}</span>
+                    ${pd3i ? `<span class="pd3i-badge">PD3I 1x24 JAM</span>` : ""}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  class="disease-info-btn js-do-info-btn"
+                  data-kode="${esc(p.kode)}"
+                  aria-label="Definisi Operasional ${esc(p.kode + " " + p.nama)}"
+                  title="Lihat Definisi Operasional"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                </button>
+              </div>
               <input
                 id="${esc(inputId)}"
                 data-kode="${esc(p.kode)}"
@@ -5745,6 +6436,43 @@
             const n = val === "" ? 0 : Math.max(0, Math.floor(Number(val) || 0));
             e.target.value = String(n);
             updateFormTotalCounter();
+          }
+        });
+
+        $("diseaseInputsGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest(".js-do-info-btn");
+          if (!btn) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openDoModal(btn.getAttribute("data-kode"));
+        });
+
+        $("rekapTableContainer").addEventListener("click", (e) => {
+          const btn = e.target.closest(".js-do-rekap-btn");
+          if (!btn) return;
+          openDoModal(btn.getAttribute("data-kode"));
+        });
+
+        if ($("doPanduanSearchInput")) {
+          $("doPanduanSearchInput").addEventListener("input", (e) => {
+            renderDoPanduanList(e.target.value);
+          });
+        }
+
+        if ($("skdrDoModalCloseBtn")) {
+          $("skdrDoModalCloseBtn").addEventListener("click", closeDoModal);
+        }
+        if ($("skdrDoModalCloseX")) {
+          $("skdrDoModalCloseX").addEventListener("click", closeDoModal);
+        }
+        if ($("skdrDoModal")) {
+          $("skdrDoModal").addEventListener("click", (e) => {
+            if (e.target === $("skdrDoModal")) closeDoModal();
+          });
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && $("skdrDoModal") && !$("skdrDoModal").hidden) {
+            closeDoModal();
           }
         });
 
@@ -10221,6 +10949,7 @@
       /* ================= INIT ================= */
       function init() {
         buildDiseaseInputs();
+        renderDoPanduanList("");
         bindEvents();
 
         const existingSession = loadSession();
