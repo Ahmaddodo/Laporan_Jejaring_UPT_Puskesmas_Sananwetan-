@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</title>
-  <meta name="description" content="Aplikasi pelaporan mingguan SKDR jejaring UPT Puskesmas Sananwetan." />
-  <meta property="og:title" content="WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN" />
-  <meta property="og:description" content="Aplikasi pelaporan mingguan SKDR jejaring UPT Puskesmas Sananwetan." />
+  <title>Pelaporan Jejaring UPT Puskesmas Sananwetan</title>
+  <meta name="description" content="Aplikasi pelaporan jejaring UPT Puskesmas Sananwetan (SKDR, PTM, KIA, TB)." />
+  <meta property="og:title" content="Pelaporan Jejaring UPT Puskesmas Sananwetan" />
+  <meta property="og:description" content="Aplikasi pelaporan jejaring UPT Puskesmas Sananwetan (SKDR, PTM, KIA, TB)." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0F766E" />
+  <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -100,7 +104,7 @@
 
     /* ================= LOGIN SCREEN ================= */
     .login-shell {
-      min-height: 100vh;
+      min-height: calc(100vh - 96px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -128,9 +132,46 @@
 
     .login-brand {
       display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-login {
+      width: 96px;
+      height: 96px;
+    }
+
+    .brand-logo-header {
+      width: 52px;
+      height: 52px;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-logo-img[hidden],
+    .brand-logo-fallback[hidden] {
+      display: none !important;
+    }
+
+    .brand-logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
     }
 
     .brand-emblem {
@@ -476,6 +517,33 @@
       min-width: 0;
       text-decoration: none;
       color: #FFFFFF;
+    }
+
+    .topbar-title-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar-title-main {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-title-sub {
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar-title {
@@ -1399,19 +1467,21 @@
     .footer {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 20px 16px 36px;
+      padding: 18px 16px 28px;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
     }
 
     @media (min-width: 768px) {
       .footer {
-        padding: 20px 24px 36px;
+        padding: 20px 24px 32px;
       }
     }
 
@@ -2276,6 +2346,897 @@
       font-weight: 700;
       border-top: 2px solid var(--border-strong);
     }
+
+    /* ================= STICKY CHROME WRAPPER (DESKTOP = UNCHANGED) ================= */
+    .sticky-app-chrome {
+      display: contents;
+    }
+
+    .logout-text-mobile {
+      display: none;
+    }
+
+    .mon-mobile-cards {
+      display: none;
+    }
+
+    .pk-mobile-cards {
+      display: none;
+    }
+
+    /* ================= MOBILE OPTIMIZATION (<= 767px ONLY) ================= */
+    @media (max-width: 767px) {
+      html, body {
+        overflow-x: clip;
+      }
+
+      body {
+        font-size: 16px;
+      }
+
+      /* 1. Typography: minimum 16px body & form controls (prevents iOS/Android auto-zoom) */
+      .page-subtitle,
+      .panel-desc,
+      .state-desc,
+      .field-hint,
+      .toolbar-label,
+      .rules-list,
+      .guide-body,
+      .guide-steps li,
+      .do-detail-text,
+      .do-panduan-subtitle,
+      .modal-text,
+      .week-meta,
+      .kia-record-meta,
+      .upload-file-meta,
+      .tb-percent-label {
+        font-size: 1rem;
+      }
+
+      input,
+      select,
+      textarea,
+      .input,
+      .select,
+      .textarea,
+      .disease-input,
+      .do-search-bar .input {
+        font-size: 16px !important;
+      }
+
+      /* 2. Touch targets >= 48px and safe spacing */
+      .btn,
+      .input,
+      .select,
+      .nav-tab,
+      .module-btn,
+      .seg-btn,
+      .kia-jenis-btn,
+      .kia-choice-btn,
+      .password-toggle,
+      .do-modal-close-x,
+      #kiaRefreshDaftarBtn {
+        min-height: 48px !important;
+      }
+
+      .rekap-disease-btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        gap: 8px;
+      }
+
+      .toolbar {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .toolbar-group {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      .week-select,
+      .detail-faskes-select {
+        min-width: 0 !important;
+        width: 100%;
+      }
+
+      .admin-detail-group {
+        width: 100%;
+        gap: 10px;
+      }
+
+      .admin-detail-group .btn {
+        width: 100%;
+      }
+
+      .toolbar > .btn {
+        flex: 1 1 auto;
+      }
+
+      /* 3. Sticky Header + Module Switcher + Active Menu */
+      .sticky-app-chrome {
+        display: block;
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        background: var(--surface);
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.09);
+      }
+
+      .topbar {
+        position: static;
+      }
+
+      .topbar-inner {
+        height: auto;
+        min-height: 0;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .topbar-brand {
+        flex: 1 1 0;
+        min-width: 0;
+        gap: 10px;
+      }
+
+      .brand-logo-header {
+        width: 44px;
+        height: 44px;
+      }
+
+      .topbar-title-main {
+        font-size: 0.94rem;
+        white-space: normal;
+        line-height: 1.15;
+      }
+
+      .topbar-title-sub {
+        font-size: 0.76rem;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      .topbar-title {
+        font-size: 0.86rem;
+        line-height: 1.25;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .topbar-account {
+        flex: 0 0 auto;
+        gap: 6px;
+      }
+
+      #logoutBtn {
+        min-width: 0;
+        min-height: 48px !important;
+        padding: 8px 12px;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-size: 0.9rem;
+      }
+
+      #logoutBtn .logout-text-desktop {
+        display: none;
+      }
+
+      #logoutBtn .logout-text-mobile {
+        display: inline;
+      }
+
+      .module-switcher {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 3px;
+      }
+
+      .module-btn {
+        width: 100%;
+        min-height: 48px !important;
+        padding: 8px 4px;
+        font-size: 0.94rem;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .nav-bar {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .nav-inner {
+        padding: 6px 8px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 4px;
+        overflow-x: visible;
+      }
+
+      .nav-tab {
+        flex: 1 1 calc(33.333% - 4px);
+        min-width: 0;
+        min-height: 48px !important;
+        padding: 6px 4px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        font-size: 0.78rem;
+        line-height: 1.15;
+        white-space: normal;
+        text-align: center;
+        flex-shrink: 1;
+        border-radius: 8px;
+        border-bottom: 2px solid transparent;
+      }
+
+      .nav-tab:nth-child(n+4) {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .nav-tab svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+      }
+
+      .nav-tab[aria-selected="true"] {
+        background: var(--teal-soft);
+        color: var(--teal);
+        border-bottom-color: var(--teal);
+      }
+
+      .mobile-account-strip {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* 4. Page & panel spacing safe for 360px */
+      .main {
+        padding: 14px 12px 32px;
+      }
+
+      .page-header {
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .page-title {
+        font-size: 1.32rem;
+        line-height: 1.28;
+        overflow-wrap: break-word;
+      }
+
+      .panel-header {
+        padding: 14px 14px;
+        gap: 10px;
+      }
+
+      .panel-title {
+        font-size: 1.08rem;
+        overflow-wrap: break-word;
+      }
+
+      .panel-body {
+        padding: 14px;
+      }
+
+      /* 5. Dashboard KPI cards: 2 columns on mobile (even inline auto-fit grids) */
+      .kpi-grid,
+      .kpi-grid[style] {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+        margin-bottom: 16px;
+      }
+
+      .kpi-card {
+        padding: 13px 12px;
+        gap: 4px;
+        min-width: 0;
+      }
+
+      .kpi-label {
+        font-size: 0.88rem;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+      }
+
+      .kpi-value {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+      }
+
+      .kpi-sub {
+        font-size: 0.82rem;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+      }
+
+      /* 6. Forms: single column, label on top, sticky bottom action bar */
+      .form-grid-top,
+      .form-grid-bottom,
+      .kia-form-grid,
+      .preview-summary-grid,
+      .filter-inputs {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.96rem;
+      }
+
+      /* Allow sticky bottom buttons inside form panels */
+      #skdrForm,
+      #ptmPreviewPanel,
+      #kiaDynamicForm,
+      #tbReportForm {
+        overflow: visible;
+      }
+
+      #skdrForm .submit-bar,
+      #ptmPreviewPanel .submit-bar,
+      #kiaDynamicForm .kia-form-actions,
+      #tbReportForm .kia-form-actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 30;
+        background: var(--surface);
+        margin: 16px -14px -14px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        border-top: 1.5px solid var(--border-strong);
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+        border-bottom-left-radius: var(--radius-lg);
+        border-bottom-right-radius: var(--radius-lg);
+        gap: 8px;
+      }
+
+      #skdrForm .submit-bar .total-counter,
+      #ptmPreviewPanel .submit-bar #ptmReadyInfo {
+        font-size: 0.9rem;
+      }
+
+      #skdrForm .submit-bar .total-counter strong {
+        font-size: 1.15rem;
+      }
+
+      #skdrForm .submit-bar > div:last-child,
+      #ptmPreviewPanel .submit-bar > div:last-child {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 8px;
+        width: 100%;
+      }
+
+      #skdrForm .submit-bar .btn,
+      #ptmPreviewPanel .submit-bar .btn,
+      #kiaDynamicForm .kia-form-actions .btn,
+      #tbReportForm .kia-form-actions .btn {
+        flex: 1 1 0;
+        min-width: 0 !important;
+        padding: 10px 10px;
+        font-size: 0.94rem;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      #kiaDynamicForm .kia-form-actions,
+      #tbReportForm .kia-form-actions {
+        display: flex;
+        flex-wrap: nowrap;
+      }
+
+      /* Form SKDR disease list: compact, name left, large number right, big DO info touch target */
+      .disease-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .disease-item {
+        padding: 10px 10px;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .disease-label-wrap {
+        gap: 6px;
+        align-items: center;
+      }
+
+      .disease-label {
+        gap: 8px;
+        align-items: center;
+      }
+
+      .disease-code {
+        min-width: 32px;
+        padding: 4px 4px;
+        font-size: 0.85rem;
+      }
+
+      .disease-name {
+        font-size: 0.98rem;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .disease-info-btn {
+        width: 44px;
+        min-width: 44px;
+        height: 48px;
+        min-height: 48px;
+        border-radius: 10px;
+        margin-top: 0;
+      }
+
+      .disease-info-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .disease-input {
+        width: 72px;
+        min-width: 72px;
+        min-height: 48px;
+        padding: 8px 6px;
+        font-size: 1.15rem !important;
+        text-align: center;
+      }
+
+      /* 7. KIA jenis bar compact & natural scroll (leaves room below 2-row sticky nav) */
+      #kiaJenisBar {
+        position: static;
+        padding: 8px 10px;
+        gap: 6px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+      }
+
+      #kiaJenisBar .kia-jenis-label {
+        display: none;
+      }
+
+      #kiaJenisBar .kia-jenis-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      #kiaJenisBar .kia-jenis-btn {
+        padding: 8px 6px;
+        font-size: 0.86rem;
+        white-space: normal;
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      /* 8. Monitoring card list & Rekap tables on phone */
+      .filter-bar {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+
+      .segmented {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .seg-btn {
+        flex: 1 1 auto;
+        padding: 10px 10px;
+        font-size: 0.88rem;
+        text-align: center;
+      }
+
+      .mon-desktop-table,
+      .pk-desktop-table {
+        display: none;
+      }
+
+      .pk-mobile-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .pk-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      .pk-card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+        overflow-wrap: break-word;
+      }
+
+      .pk-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .pk-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .pk-stat {
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 6px;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .pk-stat-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        line-height: 1.25;
+        overflow-wrap: break-word;
+      }
+
+      .pk-stat-value {
+        font-size: 1.18rem;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pk-stat-green {
+        color: var(--green-text);
+      }
+
+      .pk-stat-red {
+        color: var(--red-text);
+      }
+
+      .pk-stat-muted {
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .mon-mobile-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .mon-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      .mon-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .mon-card-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+        flex: 1 1 0;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .mon-card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+
+      .mon-card-cat {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.3;
+      }
+
+      .mon-card-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .mon-card-bottom strong {
+        color: var(--text);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .mon-card-date,
+      .mon-card-total {
+        white-space: nowrap;
+      }
+
+      .table-wrap {
+        overflow: auto;
+        max-height: 68vh;
+        -webkit-overflow-scrolling: touch;
+        position: relative;
+      }
+
+      table.data-table th,
+      table.data-table td {
+        padding: 11px 10px;
+        font-size: 0.94rem;
+      }
+
+      table.data-table thead th {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--surface-muted);
+      }
+
+      th.num, td.num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .badge,
+      .pd3i-badge {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .badge {
+        padding: 4px 8px;
+        font-size: 0.74rem;
+        line-height: 1.2;
+      }
+
+      #rekapTableContainer .rekap-disease-btn {
+        min-height: 48px;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: break-word;
+        line-height: 1.28;
+      }
+
+      /* SKDR Rekap table: sticky Kode + Nama Penyakit */
+      #rekapTableContainer table.data-table th:nth-child(1),
+      #rekapTableContainer table.data-table td:nth-child(1) {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        width: 44px;
+        min-width: 44px;
+        max-width: 44px;
+        padding-left: 8px;
+        padding-right: 6px;
+        background: var(--surface);
+      }
+
+      #rekapTableContainer table.data-table th:nth-child(2),
+      #rekapTableContainer table.data-table td:nth-child(2) {
+        position: sticky;
+        left: 44px;
+        z-index: 3;
+        min-width: 132px;
+        max-width: 158px;
+        background: var(--surface);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+        overflow-wrap: break-word;
+      }
+
+      #rekapTableContainer table.data-table thead th:nth-child(1),
+      #rekapTableContainer table.data-table thead th:nth-child(2) {
+        z-index: 6;
+        background: var(--surface-muted);
+      }
+
+      #rekapTableContainer table.data-table tfoot td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--teal-soft);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+      }
+
+      #rekapTableContainer table.data-table tbody tr:hover td:nth-child(1),
+      #rekapTableContainer table.data-table tbody tr:hover td:nth-child(2) {
+        background: #F4FBFB;
+      }
+
+      /* Single-label tables: PTM Rekap, KIA Rekap, TB Rekap & Dashboard Kategori */
+      #ptmRekapTableContainer table.data-table th:first-child,
+      #ptmRekapTableContainer table.data-table td:first-child,
+      #kiaRekapTableContainer table.data-table th:first-child,
+      #kiaRekapTableContainer table.data-table td:first-child,
+      #tbRekapTableContainer table.data-table th:first-child,
+      #tbRekapTableContainer table.data-table td:first-child,
+      #dashContent table.data-table th:first-child,
+      #dashContent table.data-table td:first-child,
+      #ptmDashContent table.data-table th:first-child,
+      #ptmDashContent table.data-table td:first-child,
+      #kiaDashContent table.data-table th:first-child,
+      #kiaDashContent table.data-table td:first-child,
+      #tbDashContent table.data-table th:first-child,
+      #tbDashContent table.data-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        min-width: 132px;
+        max-width: 168px;
+        background: var(--surface);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+        overflow-wrap: break-word;
+      }
+
+      #ptmRekapTableContainer table.data-table thead th:first-child,
+      #kiaRekapTableContainer table.data-table thead th:first-child,
+      #tbRekapTableContainer table.data-table thead th:first-child,
+      #dashContent table.data-table thead th:first-child,
+      #ptmDashContent table.data-table thead th:first-child,
+      #kiaDashContent table.data-table thead th:first-child,
+      #tbDashContent table.data-table thead th:first-child {
+        z-index: 6;
+        background: var(--surface-muted);
+      }
+
+      #ptmRekapTableContainer table.data-table tfoot td:first-child,
+      #kiaRekapTableContainer table.data-table tfoot td:first-child,
+      #tbRekapTableContainer table.data-table tfoot td:first-child,
+      #dashContent table.data-table tfoot td:first-child,
+      #ptmDashContent table.data-table tfoot td:first-child,
+      #kiaDashContent table.data-table tfoot td:first-child,
+      #tbDashContent table.data-table tfoot td:first-child,
+      #tbRekapTableContainer table.data-table tr.tb-row-pct td:first-child {
+        background: var(--teal-soft);
+      }
+
+      #ptmRekapTableContainer tbody tr:hover td:first-child,
+      #kiaRekapTableContainer tbody tr:hover td:first-child,
+      #tbRekapTableContainer tbody tr:hover td:first-child {
+        background: #F4FBFB;
+      }
+
+      /* PTM Upload Preview & Rejection tables: sticky col 1 while scrolling horizontally */
+      #ptmPreviewTableWrap table.data-table th:first-child,
+      #ptmPreviewTableWrap table.data-table td:first-child,
+      #ptmUploadResultBanner table.data-table th:first-child,
+      #ptmUploadResultBanner table.data-table td:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--surface);
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.08);
+        white-space: nowrap;
+      }
+
+      #ptmPreviewTableWrap table.data-table thead th:first-child,
+      #ptmUploadResultBanner table.data-table thead th:first-child {
+        z-index: 6;
+        background: var(--surface-muted);
+      }
+
+      #ptmPreviewTableWrap table.data-table tbody tr.row-invalid td:first-child {
+        background: #FEF2F2;
+      }
+
+      /* 9. Modals: nearly full width on phone with big close buttons */
+      .modal-backdrop {
+        padding: 8px;
+        align-items: center;
+      }
+
+      .modal-card,
+      .do-modal-card {
+        width: calc(100vw - 16px);
+        max-width: none;
+        max-height: 92vh;
+        border-radius: 14px;
+      }
+
+      .modal-card {
+        padding: 20px 16px;
+        overflow-y: auto;
+      }
+
+      .do-modal-header {
+        padding: 14px 14px;
+      }
+
+      .do-modal-body {
+        padding: 14px;
+      }
+
+      .do-modal-footer {
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .do-modal-close-x {
+        width: 48px;
+        height: 48px;
+      }
+
+      .modal-actions {
+        gap: 10px;
+      }
+
+      .modal-actions .btn,
+      .do-modal-footer .btn {
+        flex: 1 1 100%;
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .guide-summary {
+        min-height: 60px;
+        padding: 14px 14px;
+      }
+
+      .guide-body {
+        padding: 16px 14px;
+      }
+
+      .footer {
+        padding: 16px 12px;
+        font-size: 0.85rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 4px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2284,14 +3245,17 @@
   <section id="loginScreen" class="login-shell" aria-label="Halaman Login">
     <div class="login-card">
       <div class="login-brand">
-        <div class="brand-emblem" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14M5 12h14"/>
-          </svg>
+        <div class="brand-logo-wrap brand-logo-login">
+          <img id="loginLogoImg" src="%BASE_URL%logo.png" alt="Logo UPT Puskesmas Sananwetan" width="96" height="96" class="brand-logo-img" />
+          <div id="loginLogoFallback" class="brand-emblem brand-logo-fallback" aria-hidden="true" hidden>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </div>
         </div>
         <div>
-          <p class="login-kicker">Sistem Laporan Mingguan SKDR</p>
-          <h1 class="login-title">WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</h1>
+          <p class="login-kicker">Sistem Laporan Jejaring</p>
+          <h1 class="login-title">Pelaporan Jejaring UPT Puskesmas Sananwetan</h1>
         </div>
       </div>
 
@@ -2339,15 +3303,22 @@
 
   <!-- ================= MAIN APP (Hidden until logged in) ================= -->
   <div id="appShell" hidden>
+    <div id="stickyAppChrome" class="sticky-app-chrome">
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#dashboard" id="brandHomeLink" class="topbar-brand">
-          <div class="brand-emblem brand-emblem-sm" style="background:rgba(255,255,255,0.18)" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14M5 12h14"/>
-            </svg>
-          </div>
-          <span class="topbar-title">WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
+          <span class="brand-logo-wrap brand-logo-header">
+            <img id="headerLogoImg" src="%BASE_URL%logo.png" alt="Logo UPT Puskesmas Sananwetan" width="52" height="52" class="brand-logo-img" />
+            <span id="headerLogoFallback" class="brand-emblem brand-logo-fallback" style="background:rgba(255,255,255,0.18)" aria-hidden="true" hidden>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </span>
+          </span>
+          <span class="topbar-title-group">
+            <span class="topbar-title-main">Pelaporan Jejaring</span>
+            <span class="topbar-title-sub">UPT Puskesmas Sananwetan</span>
+          </span>
         </a>
 
         <div class="module-switcher" role="group" aria-label="Pilih Modul Pelaporan">
@@ -2359,20 +3330,16 @@
 
         <div class="topbar-account">
           <span id="headerAccountName" class="account-name"></span>
-          <button type="button" id="logoutBtn" class="btn btn-ghost-light" aria-label="Logout">
+          <button type="button" id="logoutBtn" class="btn btn-ghost-light" aria-label="Keluar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
             </svg>
-            <span>Logout</span>
+            <span class="logout-text-desktop">Logout</span>
+            <span class="logout-text-mobile">Keluar</span>
           </button>
         </div>
       </div>
     </header>
-
-    <div class="mobile-account-strip">
-      <span>Akun: <strong id="mobileAccountName" style="color:var(--text)"></strong></span>
-      <span id="mobileAccountRole"></span>
-    </div>
 
     <nav id="navSkdr" class="nav-bar" aria-label="Menu Utama SKDR">
       <div class="nav-inner" role="tablist">
@@ -2513,6 +3480,12 @@
         </button>
       </div>
     </nav>
+    </div> <!-- /#stickyAppChrome -->
+
+    <div class="mobile-account-strip">
+      <span>Akun: <strong id="mobileAccountName" style="color:var(--text)"></strong></span>
+      <span id="mobileAccountRole"></span>
+    </div>
 
     <main class="main">
       <div id="moduleSkdr">
@@ -2683,7 +3656,7 @@
               </div>
               <div class="field" style="margin-bottom:0">
                 <label for="formNoWa">No. WhatsApp</label>
-                <input id="formNoWa" type="tel" class="input" placeholder="Contoh: 081234567890 (opsional)" />
+                <input id="formNoWa" type="tel" inputmode="tel" class="input" placeholder="Contoh: 081234567890 (opsional)" />
               </div>
             </div>
 
@@ -3988,12 +4961,13 @@
         </div>
       </section>
     </main>
-
-    <footer class="footer">
-      <span>WEB PELAPORAN JEJARING UPT PUSKESMAS SANANWETAN</span>
-      <span>Surveilans SKDR Mingguan &amp; PTM Bulanan</span>
-    </footer>
   </div>
+
+  <footer class="footer">
+    <span>&copy; <span id="footerYear">2026</span> UPT Puskesmas Sananwetan</span>
+    <span>Web Pelaporan Jejaring: SKDR &bull; PTM &bull; KIA &bull; TB</span>
+    <span>Dikembangkan oleh Widodo Suprianto A.Md.Kep, Petugas Surveilans</span>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -4054,10 +5028,35 @@
   </div>
 
   <script type="module">
+    const baseUrl = import.meta.env.BASE_URL;
     const tplLink = document.getElementById("ptmTemplateLink");
     if (tplLink) {
-      tplLink.href = import.meta.env.BASE_URL + "Template_Laporan_PTM_Jejaring_Sananwetan.xlsx";
+      tplLink.href = baseUrl + "Template_Laporan_PTM_Jejaring_Sananwetan.xlsx";
       tplLink.setAttribute("download", "Template_Laporan_PTM_Jejaring_Sananwetan.xlsx");
+    }
+    const logoUrl = baseUrl + "logo.png";
+    for (const [imgId, fbId] of [
+      ["loginLogoImg", "loginLogoFallback"],
+      ["headerLogoImg", "headerLogoFallback"]
+    ]) {
+      const img = document.getElementById(imgId);
+      const fb = document.getElementById(fbId);
+      if (!img || !fb) continue;
+      const showFallback = () => {
+        img.hidden = true;
+        fb.hidden = false;
+      };
+      img.addEventListener("error", showFallback, { once: true });
+      if (img.getAttribute("src") !== logoUrl) {
+        img.src = logoUrl;
+      }
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+      }
+    }
+    const yearEl = document.getElementById("footerYear");
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
     }
   </script>
 
@@ -5205,6 +6204,49 @@
           )
           .join("");
 
+        const cardsHtml = list
+          .map(
+            (k) => `
+            <div class="pk-card">
+              <div class="pk-card-title">${esc(k.kategori)}</div>
+              <div class="pk-grid-3">
+                <div class="pk-stat">
+                  <span class="pk-stat-label">Total Faskes</span>
+                  <span class="pk-stat-value">${formatInt(k.total)}</span>
+                </div>
+                <div class="pk-stat">
+                  <span class="pk-stat-label">Lengkap</span>
+                  <span class="pk-stat-value pk-stat-green">${formatInt(k.lengkap)}</span>
+                </div>
+                <div class="pk-stat">
+                  <span class="pk-stat-label">Tidak Lengkap</span>
+                  <span class="pk-stat-value ${k.tidakLengkap > 0 ? "pk-stat-red" : "pk-stat-muted"}">${formatInt(k.tidakLengkap)}</span>
+                </div>
+              </div>
+              <div class="pk-grid-2">
+                <div class="pk-stat">
+                  <span class="pk-stat-label">Tepat Waktu</span>
+                  <span class="pk-stat-value pk-stat-green">${formatInt(k.tepat)}</span>
+                </div>
+                <div class="pk-stat">
+                  <span class="pk-stat-label">Tidak Tepat Waktu</span>
+                  <span class="pk-stat-value ${k.tidakTepat > 0 ? "pk-stat-red" : "pk-stat-muted"}">${formatInt(k.tidakTepat)}</span>
+                </div>
+              </div>
+              <div class="pk-grid-2">
+                <div class="pk-stat">
+                  <span class="pk-stat-label">% Kelengkapan</span>
+                  <span class="pk-stat-value">${esc(k.persenLengkap)}</span>
+                </div>
+                <div class="pk-stat">
+                  <span class="pk-stat-label">% Tepat Waktu</span>
+                  <span class="pk-stat-value">${esc(k.persenTepat)}</span>
+                </div>
+              </div>
+            </div>`
+          )
+          .join("");
+
         return `
           <div class="panel">
             <div class="panel-header">
@@ -5213,7 +6255,7 @@
                 <p class="panel-desc">Distribusi kelengkapan dan ketepatan waktu berdasarkan kategori fasilitas kesehatan.</p>
               </div>
             </div>
-            <div class="table-wrap">
+            <div class="table-wrap pk-desktop-table">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -5230,6 +6272,7 @@
                 <tbody>${rowsHtml}</tbody>
               </table>
             </div>
+            <div class="pk-mobile-cards">${cardsHtml}</div>
           </div>`;
       }
 
@@ -5451,8 +6494,34 @@
           })
           .join("");
 
+        const cardsHtml = filtered
+          .map((row) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglLapor = normalizeDate(row.tgl_lapor) || "-";
+            const totalKasus = row.total_kasus !== null && row.total_kasus !== undefined && row.total_kasus !== "" ? formatInt(row.total_kasus) : "-";
+            return `
+              <div class="mon-card">
+                <div class="mon-card-top">
+                  <div class="mon-card-name">${esc(row.nama_faskes || "-")}</div>
+                  <span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span>
+                </div>
+                <div class="mon-card-meta">
+                  <span class="mon-card-cat">${esc(row.kategori || "-")}</span>
+                  <span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span>
+                </div>
+                <div class="mon-card-bottom">
+                  <span class="mon-card-date">Tgl lapor: <strong>${esc(tglLapor)}</strong></span>
+                  <span class="mon-card-total">Total kasus: <strong>${esc(totalKasus)}</strong></span>
+                </div>
+              </div>`;
+          })
+          .join("");
+
         tblEl.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap mon-desktop-table">
             <table class="data-table">
               <thead>
                 <tr>
@@ -5469,6 +6538,7 @@
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
+          <div class="mon-mobile-cards">${cardsHtml}</div>
           <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
       }
 
@@ -8129,8 +9199,34 @@
           })
           .join("");
 
+        const cardsHtml = filtered
+          .map((row) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglUp = normalizeDate(row.tgl_upload_pertama) || "-";
+            const totPasien = toNum(row.total_pasien);
+            return `
+              <div class="mon-card">
+                <div class="mon-card-top">
+                  <div class="mon-card-name">${esc(row.nama_faskes || "-")}</div>
+                  <span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span>
+                </div>
+                <div class="mon-card-meta">
+                  <span class="mon-card-cat">${esc(row.kategori || "-")}</span>
+                  <span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span>
+                </div>
+                <div class="mon-card-bottom">
+                  <span class="mon-card-date">Tgl lapor: <strong>${esc(tglUp)}</strong></span>
+                  <span class="mon-card-total">Total pasien: <strong>${formatInt(totPasien)}</strong></span>
+                </div>
+              </div>`;
+          })
+          .join("");
+
         tblEl.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap mon-desktop-table">
             <table class="data-table" style="min-width:860px">
               <thead>
                 <tr>
@@ -8148,6 +9244,7 @@
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
+          <div class="mon-mobile-cards">${cardsHtml}</div>
           <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
       }
 
@@ -9731,8 +10828,34 @@
           })
           .join("");
 
+        const cardsHtml = filtered
+          .map((row) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglPertama = normalizeDate(row.tgl_lapor_pertama) || "-";
+            const totalRow = toNum(row.total);
+            return `
+              <div class="mon-card">
+                <div class="mon-card-top">
+                  <div class="mon-card-name">${esc(row.nama_faskes || "-")}</div>
+                  <span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span>
+                </div>
+                <div class="mon-card-meta">
+                  <span class="mon-card-cat">${esc(row.kategori || "-")}</span>
+                  <span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span>
+                </div>
+                <div class="mon-card-bottom">
+                  <span class="mon-card-date">Tgl lapor: <strong>${esc(tglPertama)}</strong></span>
+                  <span class="mon-card-total">${esc(meta.totalLabel)}: <strong>${formatInt(totalRow)}</strong></span>
+                </div>
+              </div>`;
+          })
+          .join("");
+
         tblEl.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap mon-desktop-table">
             <table class="data-table" style="min-width:820px">
               <thead>
                 <tr>
@@ -9749,6 +10872,7 @@
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
+          <div class="mon-mobile-cards">${cardsHtml}</div>
           <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
       }
 
@@ -10798,8 +11922,35 @@
           })
           .join("");
 
+        const cardsHtml = filtered
+          .map((row) => {
+            const stLengkap = String(row.status_kelengkapan || "TIDAK LENGKAP").trim().toUpperCase();
+            const isLengkap = stLengkap === "LENGKAP";
+            const stTepat = String(row.status_tepat_waktu || "TIDAK TEPAT WAKTU").trim().toUpperCase();
+            const isTepat = stTepat === "TEPAT WAKTU";
+            const tglPertama = normalizeDate(row.tgl_lapor_pertama) || "-";
+            const scr = toNum(row.jumlah_discreening);
+            const terd = toNum(row.jumlah_terduga);
+            return `
+              <div class="mon-card">
+                <div class="mon-card-top">
+                  <div class="mon-card-name">${esc(row.nama_faskes || "-")}</div>
+                  <span class="badge ${isLengkap ? "badge-green" : "badge-red"}">${esc(stLengkap)}</span>
+                </div>
+                <div class="mon-card-meta">
+                  <span class="mon-card-cat">${esc(row.kategori || "-")}</span>
+                  <span class="badge ${isTepat ? "badge-green" : "badge-red"}">${esc(stTepat)}</span>
+                </div>
+                <div class="mon-card-bottom">
+                  <span class="mon-card-date">Tgl lapor: <strong>${esc(tglPertama)}</strong></span>
+                  <span class="mon-card-total">Discreening: <strong>${formatInt(scr)}</strong> &middot; Terduga: <strong>${formatInt(terd)}</strong></span>
+                </div>
+              </div>`;
+          })
+          .join("");
+
         tblEl.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap mon-desktop-table">
             <table class="data-table" style="min-width:940px">
               <thead>
                 <tr>
@@ -10818,6 +11969,7 @@
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
+          <div class="mon-mobile-cards">${cardsHtml}</div>
           <div class="table-caption-bar">Menampilkan ${formatInt(filtered.length)} dari ${formatInt(allRows.length)} fasilitas kesehatan.</div>`;
       }
 
@@ -10947,10 +12099,37 @@
       }
 
       /* ================= INIT ================= */
+      function initStickyChromeOffset() {
+        const chrome = $("stickyAppChrome");
+        const kiaJenis = $("kiaJenisBar");
+        const sync = () => {
+          if (chrome) {
+            const h = chrome.getBoundingClientRect().height;
+            if (h > 0) {
+              document.documentElement.style.setProperty("--sticky-chrome-h", `${Math.round(h)}px`);
+            }
+          }
+          if (kiaJenis) {
+            const jh = kiaJenis.getBoundingClientRect().height;
+            if (jh > 0) {
+              document.documentElement.style.setProperty("--kia-jenis-h", `${Math.round(jh)}px`);
+            }
+          }
+        };
+        sync();
+        if (typeof ResizeObserver !== "undefined") {
+          const ro = new ResizeObserver(sync);
+          if (chrome) ro.observe(chrome);
+          if (kiaJenis) ro.observe(kiaJenis);
+        }
+        window.addEventListener("resize", sync, { passive: true });
+      }
+
       function init() {
         buildDiseaseInputs();
         renderDoPanduanList("");
         bindEvents();
+        initStickyChromeOffset();
 
         const existingSession = loadSession();
         if (existingSession && existingSession.token) {
