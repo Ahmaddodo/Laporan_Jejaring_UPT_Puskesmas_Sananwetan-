@@ -9,7 +9,12 @@
   <meta property="og:description" content="Aplikasi pelaporan jejaring UPT Puskesmas Sananwetan (SKDR, PTM, KIA, TB)." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0F766E" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Jejaring Sananwetan" />
+  <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
   <link rel="icon" href="%BASE_URL%favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
@@ -2364,6 +2369,112 @@
       display: none;
     }
 
+    /* ================= PWA INSTALL UI ================= */
+    .pwa-install-wrap {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .pwa-install-wrap[hidden],
+    .pwa-header-btn[hidden],
+    .pwa-app-banner[hidden],
+    .pwa-ios-hint[hidden],
+    .pwa-banner-install-btn[hidden],
+    .pwa-banner-ios-text[hidden] {
+      display: none !important;
+    }
+
+    .pwa-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .pwa-ios-hint {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      width: 100%;
+    }
+
+    .pwa-app-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--teal-soft);
+      border-bottom: 1px solid var(--teal-border);
+      color: var(--teal-darker);
+      font-size: 0.9rem;
+    }
+
+    .pwa-banner-ios-text {
+      flex: 1 1 auto;
+      line-height: 1.35;
+    }
+
+    .pwa-banner-install-btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+    }
+
+    .pwa-banner-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--teal-border);
+      background: var(--surface);
+      color: var(--teal-darker);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pwa-banner-close:hover {
+      background: #CCFBF1;
+    }
+
+    @media (min-width: 768px) {
+      .pwa-app-banner.pwa-mobile-only {
+        display: none !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .pwa-header-btn {
+        display: none !important;
+      }
+
+      .pwa-banner-close {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+      }
+
+      .pwa-banner-install-btn,
+      #pwaLoginInstallBtn {
+        min-height: 48px;
+      }
+    }
+
     /* ================= MOBILE OPTIMIZATION (<= 767px ONLY) ================= */
     @media (max-width: 767px) {
       html, body {
@@ -3298,6 +3409,18 @@
       <div class="login-footer-note">
         Autentikasi diverifikasi langsung oleh server UPT Puskesmas Sananwetan.
       </div>
+
+      <div id="pwaLoginWrap" class="pwa-install-wrap" hidden>
+        <button type="button" id="pwaLoginInstallBtn" class="btn btn-secondary btn-full" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Pasang Aplikasi
+        </button>
+        <p id="pwaLoginIosHint" class="pwa-ios-hint" hidden>
+          Untuk memasang di iPhone: ketuk <strong>Bagikan, lalu Tambah ke Layar Utama</strong>.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -3329,6 +3452,12 @@
         </div>
 
         <div class="topbar-account">
+          <button type="button" id="pwaHeaderInstallBtn" class="btn btn-ghost-light pwa-header-btn" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Pasang Aplikasi
+          </button>
           <span id="headerAccountName" class="account-name"></span>
           <button type="button" id="logoutBtn" class="btn btn-ghost-light" aria-label="Keluar">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -3485,6 +3614,23 @@
     <div class="mobile-account-strip">
       <span>Akun: <strong id="mobileAccountName" style="color:var(--text)"></strong></span>
       <span id="mobileAccountRole"></span>
+    </div>
+
+    <div id="pwaAppBanner" class="pwa-app-banner pwa-mobile-only" role="region" aria-label="Pasang Aplikasi" hidden>
+      <button type="button" id="pwaBannerInstallBtn" class="btn btn-primary pwa-banner-install-btn" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Pasang Aplikasi
+      </button>
+      <span id="pwaBannerIosText" class="pwa-banner-ios-text" hidden>
+        Pasang di iPhone: ketuk <strong>Bagikan, lalu Tambah ke Layar Utama</strong>.
+      </span>
+      <button type="button" id="pwaBannerCloseBtn" class="pwa-banner-close" aria-label="Tutup petunjuk pasang aplikasi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
 
     <main class="main">
@@ -5058,6 +5204,152 @@
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
     }
+
+    // ================= PWA: SERVICE WORKER & INSTALL PROMPT =================
+    if ("serviceWorker" in navigator) {
+      const hadController = Boolean(navigator.serviceWorker.controller);
+      let reloadingForSw = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || reloadingForSw) return;
+        reloadingForSw = true;
+        window.location.reload();
+      });
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register(baseUrl + "sw.js", { scope: baseUrl })
+          .then((reg) => {
+            if (typeof reg.update === "function") {
+              reg.update().catch(() => {});
+            }
+          })
+          .catch(() => {});
+      });
+    }
+
+    (function initPwaInstall() {
+      const DISMISS_KEY = "pwa_banner_dismissed_v1";
+      const loginWrap = document.getElementById("pwaLoginWrap");
+      const loginInstallBtn = document.getElementById("pwaLoginInstallBtn");
+      const loginIosHint = document.getElementById("pwaLoginIosHint");
+      const headerInstallBtn = document.getElementById("pwaHeaderInstallBtn");
+      const appBanner = document.getElementById("pwaAppBanner");
+      const bannerInstallBtn = document.getElementById("pwaBannerInstallBtn");
+      const bannerIosText = document.getElementById("pwaBannerIosText");
+      const bannerCloseBtn = document.getElementById("pwaBannerCloseBtn");
+
+      let deferredPrompt = null;
+      let isInstalled =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      let bannerDismissed = false;
+      try {
+        bannerDismissed = sessionStorage.getItem(DISMISS_KEY) === "1";
+      } catch (_err) {
+        bannerDismissed = false;
+      }
+
+      const ua = window.navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+      const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+      const isIOSSafari = isIOS && isSafari;
+
+      function syncInstallUI() {
+        if (isInstalled) {
+          if (loginWrap) loginWrap.hidden = true;
+          if (loginInstallBtn) loginInstallBtn.hidden = true;
+          if (loginIosHint) loginIosHint.hidden = true;
+          if (headerInstallBtn) headerInstallBtn.hidden = true;
+          if (appBanner) appBanner.hidden = true;
+          return;
+        }
+
+        if (deferredPrompt) {
+          if (loginWrap) loginWrap.hidden = false;
+          if (loginInstallBtn) loginInstallBtn.hidden = false;
+          if (loginIosHint) loginIosHint.hidden = true;
+          if (headerInstallBtn) headerInstallBtn.hidden = false;
+          if (appBanner) appBanner.hidden = bannerDismissed;
+          if (bannerInstallBtn) bannerInstallBtn.hidden = false;
+          if (bannerIosText) bannerIosText.hidden = true;
+          return;
+        }
+
+        if (isIOSSafari) {
+          if (loginWrap) loginWrap.hidden = false;
+          if (loginInstallBtn) loginInstallBtn.hidden = true;
+          if (loginIosHint) loginIosHint.hidden = false;
+          if (headerInstallBtn) headerInstallBtn.hidden = true;
+          if (appBanner) appBanner.hidden = bannerDismissed;
+          if (bannerInstallBtn) bannerInstallBtn.hidden = true;
+          if (bannerIosText) bannerIosText.hidden = false;
+          return;
+        }
+
+        if (loginWrap) loginWrap.hidden = true;
+        if (headerInstallBtn) headerInstallBtn.hidden = true;
+        if (appBanner) appBanner.hidden = true;
+      }
+
+      async function handleInstallClick() {
+        if (!deferredPrompt) return;
+        const promptEvent = deferredPrompt;
+        deferredPrompt = null;
+        try {
+          await promptEvent.prompt();
+          const choice = await promptEvent.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            isInstalled = true;
+          }
+        } catch (_err) {
+          // Abaikan bila dialog dibatalkan browser
+        }
+        syncInstallUI();
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        bannerDismissed = false;
+        syncInstallUI();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        isInstalled = true;
+        deferredPrompt = null;
+        syncInstallUI();
+      });
+
+      if (window.matchMedia) {
+        const mq = window.matchMedia("(display-mode: standalone)");
+        const onModeChange = (ev) => {
+          if (ev.matches) {
+            isInstalled = true;
+            deferredPrompt = null;
+            syncInstallUI();
+          }
+        };
+        if (typeof mq.addEventListener === "function") {
+          mq.addEventListener("change", onModeChange);
+        }
+      }
+
+      if (loginInstallBtn) loginInstallBtn.addEventListener("click", handleInstallClick);
+      if (headerInstallBtn) headerInstallBtn.addEventListener("click", handleInstallClick);
+      if (bannerInstallBtn) bannerInstallBtn.addEventListener("click", handleInstallClick);
+      if (bannerCloseBtn) {
+        bannerCloseBtn.addEventListener("click", () => {
+          bannerDismissed = true;
+          try {
+            sessionStorage.setItem(DISMISS_KEY, "1");
+          } catch (_err) {
+            // abaikan
+          }
+          syncInstallUI();
+        });
+      }
+
+      syncInstallUI();
+    })();
   </script>
 
   <script>
