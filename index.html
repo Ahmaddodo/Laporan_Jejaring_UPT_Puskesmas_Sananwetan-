@@ -2369,6 +2369,10 @@
       display: none;
     }
 
+    .rekap-mobile-cards {
+      display: none;
+    }
+
     /* ================= PWA INSTALL UI ================= */
     .pwa-install-wrap {
       margin-top: 14px;
@@ -2964,8 +2968,336 @@
       }
 
       .mon-desktop-table,
-      .pk-desktop-table {
+      .pk-desktop-table,
+      .rekap-desktop-table {
         display: none;
+      }
+
+      /* Mobile Rekap tabs: zero horizontal page scroll, vertical full-width filters & buttons */
+      #tab-rekap,
+      #ptm-tab-rekap,
+      #kia-tab-rekap,
+      #tb-tab-rekap {
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      #tab-rekap .toolbar,
+      #ptm-tab-rekap .toolbar,
+      #kia-tab-rekap .toolbar,
+      #tb-tab-rekap .toolbar,
+      #tab-rekap .admin-detail-group,
+      #ptm-tab-rekap .admin-detail-group,
+      #kia-tab-rekap .admin-detail-group,
+      #tb-tab-rekap .admin-detail-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+      }
+
+      #tab-rekap .admin-detail-group[hidden],
+      #ptm-tab-rekap .admin-detail-group[hidden],
+      #kia-tab-rekap .admin-detail-group[hidden],
+      #tb-tab-rekap .admin-detail-group[hidden] {
+        display: none !important;
+      }
+
+      #tab-rekap .toolbar .toolbar-group,
+      #ptm-tab-rekap .toolbar .toolbar-group,
+      #kia-tab-rekap .toolbar .toolbar-group,
+      #tb-tab-rekap .toolbar .toolbar-group,
+      #tab-rekap .toolbar .btn,
+      #ptm-tab-rekap .toolbar .btn,
+      #kia-tab-rekap .toolbar .btn,
+      #tb-tab-rekap .toolbar .btn,
+      #tab-rekap .toolbar .select,
+      #ptm-tab-rekap .toolbar .select,
+      #kia-tab-rekap .toolbar .select,
+      #tb-tab-rekap .toolbar .select {
+        width: 100%;
+        min-width: 0 !important;
+        max-width: 100%;
+      }
+
+      .rekap-mobile-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 10px;
+      }
+
+      .rekap-card {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        padding: 9px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 14px;
+        line-height: 1.3;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
+      .rekap-card.is-zero {
+        opacity: 0.56;
+        background: var(--surface-muted);
+      }
+
+      .rekap-card.rekap-card-summary,
+      .rekap-card.rekap-card-pct {
+        background: var(--teal-soft);
+        border-color: var(--teal-border);
+        opacity: 1;
+      }
+
+      .rekap-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .rekap-card-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .rekap-card-code {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        padding: 3px 6px;
+        border-radius: 6px;
+        background: var(--teal-soft);
+        color: var(--teal-dark);
+        border: 1px solid var(--teal-border);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.1;
+        flex-shrink: 0;
+      }
+
+      .rekap-card.is-zero .rekap-card-code {
+        background: #E2E8F0;
+        border-color: #CBD5E1;
+        color: #475569;
+      }
+
+      .rekap-card-name,
+      .rekap-card-name-btn {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.25;
+        text-align: left;
+        flex: 1 1 0;
+        min-width: 0;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .rekap-card-name-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .rekap-card-name-btn:active {
+        color: var(--teal);
+      }
+
+      .rekap-card-total-box {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 44px;
+      }
+
+      .rekap-card-total-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .rekap-card-total-val {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--teal-dark);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rekap-card.is-zero .rekap-card-total-val {
+        color: var(--text-muted);
+      }
+
+      .rekap-card-pct .rekap-card-total-val {
+        font-size: 16px;
+      }
+
+      .rekap-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .rekap-cat-box {
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 5px 4px;
+        text-align: center;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .rekap-card-summary .rekap-cat-box,
+      .rekap-card-pct .rekap-cat-box {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: var(--teal-border);
+      }
+
+      .rekap-cat-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-muted);
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .rekap-cat-val {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rekap-cat-val.is-zero-num {
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+
+      .rekap-detail-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 36px !important;
+        padding: 5px 9px;
+        border-radius: 6px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-muted);
+        color: var(--teal-dark);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        font-family: inherit;
+      }
+
+      .rekap-detail-toggle svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        transition: transform 160ms ease;
+      }
+
+      .rekap-detail-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
+      .rekap-detail-panel {
+        padding: 7px 9px;
+        border-radius: 6px;
+        background: #F8FAFC;
+        border: 1px solid var(--border);
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .rekap-detail-panel[hidden] {
+        display: none !important;
+      }
+
+      .rekap-detail-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .rekap-detail-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .rekap-detail-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .rekap-detail-faskes {
+        color: var(--text);
+        font-size: 14px;
+        min-width: 0;
+        overflow-wrap: break-word;
+      }
+
+      .rekap-detail-count {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--teal-dark);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+
+      .rekap-detail-empty,
+      .rekap-detail-note {
+        font-size: 13px;
+        color: var(--text-muted);
+        line-height: 1.35;
+      }
+
+      .rekap-detail-note {
+        margin-top: 6px;
+        padding-top: 5px;
+        border-top: 1px solid var(--border);
+      }
+
+      .rekap-empty-card {
+        padding: 18px 12px;
+        text-align: center;
+        font-size: 14px;
+        color: var(--text-muted);
+        background: var(--surface-muted);
+        border: 1px dashed var(--border-strong);
+        border-radius: 10px;
       }
 
       .pk-mobile-cards {
@@ -6178,6 +6510,9 @@
 
         state.loadingWeek = true;
         state.weekError = "";
+        skdrRekapDetailCache.key = "";
+        skdrRekapDetailCache.rows = null;
+        skdrRekapDetailCache.promise = null;
         updateWeekMetaBanners();
         renderDashboard();
         renderMonitoring();
@@ -6876,6 +7211,169 @@
         return { cols, rows, totals };
       }
 
+      const skdrRekapDetailCache = { key: "", rows: null, promise: null };
+
+      function buildRekapCatGrid(pkm, tpmd, klinik, bpm, isPercent) {
+        const fmt = (v) => (isPercent ? esc(v) : formatInt(v));
+        const zeroCls = (v) => (!isPercent && toNum(v) === 0 ? " is-zero-num" : "");
+        return `
+          <div class="rekap-cat-grid">
+            <div class="rekap-cat-box">
+              <span class="rekap-cat-label">Puskesmas</span>
+              <span class="rekap-cat-val${zeroCls(pkm)}">${fmt(pkm)}</span>
+            </div>
+            <div class="rekap-cat-box">
+              <span class="rekap-cat-label">TPMD</span>
+              <span class="rekap-cat-val${zeroCls(tpmd)}">${fmt(tpmd)}</span>
+            </div>
+            <div class="rekap-cat-box">
+              <span class="rekap-cat-label">Klinik</span>
+              <span class="rekap-cat-val${zeroCls(klinik)}">${fmt(klinik)}</span>
+            </div>
+            <div class="rekap-cat-box">
+              <span class="rekap-cat-label">BPM</span>
+              <span class="rekap-cat-val${zeroCls(bpm)}">${fmt(bpm)}</span>
+            </div>
+          </div>`;
+      }
+
+      function normalizeKeyText(s) {
+        return String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+      }
+
+      function extractSkdrFaskesForDisease(rows, kode, nama) {
+        if (!Array.isArray(rows) || !rows.length) return { matched: false, items: [] };
+        const sampleKeys = Object.keys(rows[0] || {});
+        const kodeUp = String(kode || "").trim().toUpperCase();
+        const namaNorm = normalizeKeyText(nama);
+        const prefixRe = new RegExp("^" + kodeUp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:[\\s_:\\-\\.]|$)");
+
+        let colKey = sampleKeys.find((k) => String(k).trim().toUpperCase() === kodeUp);
+        if (!colKey) {
+          colKey = sampleKeys.find((k) => prefixRe.test(String(k).trim().toUpperCase()) && !/^id_|^kode|^total|^tgl|^waktu|^minggu|^tahun|^nama|^kategori/i.test(k));
+        }
+        if (!colKey && namaNorm) {
+          colKey = sampleKeys.find((k) => normalizeKeyText(k) === namaNorm);
+        }
+        if (!colKey) return { matched: false, items: [] };
+
+        const map = new Map();
+        for (const row of rows) {
+          if (!row || typeof row !== "object") continue;
+          const val = toNum(row[colKey]);
+          if (val <= 0) continue;
+          const fName = String(row.nama_faskes || row.faskes || row.nama_pelapor || row.id_pelapor || "-").trim() || "-";
+          map.set(fName, (map.get(fName) || 0) + val);
+        }
+        const items = Array.from(map.entries())
+          .map(([faskes, jumlah]) => ({ faskes, jumlah }))
+          .sort((a, b) => b.jumlah - a.jumlah || a.faskes.localeCompare(b.faskes, "id"));
+        return { matched: true, items };
+      }
+
+      async function toggleSkdrRekapDetail(btn) {
+        const card = btn.closest(".rekap-card");
+        if (!card) return;
+        const panel = card.querySelector(".rekap-detail-panel");
+        if (!panel) return;
+
+        const isOpen = btn.getAttribute("aria-expanded") === "true";
+        if (isOpen) {
+          btn.setAttribute("aria-expanded", "false");
+          panel.hidden = true;
+          return;
+        }
+
+        btn.setAttribute("aria-expanded", "true");
+        panel.hidden = false;
+
+        const kode = btn.getAttribute("data-kode") || "";
+        const nama = btn.getAttribute("data-nama") || "";
+        const total = toNum(btn.getAttribute("data-total"));
+
+        if (total <= 0) {
+          panel.innerHTML = `<div class="rekap-detail-empty">Semua nihil</div>`;
+          return;
+        }
+
+        const rawRekap = (state.rekap && state.rekap[kode]) || {};
+        const rawRincian = rawRekap.rincian || rawRekap.faskes || rawRekap.per_faskes;
+        if (Array.isArray(rawRincian)) {
+          const items = rawRincian
+            .map((it) => ({
+              faskes: String((it && (it.nama_faskes || it.faskes || it.nama)) || "-"),
+              jumlah: toNum(it && (it.jumlah !== undefined ? it.jumlah : it.total))
+            }))
+            .filter((it) => it.jumlah > 0)
+            .sort((a, b) => b.jumlah - a.jumlah || a.faskes.localeCompare(b.faskes, "id"));
+          panel.innerHTML = items.length
+            ? `<div class="rekap-detail-list">${items.map((it) => `<div class="rekap-detail-row"><span class="rekap-detail-faskes">${esc(it.faskes)}</span><span class="rekap-detail-count">${formatInt(it.jumlah)}</span></div>`).join("")}</div>`
+            : `<div class="rekap-detail-empty">Semua nihil</div>`;
+          return;
+        }
+
+        if (isAdminSession(state.session)) {
+          const week = getSelectedWeek();
+          if (!week) {
+            panel.innerHTML = `<div class="rekap-detail-empty">Pilih minggu epidemiologi terlebih dahulu.</div>`;
+            return;
+          }
+          const cacheKey = `${week.tahun}-M${week.minggu_ke}`;
+          panel.innerHTML = `<div class="rekap-detail-empty">Memuat rincian faskes...</div>`;
+          try {
+            if (skdrRekapDetailCache.key !== cacheKey || !skdrRekapDetailCache.rows) {
+              if (skdrRekapDetailCache.key !== cacheKey || !skdrRekapDetailCache.promise) {
+                skdrRekapDetailCache.key = cacheKey;
+                skdrRekapDetailCache.promise = apiGet({
+                  action: "detail",
+                  tahun: week.tahun,
+                  minggu: week.minggu_ke
+                }).then((res) => {
+                  const arr = Array.isArray(res) ? res : [];
+                  if (skdrRekapDetailCache.key === cacheKey) {
+                    skdrRekapDetailCache.rows = arr;
+                  }
+                  return arr;
+                }).catch((err) => {
+                  if (skdrRekapDetailCache.key === cacheKey) {
+                    skdrRekapDetailCache.promise = null;
+                  }
+                  throw err;
+                });
+              }
+              await skdrRekapDetailCache.promise;
+            }
+            const parsed = extractSkdrFaskesForDisease(skdrRekapDetailCache.rows, kode, nama);
+            if (parsed.matched && parsed.items.length) {
+              panel.innerHTML = `<div class="rekap-detail-list">${parsed.items.map((it) => `<div class="rekap-detail-row"><span class="rekap-detail-faskes">${esc(it.faskes)}</span><span class="rekap-detail-count">${formatInt(it.jumlah)}</span></div>`).join("")}</div>`;
+            } else if (parsed.matched) {
+              panel.innerHTML = `<div class="rekap-detail-empty">Semua nihil</div>`;
+            } else {
+              panel.innerHTML = `<div class="rekap-detail-empty">Rincian nama faskes per penyakit tidak tersedia dari respons server.</div>`;
+            }
+          } catch (err) {
+            panel.innerHTML = `<div class="rekap-detail-empty">${esc((err && err.message) || "Gagal memuat rincian faskes.")}</div>`;
+          }
+          return;
+        }
+
+        const catEntries = [
+          ["UPT Puskesmas", toNum(rawRekap["UPT Puskesmas"])],
+          ["TPMD", toNum(rawRekap["TPMD"])],
+          ["Klinik Pratama", toNum(rawRekap["Klinik Pratama"])],
+          ["BPM", toNum(rawRekap["BPM"])]
+        ].filter(([, v]) => v > 0);
+        if (!catEntries.length) {
+          panel.innerHTML = `<div class="rekap-detail-empty">Semua nihil</div>`;
+          return;
+        }
+        panel.innerHTML = `
+          <div class="rekap-detail-list">
+            ${catEntries.map(([label, v]) => `<div class="rekap-detail-row"><span class="rekap-detail-faskes">${esc(label)}</span><span class="rekap-detail-count">${formatInt(v)}</span></div>`).join("")}
+          </div>
+          <div class="rekap-detail-note">Rincian nama faskes per penyakit hanya tersedia untuk admin.</div>`;
+      }
+
       function renderRekap() {
         const container = $("rekapTableContainer");
         const csvBtn = $("downloadCsvBtn");
@@ -6929,8 +7427,48 @@
           )
           .join("");
 
+        const cardsHtml = rows
+          .map(
+            (r) => `
+            <div class="rekap-card${r.total === 0 ? " is-zero" : ""}">
+              <div class="rekap-card-top">
+                <div class="rekap-card-head">
+                  <span class="rekap-card-code">${esc(r.kode)}</span>
+                  <button type="button" class="rekap-card-name-btn js-do-rekap-btn" data-kode="${esc(r.kode)}" title="Lihat Definisi Operasional ${esc(r.nama)}">${esc(r.nama)}</button>
+                </div>
+                <div class="rekap-card-total-box">
+                  <span class="rekap-card-total-label">TOTAL</span>
+                  <span class="rekap-card-total-val">${formatInt(r.total)}</span>
+                </div>
+              </div>
+              ${buildRekapCatGrid(r.pkm, r.tpmd, r.klinik, r.bpm, false)}
+              <button type="button" class="rekap-detail-toggle js-rekap-detail-toggle" data-kode="${esc(r.kode)}" data-nama="${esc(r.nama)}" data-total="${r.total}" aria-expanded="false">
+                <span>Rincian faskes</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="rekap-detail-panel" hidden></div>
+            </div>`
+          )
+          .join("");
+
+        const summaryCardHtml = `
+          <div class="rekap-card rekap-card-summary">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name" style="color:var(--teal-dark)">TOTAL SEMUA PENYAKIT</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${formatInt(totals["TOTAL"])}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(totals["UPT Puskesmas"], totals["TPMD"], totals["Klinik Pratama"], totals["BPM"], false)}
+          </div>`;
+
         container.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap rekap-desktop-table">
             <table class="data-table data-table-rekap">
               <thead>
                 <tr>
@@ -6955,7 +7493,8 @@
                 </tr>
               </tfoot>
             </table>
-          </div>`;
+          </div>
+          <div class="rekap-mobile-cards">${cardsHtml}${summaryCardHtml}</div>`;
       }
 
       function csvCell(val) {
@@ -7810,6 +8349,11 @@
         });
 
         $("rekapTableContainer").addEventListener("click", (e) => {
+          const detailBtn = e.target.closest(".js-rekap-detail-toggle");
+          if (detailBtn) {
+            toggleSkdrRekapDetail(detailBtn);
+            return;
+          }
           const btn = e.target.closest(".js-do-rekap-btn");
           if (!btn) return;
           openDoModal(btn.getAttribute("data-kode"));
@@ -9614,8 +10158,42 @@
               .join("")
           : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px">Belum ada kasus penyakit PTM tercatat pada bulan ini.</td></tr>`;
 
+        const cardsHtml = rows.length
+          ? rows
+              .map(
+                (r) => `
+                <div class="rekap-card${r.total === 0 ? " is-zero" : ""}">
+                  <div class="rekap-card-top">
+                    <div class="rekap-card-head">
+                      <span class="rekap-card-name">${esc(r.nama)}</span>
+                    </div>
+                    <div class="rekap-card-total-box">
+                      <span class="rekap-card-total-label">TOTAL</span>
+                      <span class="rekap-card-total-val">${formatInt(r.total)}</span>
+                    </div>
+                  </div>
+                  ${buildRekapCatGrid(r.pkm, r.tpmd, r.klinik, r.bpm, false)}
+                </div>`
+              )
+              .join("")
+          : `<div class="rekap-empty-card">Belum ada kasus penyakit PTM tercatat pada bulan ini.</div>`;
+
+        const summaryCardHtml = `
+          <div class="rekap-card rekap-card-summary">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name" style="color:var(--teal-dark)">TOTAL PASIEN</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${formatInt(totalPasien.total)}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(totalPasien.pkm, totalPasien.tpmd, totalPasien.klinik, totalPasien.bpm, false)}
+          </div>`;
+
         container.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap rekap-desktop-table">
             <table class="data-table data-table-rekap">
               <thead>
                 <tr>
@@ -9639,7 +10217,8 @@
                 </tr>
               </tfoot>
             </table>
-          </div>`;
+          </div>
+          <div class="rekap-mobile-cards">${cardsHtml}${summaryCardHtml}</div>`;
       }
 
       function downloadPtmRekapCsv() {
@@ -11241,8 +11820,42 @@
               .join("")
           : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px">Belum ada data ${esc(meta.label)} tercatat pada bulan ini.</td></tr>`;
 
+        const cardsHtml = rows.length
+          ? rows
+              .map(
+                (r) => `
+                <div class="rekap-card${r.total === 0 ? " is-zero" : ""}">
+                  <div class="rekap-card-top">
+                    <div class="rekap-card-head">
+                      <span class="rekap-card-name">${esc(r.nama)}</span>
+                    </div>
+                    <div class="rekap-card-total-box">
+                      <span class="rekap-card-total-label">TOTAL</span>
+                      <span class="rekap-card-total-val">${formatInt(r.total)}</span>
+                    </div>
+                  </div>
+                  ${buildRekapCatGrid(r.pkm, r.tpmd, r.klinik, r.bpm, false)}
+                </div>`
+              )
+              .join("")
+          : `<div class="rekap-empty-card">Belum ada data ${esc(meta.label)} tercatat pada bulan ini.</div>`;
+
+        const summaryCardHtml = `
+          <div class="rekap-card rekap-card-summary">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name" style="color:var(--teal-dark)">TOTAL</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${formatInt(total.total)}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(total.pkm, total.tpmd, total.klinik, total.bpm, false)}
+          </div>`;
+
         container.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap rekap-desktop-table">
             <table class="data-table data-table-rekap">
               <thead>
                 <tr>
@@ -11266,7 +11879,8 @@
                 </tr>
               </tfoot>
             </table>
-          </div>`;
+          </div>
+          <div class="rekap-mobile-cards">${cardsHtml}${summaryCardHtml}</div>`;
       }
 
       function downloadKiaRekapCsv() {
@@ -12322,8 +12936,46 @@
         const { scr, terd, pct } = computeTbRekapData();
         const cell = (v) => `<td class="num ${v === 0 ? "zero-val" : "strong-val"}">${formatInt(v)}</td>`;
 
+        const cardsHtml = `
+          <div class="rekap-card${scr.total === 0 ? " is-zero" : ""}">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name">Jumlah Discreening TB</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${formatInt(scr.total)}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(scr.pkm, scr.tpmd, scr.klinik, scr.bpm, false)}
+          </div>
+          <div class="rekap-card${terd.total === 0 ? " is-zero" : ""}">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name">Jumlah Terduga TB Ditemukan</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${formatInt(terd.total)}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(terd.pkm, terd.tpmd, terd.klinik, terd.bpm, false)}
+          </div>
+          <div class="rekap-card rekap-card-pct">
+            <div class="rekap-card-top">
+              <div class="rekap-card-head">
+                <span class="rekap-card-name" style="color:var(--teal-dark)">% Terduga</span>
+              </div>
+              <div class="rekap-card-total-box">
+                <span class="rekap-card-total-label">TOTAL</span>
+                <span class="rekap-card-total-val">${esc(pct.total)}</span>
+              </div>
+            </div>
+            ${buildRekapCatGrid(pct.pkm, pct.tpmd, pct.klinik, pct.bpm, true)}
+          </div>`;
+
         container.innerHTML = `
-          <div class="table-wrap">
+          <div class="table-wrap rekap-desktop-table">
             <table class="data-table data-table-rekap">
               <thead>
                 <tr>
@@ -12362,7 +13014,8 @@
                 </tr>
               </tbody>
             </table>
-          </div>`;
+          </div>
+          <div class="rekap-mobile-cards">${cardsHtml}</div>`;
       }
 
       function downloadTbRekapCsv() {
